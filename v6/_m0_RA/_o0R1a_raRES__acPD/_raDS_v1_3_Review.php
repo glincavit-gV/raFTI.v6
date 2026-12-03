@@ -1,10 +1,10 @@
 <?php
 
 $src__ac['_raRES__acPG_chat'] = [
-  ['cn__RES', 'fcc__svQB', 'reply__PER', 'reply__tyCHAT', 'ref__EXPR', 'sum__bvKB'],    
+  ['cn__RES', 'fcc__svQB', 'reply__PER', 'reply__tyCHAT', 'ref__EXPR', 'sum__svKB'],    
   ['_raDS_v1_3_Review.md', 'c1', '@cG', '_chatREP', '_raDS',
     'Анализ дизайна и реализации raDS v1.3: ортогональность, композиционность, самоописание и самопроверка RA. Потенциальные дефекты, технический долг, четырёхмерный дизайн и интегральное тестирование.'],
-  ['_raDS_v1_3_Review.md', 'c2(c1.5)', '@gV', '_chatDONE', '', '... до обработки получать потенциальные значения dsx и dsn'],
+  ['_raDS_v1_3_Review.md', 'c2(c1)', '@gV', '_chatDONE', '', '... до обработки получать потенциальные значения dsx и dsn'],
   ['_raDS_v1_3_Review.md', 'c3', '@cG', '_chatTODO', '', '6.1. P1 — идентификатор режима предобработки'],
   ['_raDS_v1_3_Review.md', 'c4', '@cG', '_chatTODO', '', '6.2. P1 — режим повторения `_numR`'],
   ['_raDS_v1_3_Review.md', 'c5', '@cG', '_chatTODO', '', '6.3. P2 — `_ZZ` и восстановление рабочего массива'],

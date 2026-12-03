@@ -1714,7 +1714,7 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
             if ($cn_arr[$cn_Name] == '' && $cn_fld_arr[RA_desc__isNULL]) {
               $cn_str .= 'NULL';
             } else {
-              $cn_str .= "'$cn_VAL'";
+              $cn_str .= "'". preg_replace("/([\\\\])(?!['\\\\])/", "\\\\\\1" , preg_replace("/(?<![\\\\'])(['])(?!['])/", "\\\\\\1", $cn_VAL)) . "'";
             }
           } elseif($cn_fld_arr[RA_desc__isEXPR]) {
             if ($cn_VAL == '') {
