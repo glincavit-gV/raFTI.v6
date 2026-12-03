@@ -175,7 +175,7 @@ function du(...$vars) { $pp = "p001a-1a";
     if (is_array($v)) {
       $count = count($v);
       //var_dump($vnames, $matches, $vars_i);
-      echo "\e[34m^\e[0m \e[36marray:(" . ($vnames[$vars_i] ?? $vars[$vars_i]) . ")\e[0m {$orange}[{$reset}$do__sepNLINE";
+      echo "\e[34m^\e[0m \e[36marray:(" . ($vnames[$vars_i] ?? (is_array($vars[$vars_i]) ? $matches[$vars_i] : $vars[$vars_i])) . ")\e[0m {$orange}[{$reset}$do__sepNLINE";
       formatTerminalArray($v, 2);
       echo "{$orange}]{$reset}" . $do__sepNLINE;
     } else {
@@ -392,7 +392,7 @@ function duz(array $log, $ref = 'NULL') { $pp = "p001a-12a";
 
 function de(...$vars) { $pp = "p001a-13a";
   global $RA;
-  return;
+  //return;
   if (($sep_de = (int) explode(RA_sepFIXE, $vars[0])[1] ?? 0)) $RA[RA_du_sepNLINE] = '';
   $trace = debug_backtrace(DEBUG_BACKTRACE_PROVIDE_OBJECT, 1)[0];
   $file = file($trace['file']);

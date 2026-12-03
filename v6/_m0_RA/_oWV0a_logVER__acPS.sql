@@ -1,4 +1,6 @@
 REPLACE INTO _wRA_LOG._oWV0a_logVER__arT (_arT,ref__svPQ,major__nuDB,minor__nuDB,build__nuDB,expl__svKB,cre__dsDB) VALUES
+	 (4294967254,'@gV / webdev3.work.deeplace.md / _raDS',1,4,4,'_raDS _raDS integral test _chatQUE','2026-12-03 13:07:05.000'),
+	 (4294967255,'@gV / webdev3.work.deeplace.md / _RA',1,3,2,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-03 12:10:52.000');
 	 (4294967256,'@gV / webdev3.work.deeplace.md / _raDS',1,3,1,'_raDS new _raDS disign with modiviers as 4-th dimension of rules','2026-11-27 16:26:43.000'),
 	 (4294967257,'@gV / webdev3.work.deeplace.md / _raDS',1,2,176,'_raDS adjust dso template','2026-11-20 17:00:46.000'),
 	 (4294967258,'@gV / webdev3.work.deeplace.md / _RA',1,2,10,'_RA init _raLOC, _raCON, _raRES','2026-11-20 16:55:34.000'),
