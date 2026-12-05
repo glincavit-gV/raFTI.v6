@@ -1,7 +1,7 @@
 <?php
 include_once '_o002a_raCore__acPP_ini.php';
 include_once '_o003a_raCore__acPP_raDS.php';
-
+include_once '_oWV0a_logVER__acPP_update.php';
 
 function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
   global $RA;
@@ -16,7 +16,7 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         _raCore_iniTables();
         $RA[RA_sql_stop] = 0;
         $_raDS_test = 'vitalie.glinca@deeplace.md'; //'@glincavit'; //'_altCX_CN'; //'#chiFLOR-34_1'; //'__eraseInnOut'; //'#MD';
-        // '_logVER__acTG_test_raDS_src'; //'069053162';//'_logVER__acTG_testObj';// '_raRES__arP'; //'_liMIN'; //_altMIN
+        // '_logVER__acTG_test_raDS_src'; //'069053162';// '_raRES__arP'; //'_liMIN'; //_altMIN
         $_raDS_num = "t5";
         $_raDS_name = "$_raDS_num.Simple test for _raDS_test($_raDS_test)";
         du($RA[RA_cn__DS][$_raDS_test]);
@@ -39,6 +39,10 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         $RA[RA_sql_stop] = 0;
         du("133 $step", $step, $RA[RA_cn__DS]['@gV']);
         dd("133 $step", $step, $RA[RA_cn__DS]['@gV']);
+        break;
+
+    case 'v6_u1':
+        _logVER_update();
         break;
   }
 }

@@ -241,7 +241,7 @@ function __format_SQL($flds_str, $seg__arPV = '_logWDOG__arT', $cn__arP = 0) { $
     $RA[RA_sql][$seg__DS][RA_sql_cnt] = 0;
     $RA[RA_sql][$seg__DS][RA_sql_str] = "INSERT into $seg_tab (" . $RA[RA_tables][$seg__DS][RA_tables_flds_str] . ") values ";
   }
-  if (!$cn__arP) {
+  if (!$cn__arP && isset($RA[RA_seg__DS][$seg__DS])) {
     if ($RA[RA_cn__DS][$seg__DS]['cn__TY'] == '__arT') {
       $cn__arP = $RA[RA_seg__DS][$seg__DS][RA_seg__DS_next]--;
     } else {
@@ -346,7 +346,7 @@ function duv($ver, $ref, $pp = 0) { $pp = ($pp ? $pp : "p001a-10a");
     if ($rows) {
       extract($rows[0]);
       $build__nuDB++;
-      __format_SQL("$cn__arT, $build__nuDB", '_logVER__acTG', 1);
+      __format_SQL("$cn__arT, $build__nuDB", '_logVER__acTG_build', 1);
       $RA[RA_sq][] = "UPDATE $tname set build__nuDB = $build__nuDB where $where_s";
     } else {
       __format_SQL("'$ref', $vers_0, $vers_1, 0, '$vers_2'", '_logVER__arT');

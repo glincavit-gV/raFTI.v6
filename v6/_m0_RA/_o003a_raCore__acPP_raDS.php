@@ -259,7 +259,7 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
     $ep = "$pp-e2";
     $RA[RA_log][] = "$ep cn__DS($cn__DS) rule_el($rule_el) Bad \$RA[RA_DS][DS_arr_cnt][\$_altTKN] <= \$RA[RA_DS][DS_tkn_i][\$_altTKN]:\n"
     . $RA[RA_DS][DS_arr_cnt][$ruleFLD] . " <= " . $RA[RA_DS][DS_arr_i][$ruleFLD];
-dz($RA[RA_DS]);
+//dz($RA[RA_DS]);
   }
   __check_err();
   $calc_ret = '';
