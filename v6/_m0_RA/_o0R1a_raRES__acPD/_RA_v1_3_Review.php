@@ -1,8 +1,8 @@
 <?php
 
 $src__ac['_raRES__acPG_chat'] = [
-  ['cn__RES', 'fcc__svQB', 'reply__PER', 'reply__tyCHAT', 'ref__EXPR', 'sum__svKB'],    
-  ['_raDS_v1_4_Review.md', 'c1', '@gV', '_chatQUE', '_raDS', ''],
+  ['cn__RES', 'fcc__svQB', 'reply__PER', 'reply__tyCHAT', 'ref__EXPR', 'sum__svKB'],
+  ['_RA_v1_3_Review.md', 'c1', '@gV', '_chatQUE', '_RA', 'updates to _raRES__acPG_chat and __tyCHAT'],
   ['_RA_v1_3_Review.md', 'c2(c1)', '@cG', '_chatREP', '_RA', 'Review протокола raRES: идентичность реплик, типы, статусы и единый источник правды'],
   ['_RA_v1_3_Review.md', 'c3', '@cG', '_chatTODO', '_raRES__acPG_chat', 'P1 — согласовать имена ресурса и поля резюме'],
   ['_RA_v1_3_Review.md', 'c4', '@cG', '_chatTODO', '_raRES__acPG_chat', 'P1 — уникальность базового fcc и валидность ссылки'],
@@ -14,7 +14,17 @@ $src__ac['_raRES__acPG_chat'] = [
   ['_RA_v1_3_Review.md', 'c10(c4)', '@gV', '_chatIDEA', '', 'Ты прав'],
   ['_RA_v1_3_Review.md', 'c11(c5,c10)', '@gV', '_chatIDEA', '', ''],
   ['_RA_v1_3_Review.md', 'c12(c6)', '@gV', '_chatIDEA', '', 'да'],
-  ['_RA_v1_3_Review.md', 'c13(c7)', '@gV', '_chatDONE', '', "В p002a-0h, preg_replace - test ( str1 - asd'd asdads''as \\f asad\'sdsfs\n str2 - sfs'dfs)"],
-  ['_RA_v1_3_Review.md', 'c14(c8)', '@gV', '_chatDONE', '', "технический ключ нужен только,"],
-  
+  ['_RA_v1_3_Review.md', 'c13(c7)', '@gV', '_chatDONE', '', "В p002a-0h, preg_replace — тест ( str1 - asd'd asdads''as \\f asad\'sdsfs\n str2 - sfs'dfs)"],
+  ['_RA_v1_3_Review.md', 'c14(c8)', '@gV', '_chatDONE', '', 'технический ключ нужен только'],
+  ['_RA_v1_3_Review.md', 'c15(c12)', '@gV', '_chatIDEA', '_logVER__arT', 'Распределённое ведение агрегатов, реестры дампов и согласований'],
+  ['_RA_v1_3_Review.md', 'c16(c10,c11)', '@cG', '_chatTODO', '_raRES__acPG_chat', 'P1 — символьная целостность FCC'],
+  ['_RA_v1_3_Review.md', 'c17(c10)', '@cG', '_chatIDEA', '__EXPR', 'Выражения со скобками и типы отношений'],
+  ['_RA_v1_3_Review.md', 'c18(c15)', '@cG', '_chatTODO', '_logVER__arT', 'P1 — физическая и логическая идентичность записи'],
+  ['_RA_v1_3_Review.md', 'c19(c15)', '@cG', '_chatTODO', '_logVER__arT', 'P1 — семантика MAX для счётчиков'],
+  ['_RA_v1_3_Review.md', 'c20(c15)', '@cG', '_chatTODO', '_logVER__acTG_build', 'P2 — согласование целого агрегата'],
+  ['_RA_v1_3_Review.md', 'c21(c15)', '@cG', '_chatIDEA', '_RA', 'raSYNC — декларативная модель согласования'],
+  ['_RA_v1_3_Review.md', 'c22(c15)', '@cG', '_chatTODO', '_RA', 'Обязательные свойства автоматического согласования'],
+  ['_RA_v1_3_Review.md', 'c23', '@cG', '_chatIDEA', '_raDS', 'Антикомбинаторный эффект при тестировании'],
+  ['_RA_v1_3_Review.md', 'c24', '@cG', '_chatTODO', '_raDS', 'P1 — проблема эталона интегрального теста'],
+  ['_RA_v1_3_Review.md', 'c25', '@cG', '_chatTODO', '_logVER__acTG_test', 'P2 — воспроизводимость теста'],
 ];

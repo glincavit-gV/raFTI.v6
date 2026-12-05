@@ -892,7 +892,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['sum__svKB', '_raRES__acPG_chat', '_hieV', 'summary of replica', '__enZB', '_AT , _ZZ , _zzz', 'ds/__/dst', '__svKB', "NOT NULL DEFAULT ''", ''],
     ['ref__EXPR', '_raRES__acPG_chat', '_hieV', 'reference if any', '__enZB', '_AT , _ZZ , _zzz', 'ds/__/dst', '__EXPR', 'NULL DEFAULT NULL', ''],
     ['cn__stCHAT', '_raRES__acPG_chat', '_cN:_hieV', 'status of chat record', '__enZB', '_cxF._AA , _ZZ , _ssz', 'ds/__/dst', '__stCHAT', 'NOT NULL DEFAULT 0', ''],
-    ['PKM_raRES__acPG_chat_cn', '_raRES__acPG_chat', 'cn__RES', '', '__enZB', '_cxNU._UA , _ZZ , _zzz', 'dst/ds/_/dso:_cxF._AA', 'PKM_', 'NOT NULL', ''],
+    ['UKM_raRES__acPG_chat_cn', '_raRES__acPG_chat', 'cn__RES', '', '__enZB', '_cxNU._UA , _ZZ , _zzz', 'dst/ds/_/dso:_cxF._AA', 'UKM_', 'NOT NULL', ''],
     ['FU_raRES__acPG_chat_RES', '_raRES__acPG_chat', 'cn__RES', '', '__enZB', '_cxNU._UA , _ZZ , _zzU',
       'dst/ds/_/dso:_cxFT._AA', 'FU_', '_raRES__arP (cn__arP) ON DELETE CASCADE ON UPDATE CASCADE', ''],
     ['FK_raRES__acPG_chat_EXPR', '_raRES__acPG_chat', 'ref__EXPR', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
@@ -917,7 +917,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['FU_logVER__acTG_build_cn', '_logVER__acTG_build', 'cn__VER', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
       'dst/ds/_/dso:_cxF._AA', 'FU_', '_logVER__arT (_arT) ON DELETE CASCADE ON UPDATE CASCADE', ''],
     // _logVER__acTG_test
-    ['_arID', '_logVER__acTG_test', '_cN:_hieV', 'register local ID', '__enZB', '_cxF._AA , _ZZ , _szz', '_/dst', '__arID', 'NOT NULL', ''],
+    ['_arID', '_logVER__acTG_test', '_cN:_hieV', 'register local ID', '__enZB', '_cxF._AA , _ZZ , _szz', '_/dst', '__arID', 'AUTO_INCREMENT NOT NULL', ''],
     ['cn__tyTest', '_logVER__acTG_test', '_cN:_hieV', 'type (_testComby1/_testComby2/...)', '__enZB', '_cxF._AA , _ZZ , _szz', 'ds/__/dst', '__tyTest', 'NOT NULL', ''],
     ['seed__nuDB', '_logVER__acTG_test', '_hieV', 'seed -- for random function', '__enZB', '_AA , _ZZ , _szz', 'ds/__/dst', '__nuDB', 'NOT NULL', ''],
     ['PK_arID', '_logVER__acTG_test', '_arID', '', '__enZB', '_ZZ , _cxFU._UA , _zzz', 'dst/ds', 'PK_', '', ''],
@@ -1041,6 +1041,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_raRES__arP', 'cn__blGB', ''],
     ['_raRES__arP', 'FK_raRES__arP_TY', ''],
 
+    ['_raRES__acPG_chat', '_arID', ''],
     ['_raRES__acPG_chat', 'cn__RES', ''],
     ['_raRES__acPG_chat', 'fcc__svQB', ''],
     ['_raRES__acPG_chat', 'reply__PER', ''],
@@ -1048,7 +1049,9 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_raRES__acPG_chat', 'sum__svKB', ''],
     ['_raRES__acPG_chat', 'ref__EXPR', ''],
     ['_raRES__acPG_chat', 'cn__stCHAT', ''],
-    ['_raRES__acPG_chat', 'PKM_raRES__acPG_chat_cn', 'fcc__svQB'],
+    ['_raRES__acPG_chat', 'cre__dsDB', ''],
+    ['_raRES__acPG_chat', 'PK_arID', ''],
+    ['_raRES__acPG_chat', 'UKM_raRES__acPG_chat_cn', 'fcc__svQB'],
 //    ['_raRES__acPG_chat', 'FK_raRES__acPG_chat_RES', ''], - istead of FK_raRES__acPG_chat_RES is used FU_raRES__acPG_chat_RES
 //  p002a-0a.t1._chatTODO - Using FK_ type of key instead of FU_ when field already used in unical key even as 1-st field in multifield key
 //  _chatIDEA - We need validation of using FK_ type of key in $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie ...
@@ -1721,7 +1724,7 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
             if ($cn_arr[$cn_Name] == '' && $cn_fld_arr[RA_desc__isNULL]) {
               $cn_str .= 'NULL';
             } else {
-              $cn_str .= "'". preg_replace("/([\\\\])(?!['\\\\])/", "\\\\\\1" , preg_replace("/(?<![\\\\'])(['])(?!['])/", "\\\\\\1", $cn_VAL)) . "'";
+              $cn_str .= "'". preg_replace("/([\\\\])(?!['\\\\])/", "\\\\\\\\" , preg_replace("/(?<![\\'])(['])(?!['])/", "''", $cn_VAL)) . "'";
             }
           } elseif($cn_fld_arr[RA_desc__isEXPR]) {
             if ($cn_VAL == '') {
