@@ -24,7 +24,4 @@ $src__ac['_raRES__acPG_chat'] = [
   ['_RA_v1_3_Review.md', 'c20(c15)', '@cG', '_chatTODO', '_logVER__acTG_build', 'P2 — согласование целого агрегата'],
   ['_RA_v1_3_Review.md', 'c21(c15)', '@cG', '_chatIDEA', '_RA', 'raSYNC — декларативная модель согласования'],
   ['_RA_v1_3_Review.md', 'c22(c15)', '@cG', '_chatTODO', '_RA', 'Обязательные свойства автоматического согласования'],
-  ['_RA_v1_3_Review.md', 'c23', '@cG', '_chatIDEA', '_raDS', 'Антикомбинаторный эффект при тестировании'],
-  ['_RA_v1_3_Review.md', 'c24', '@cG', '_chatTODO', '_raDS', 'P1 — проблема эталона интегрального теста'],
-  ['_RA_v1_3_Review.md', 'c25', '@cG', '_chatTODO', '_logVER__acTG_test', 'P2 — воспроизводимость теста'],
 ];
