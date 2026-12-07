@@ -1801,6 +1801,7 @@ $pp = 'p002a-0i'; $pc = "Exec innsert SQLs and update segment values. Register n
   }
   __exec_SQL(1);
   if (!$RA[RA_sql_stop]) {
+    //du($_OM_ver, $_OM_ref, $pp);
     duv($_OM_ver, $_OM_ref, $pp);
   }
 }

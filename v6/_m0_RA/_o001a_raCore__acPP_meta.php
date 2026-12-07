@@ -333,27 +333,33 @@ function __get_table($name) { $pp = "p001a-9a";
   return false;
 }
 
-function duv($ver, $ref, $pp = 0) { $pp = ($pp ? $pp : "p001a-10a");
+function duv($ver, $ref_obj, $pp = 0) { $pp = ($pp ? $pp : "p001a-10a");
   global $RA;
   $vers = explode(RA_sepSTRUC, $ver, 3);
   extract($vers, EXTR_PREFIX_ALL, 'vers');
-  $vers_2 = ltrim(explode("$vers_0".RA_sepSTRUC."$vers_1", $ver)[1], RA_sepSTRUC);
+  $expl = ltrim(explode("$vers_0".RA_sepSTRUC."$vers_1", $ver)[1], RA_sepSTRUC);
   if (($tname = __get_table('_logVER__arT'))) {
-    $ref = $RA[RA_var]['ref'] . " / $ref";
-    $where_s = "ref__svPQ = '$ref' and major__nuDB = $vers_0 and minor__nuDB = $vers_1";
-    $sql = "SELECT _arT as cn__arT, build__nuDB from $tname where $where_s";
+    $ref_obj = RA_sepALT . $ref_obj;
+    $ref = $RA[RA_var]['ref'] . $ref_obj;
+    $mami = "major__nuDB = $vers_0 and minor__nuDB = $vers_1";
+    $where_s = "ref__svPQ = '$ref' and $mami";
+    $sql = "SELECT _arT as cn__arT, build__nuDB as vers_2 from $tname where $where_s";
     //dz($sql);
     $rows = db_query($sql)->fetchAll(\PDO::FETCH_ASSOC);
     if ($rows) {
       extract($rows[0]);
-      $build__nuDB++;
-      __format_SQL("$cn__arT, $build__nuDB", '_logVER__acTG_build', 1);
-      $RA[RA_sq][] = "UPDATE $tname set build__nuDB = $build__nuDB where $where_s";
+      $vers_2++;
+      $RA[RA_sq][] = "UPDATE $tname set build__nuDB = $vers_2 where $where_s";
     } else {
-      __format_SQL("'$ref', $vers_0, $vers_1, 0, '$vers_2'", '_logVER__arT');
+      $sql = "SELECT max(build__nuDB) + 1 from $tname where ref__svPQ like '%$ref_obj' and $mami";
+      //echo "\n$sql\n";
+      $vers_2 = db_query($sql)->fetchColumn() ?? 0;
+      $cn__arT = __format_SQL("'$ref', $vers_0, $vers_1, $vers_2, '$expl'", '_logVER__arT');
     }
+    //du($ver, $ref_obj, $vers_2);
+    __format_SQL("$cn__arT, $vers_2", '_logVER__acTG_build', 1);
     __exec_SQL();
-    dul(["$pp Set verssion: $ver\n"], 1);
+    dul(["\n$pp Set verssion: $ver, build: $vers_2\n"], 1);
     return true;
   }
   return false;
