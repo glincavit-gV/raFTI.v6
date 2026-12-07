@@ -601,6 +601,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_resDISK', '__tyRES', '', 'disk', '__enZB', '_cxNT._NA , _AA , _sUU', '_/ds'],
     ['_resPATH', '__tyRES', '', 'path -- name', '__enZB', '_cxNT._NA , _AA , _sUU', '_/ds'],
     ['_resFILE', '__tyRES', '', 'file -- name', '__enZB', '_cxNT._NA , _AA , _sUU', '_/ds'],
+    ['_resLABEL', '__tyRES', '', 'label -- name', '__enZB', '_cxNT._NA , _AA , _sUU', '_/ds'],
     ['_resSITE', '__tyRES', '', 'site -- name', '__enZB', '_cxNT._NA , _AA , _sUU', '_/ds'],
     ['_resCHAT', '__tyRES', '', 'chat -- name', '__enZB', '_cxNT._NA , _AA , _sUU', '_/ds'],
     ['_resREPO', '__tyRES', '', 'repositary -- name', '__enZB', '_cxNT._NA , _AQ , _sUU', '_/ds'],
@@ -887,6 +888,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
       'dst/ds/_/dso:_cxFT._XA', 'FK_', '_raTY__arP (cn__arP) ON UPDATE CASCADE', ''],
     // _raRES__acPG_chat
     ['cn__RES', '_raRES__acPG_chat', '_cN:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _ssz', 'ds/__/dst', '__RES', 'NOT NULL', ''],
+    ['fcc__EXPR', '_raRES__acPG_chat', 'fccC:_hieV', '', '__enZB', '_cxF._XA , _ZZ , _ssz', 'ds/__/dst', '__EXPR', 'NOT NULL', ''],
     ['reply__PER', '_raRES__acPG_chat', '_hieV', 'reply __PER -- autor', '__enZB', '_AA , _ZZ , _szz', 'ds/__/dst', '__PER', 'NOT NULL', ''],
     ['reply__tyCHAT', '_raRES__acPG_chat', 'reply__PER:_hieV', 'reply type', '__enZB', '_cxF._AA , _ZZ , _szz', 'ds/__/dst', '__tyCHAT', 'NOT NULL', ''],
     ['sum__svKB', '_raRES__acPG_chat', '_hieV', 'summary of replica', '__enZB', '_AT , _ZZ , _zzz', 'ds/__/dst', '__svKB', "NOT NULL DEFAULT ''", ''],
@@ -895,8 +897,10 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['UKM_raRES__acPG_chat_cn', '_raRES__acPG_chat', 'cn__RES', '', '__enZB', '_cxNU._UA , _ZZ , _zzz', 'dst/ds/_/dso:_cxF._AA', 'UKM_', 'NOT NULL', ''],
     ['FU_raRES__acPG_chat_RES', '_raRES__acPG_chat', 'cn__RES', '', '__enZB', '_cxNU._UA , _ZZ , _zzU',
       'dst/ds/_/dso:_cxFT._AA', 'FU_', '_raRES__arP (cn__arP) ON DELETE CASCADE ON UPDATE CASCADE', ''],
-    ['FK_raRES__acPG_chat_EXPR', '_raRES__acPG_chat', 'ref__EXPR', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
-      'dst/ds/_/dso:_cxFT._AA', 'FK_', '_raCore__arPD_DS (cn__arP) ON UPDATE CASCADE', ''],
+    ['FK_raRES__acPG_chat_fcc', '_raRES__acPG_chat', 'fcc__EXPR', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
+      'dst/ds/_/dso:_cxF._AA', 'FK_', '_raCore__arPD_DS (cn__arP) ON UPDATE CASCADE', ''],
+    ['FK_raRES__acPG_chat_ref', '_raRES__acPG_chat', 'ref__EXPR', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
+      'dst/ds/_/dso:_cxF._AA', 'FK_', '_raCore__arPD_DS (cn__arP) ON UPDATE CASCADE', ''],
     ['FK_raRES__acPG_chat_PER', '_raRES__acPG_chat', 'reply__PER', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
       'dst/ds/_/dso:_cxFT._AA', 'FK_', '_raPER__arP (cn__arP) ON UPDATE CASCADE', ''],
     ['FK_raRES__acPG_chat_tyCHAT', '_raRES__acPG_chat', 'reply__tyCHAT', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
@@ -956,6 +960,8 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
       'dst/ds/_/dso:_cxF._AA', 'FK_', '_logWDOG__arT (cn__arT) ON DELETE CASCADE ON UPDATE CASCADE', ''],
 
   ];
+
+
   $RA_raOBJ__acPG_hie_par__OBJ = 0;
   $RA_raOBJ__acPG_hie_chi__OBJ = 1;
   $RA_raOBJ__acPG_hie_multi__OBJ = 2;
@@ -1043,7 +1049,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
 
     ['_raRES__acPG_chat', '_arID', ''],
     ['_raRES__acPG_chat', 'cn__RES', ''],
-    ['_raRES__acPG_chat', 'fcc__svQB', ''],
+    ['_raRES__acPG_chat', 'fcc__EXPR', ''],
     ['_raRES__acPG_chat', 'reply__PER', ''],
     ['_raRES__acPG_chat', 'reply__tyCHAT', ''],
     ['_raRES__acPG_chat', 'sum__svKB', ''],
@@ -1051,12 +1057,13 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_raRES__acPG_chat', 'cn__stCHAT', ''],
     ['_raRES__acPG_chat', 'cre__dsDB', ''],
     ['_raRES__acPG_chat', 'PK_arID', ''],
-    ['_raRES__acPG_chat', 'UKM_raRES__acPG_chat_cn', 'fcc__svQB'],
+    ['_raRES__acPG_chat', 'UKM_raRES__acPG_chat_cn', 'fcc__EXPR'],
 //    ['_raRES__acPG_chat', 'FK_raRES__acPG_chat_RES', ''], - istead of FK_raRES__acPG_chat_RES is used FU_raRES__acPG_chat_RES
-//  p002a-0a.t1._chatTODO - Using FK_ type of key instead of FU_ when field already used in unical key even as 1-st field in multifield key
+//  p002a-0a.t1 _chatTODO - Using FK_ type of key instead of FU_ when field already used in unical key even as 1-st field in multifield key
 //  _chatIDEA - We need validation of using FK_ type of key in $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie ...
     ['_raRES__acPG_chat', 'FU_raRES__acPG_chat_RES', ''],
-    ['_raRES__acPG_chat', 'FK_raRES__acPG_chat_EXPR', ''],
+    ['_raRES__acPG_chat', 'FK_raRES__acPG_chat_fcc', ''],
+    ['_raRES__acPG_chat', 'FK_raRES__acPG_chat_ref', ''],
     ['_raRES__acPG_chat', 'FK_raRES__acPG_chat_PER', ''],
     ['_raRES__acPG_chat', 'FK_raRES__acPG_chat_tyCHAT', ''],
 
@@ -1364,14 +1371,19 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['raDT', 'glincavit-gV', '_RA', 'defence tech', '_cxF._AA , _WR , _sUz', 'ds', '_resPROJ', '__evQB'],
     ['v5_4', 'raFTI.v6', '', 'previous vresion : v5_4', '_exVU._UA , _ZZ , _zzz', 'ds', '_resPATH', '__evQB'],
     ['v6', 'raFTI.v6', '', 'current vresion', '_cxNV._UA , _ZZ , _zzz', 'ds', '_resPATH', '__evQB'],
-    ['_RA_v0_1_Review.md', '_raRES__acPD', '_RA', 'v0_1_Review : _fileMD', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn/./dso:_exV._NA', '_resFILE', '__evQB'],
-    ['_raDS_v0_1_Review.md', '_raRES__acPD', '_raDS', 'v0_1_Review : _fileMD', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn/./dso:_exV._NA', '_resFILE', '__evQB'],
-    ['_raDS_d1_Description.md', '_raRES__acPD', '_raDS', 'd1_Description : _fileMD', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn/./dso:_exV._NA', '_resFILE', '__evQB'],
-    ['_raDS_v1_3_Review.md', '_raRES__acPD', '_raDS', 'v1_3_Review : _fileMD', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn/./dso:_exV._NA', '_resFILE', '__evQB'],
-    ['_RA_v1_3_Review.md', '_raRES__acPD', '_RA', 'v1_3_Review : _fileMD', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn/./dso:_exV._NA', '_resFILE', '__evQB'],
+    ['_RA_v0_1_Review', '_raRES__acPD', '_RA', 'v0_1_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_raDS_v0_1_Review', '_raRES__acPD', '_raDS', 'v0_1_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_raDS_d1_Description', '_raRES__acPD', '_raDS', 'd1_Description', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_raDS_v1_3_Review', '_raRES__acPD', '_raDS', 'v1_3_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_RA_v1_3_Review', '_raRES__acPD', '_RA', 'v1_3_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_raDS_v1_4_Review', '_raRES__acPD', '_raDS', 'v1_4_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
     
   ];
   
+  for ($i = 0; $i < RA_col_max; $i++) {
+    $cn__DS = "c$i";
+    $src__ar['_raRES__arP'][] = [$cn__DS, '_resLABEL', '', $cn__DS, '_AA , _ZZ , _zzz', 'ds', '_resLABEL', '__enZB'];
+  }
 $pp = 'p002a-0b'; $pc = "Collect duplicates (\$errd) and undefineds (\$errn)";
   $RA[RA_cn__DS] =  $errn = $errd = $err = [];
 
@@ -1509,7 +1521,7 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
             $ep = "$pp-e2";
             $err[] = "$ep Bad row_val/chi_val($row_val/$chi_val) nuber for table($table_name) and field($field_name): " . (count($err));
           } else {
-            $wile_i = 10;
+            $wile_i = RA_ref_max;
             if (isset($RA[RA_cn__DS][$__tyFLD]['cn__TY'])) {
               $__tyFLD = $RA[RA_cn__DS][$__tyFLD]['cn__TY'];
             }
@@ -1680,7 +1692,8 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
     'cxF__EXPR' => RA_sepADD,
     'rule__EXPR' => RA_sepLIST,
     'te__EXPR' => RA_sepPART,
-    'ref__EXPR' => RA_sepLIST,
+    'ref__EXPR' => RA_sepADD,
+    'fcc__EXPR' => RA_sepADD,
   ];
   foreach ($src__ac as $src_tab => $src_arr) {
     foreach ($src_arr[0] as $src_arr_fld) {
@@ -1713,7 +1726,7 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
           __format_SQL("$cn__arP, '$cn__DS'", '_raCore__arPD_DS', 1);
         }
       } else {
-        $cn_Name = $RA[RA_tables][$seg__DS][RA_tables_flds_desc][$cn_fld][RA_desc__srcName];
+        $RA[RA_DS][DS_ruleFLD] = $cn_Name = $RA[RA_tables][$seg__DS][RA_tables_flds_desc][$cn_fld][RA_desc__srcName];
         if (!isset($cn_arr[$cn_Name])) {
           $cn_str .= 'DEFAULT';
         } else {
@@ -1737,6 +1750,7 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
               }
               $cn_str .= 'NULL';
             } elseif (($erre = __explore_EXPR($vars__EXPR_sep[$cn_Name], RA_sepOPTION, $cn_VAL))) {
+
               $ep = "$pp-e2";
               $err[] = "$ep $err_notDEF";
               $err = array_merge($err, $erre);
@@ -1860,7 +1874,6 @@ function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-4a';
         $exprLO = explode($sepLO, $hiEL);
         if (($_cnt__LO = count($exprLO)) == 1) {
           if (strpos($hiEL, RA_sepSTRUC) !== FALSE) {
-            //dz($exprLO,$lo_i, $loEL);
             if(($err = __explore_EXPR(RA_sepSTRUC, RA_sepSTRUC, $hiEL))) { // old value of $err IS EXACT []
               return $err;
             }

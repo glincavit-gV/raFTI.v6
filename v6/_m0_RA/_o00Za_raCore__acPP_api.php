@@ -44,5 +44,8 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
     case 'v6_u1':
         _logVER_update();
         break;
+    case 'v6_d1':
+        __explore_EXPR(' + ', RA_sepOPTION, 'c27:_raDS_v1_4_Review.с30');
+        break;
   }
 }
