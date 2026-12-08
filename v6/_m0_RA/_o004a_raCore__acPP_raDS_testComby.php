@@ -1,6 +1,6 @@
 <?php
 // Prototype for _RA.v1.3.11 / _raDS.v1.4. Include after RA bootstrap.
-// No DB writes. The caller owns run IDs, persistence, and review of results.
+// Generators and dry run unchanged; _raDS_testComby_db() registers and persists a run.
 
 function __raDS_testComby_catalog(array $obj_arr, array $src_tkn_arr) { $pp = 'p004a-test-1';
   global $RA;
@@ -126,7 +126,7 @@ function _raDS_testComby2($seed = 0, array $obj_arr = [], $limit = 32, array $sr
   }
 }
 
-function __raDS_testComby_trans(array $case) { $pp = 'p004a-test-6';
+function __raDS_testComby_trans(array $case, $testComby_ID = 0) { $pp = 'p004a-test-6';
   global $RA;
   $cn__DS = $case['src']['obj__arDS'];
   if (!isset($RA[RA_cn__DS][$cn__DS])) throw new InvalidArgumentException("$pp Missing object($cn__DS)");
@@ -140,6 +140,7 @@ function __raDS_testComby_trans(array $case) { $pp = 'p004a-test-6';
   $RA[RA_sql_stop] = $RA[RA_ver_stop] = 1;
   $RA[RA_log] = $RA[RA_sql] = $RA[RA_sq] = [];
   $new__arDS = $log_msg = '';
+  $log_arr = [];
   $log__nuZB = 0;
   // One exception boundary per test. No exception handling in the elementary rules.
   set_error_handler(function ($errno, $errstr, $errfile, $errline) {
@@ -147,10 +148,11 @@ function __raDS_testComby_trans(array $case) { $pp = 'p004a-test-6';
     throw new ErrorException($errstr, 0, $errno, $errfile, $errline);
   }, E_WARNING | E_NOTICE | E_USER_WARNING | E_USER_NOTICE | E_RECOVERABLE_ERROR);
   try {
-    $new__arDS = _raDS_trans($cn__DS);
+    $new__arDS = _raDS_trans($cn__DS, $testComby_ID);
   } catch (Throwable $e) {
     $log_msg = $e->getMessage();
-    $log__nuZB = (get_class($e) == 'Exception' && strpos($log_msg, 'p004a-') === 0 ? 1 : 2);
+    $log__nuZB = ($e instanceof PDOException ? 3 : (get_class($e) == 'Exception' && strpos($log_msg, 'p003a-') === 0 ? 1 : 2));
+    $log_arr = $RA[RA_log];
     $log_msg .= "\n" . $e->getFile() . ':' . $e->getLine();
   } finally {
     restore_error_handler();
@@ -170,9 +172,152 @@ function __raDS_testComby_trans(array $case) { $pp = 'p004a-test-6';
   ];
   $case['assessed'] = false; // separate from log__nuZB; do not insert into current schema
   $case['log_msg'] = $log_msg;
+  $case['log_arr'] = $log_arr;
   return $case;
 }
 
 function _raDS_testComby_run(iterable $cases) { $pp = 'p004a-test-7';
   foreach ($cases as $case) yield __raDS_testComby_trans($case);
+}
+
+// Persistence layer. log__nuZB: 4 = WAIT, 5 = RUN; 0..3 retain their original meanings.
+// No use of RA SQL queues. The complete plan is persisted before the first translation.
+function __raDS_testComby_sqlSTR($val) { $pp = 'p004a-db-1';
+  return "X'" . bin2hex((string) $val) . "'";
+}
+
+function __raDS_testComby_sql($sql) { $pp = 'p004a-db-2';
+  $ret = db_query($sql);
+  if ($ret === false) throw new RuntimeException("$pp SQL returned false: $sql");
+  return $ret;
+}
+
+function __raDS_testComby_insert($table, array $row, $id_fld = '_arID') { $pp = 'p004a-db-3';
+  $flds = implode(', ', array_keys($row));
+  $vals = [];
+  foreach ($row as $val) $vals[] = ($val === null ? 'NULL' : (is_int($val) ? (string) $val : __raDS_testComby_sqlSTR($val)));
+  $sql = "INSERT INTO $table ($flds) VALUES (" . implode(', ', $vals) . ")";
+  if ($id_fld === '') {
+    __raDS_testComby_sql($sql);
+    return 0;
+  }
+  $stmt = __raDS_testComby_sql("$sql RETURNING $id_fld");
+  $id = (int) $stmt->fetchColumn();
+  $stmt->closeCursor();
+  if (!$id) throw new RuntimeException("$pp Missing returned ID from $table");
+  return $id;
+}
+
+function _raDS_testComby_version($major = 1, $minor = 4) { $pp = 'p004a-db-4';
+  global $RA;
+  $table = __get_table('_logVER__arT');
+  $ref = __raDS_testComby_sqlSTR($RA[RA_var]['ref'] . RA_sepALT . '_raDS');
+  $major = (int) $major;
+  $minor = (int) $minor;
+  $stmt = __raDS_testComby_sql("SELECT _arT FROM $table WHERE ref__svPQ = $ref AND major__nuDB = $major AND minor__nuDB = $minor");
+  $cn__VER = (int) $stmt->fetchColumn();
+  $stmt->closeCursor();
+  if (!$cn__VER) throw new RuntimeException("$pp Register the local _raDS version $major.$minor first (duv)");
+  return $cn__VER;
+}
+
+function __raDS_testComby_db_log($ret__arID, array $log_arr, $log_msg) { $pp = 'p004a-db-5';
+  global $RA;
+  // One watchdog parent per failed case. Reuse RA's descending tertiary key allocator.
+  // Intended for the current single writer/debugging session, as in __format_SQL().
+  $seg = '_logWDOG__arT';
+  $table = __get_table($seg);
+  $table_det = __get_table('_logWDOG__acTG');
+  $parts = [];
+  foreach (array_merge($log_arr, [$log_msg]) as $msg) {
+    $msg = (string) $msg;
+    if ($msg === '') continue;
+    if (!preg_match('//u', $msg)) $msg = 'HEX: ' . bin2hex($msg);
+    preg_match_all('/.{1,900}/us', $msg, $matches);
+    foreach ($matches[0] as $part) $parts[] = $part;
+  }
+  if (!$parts) $parts[] = 'No diagnostic text';
+  $stmt = __raDS_testComby_sql("SELECT COALESCE(MIN(_arT) - 1, 4294967295) FROM $table");
+  $next = (int) $stmt->fetchColumn();
+  $stmt->closeCursor();
+  $cn__arT = min($next, $RA[RA_seg__DS][$seg][RA_seg__DS_next]);
+  if ($cn__arT <= 0) throw new RuntimeException("$pp Watchdog segment exhausted");
+  __raDS_testComby_insert($table, [
+    '_arT' => $cn__arT, 'ref__svPQ' => $RA[RA_var]['ref'], 'fcc__svQB' => $pp,
+    'expl__svKB' => "Comby srcRET($ret__arID): " . $parts[0], '_cnt__nuDB' => count($parts) + 1,
+  ], '');
+  $RA[RA_seg__DS][$seg][RA_seg__DS_next] = $cn__arT - 1;
+  foreach ($parts as $i => $msg) {
+    __raDS_testComby_insert($table_det, ['cn__arT' => $cn__arT, '_cnt__nuDB' => $i + 1, 'expl__svKQ' => $msg], '');
+  }
+  return $cn__arT;
+}
+
+function _raDS_testComby_db(iterable $cases, $cn__VER) { $pp = 'p004a-db-6';
+  global $RA;
+  $cn__VER = (int) $cn__VER;
+  if (!$cn__VER) throw new InvalidArgumentException("$pp Missing cn__VER");
+  if ($RA[RA_sql_stop] || !empty($RA[RA_sql]) || !empty($RA[RA_sq])) throw new RuntimeException("$pp SQL stopped or queued; finish bootstrap first");
+  $stmt = __raDS_testComby_sql('SELECT @@autocommit AND NOT @@in_transaction');
+  $is_autocommit = (int) $stmt->fetchColumn();
+  $stmt->closeCursor();
+  if (!$is_autocommit) throw new RuntimeException("$pp Run outside a transaction with autocommit=1");
+  $table_test = __get_table('_logVER__acTG_test');
+  $table_src = __get_table('_logVER__acTG_test_raDS_src');
+  $table_ret = __get_table('_logVER__acTG_test_raDS_srcRET');
+  $test__arID = 0;
+  $jobs = $src_arr = [];
+  // Phase 1: one test, one src per object, one srcRET per mutation. All committed.
+  foreach ($cases as $case) {
+    if (!$test__arID) {
+      $ty = $case['ty'];
+      $seed = (int) $case['seed__nuDB'];
+      $test__arID = __raDS_testComby_insert($table_test, [
+        'cn__VER' => $cn__VER, 'cn__tyTest' => (int) __get_cn__arP($ty), 'seed__nuDB' => $seed,
+      ]);
+    }
+    if ($case['ty'] != $ty || (int) $case['seed__nuDB'] != $seed) throw new InvalidArgumentException("$pp Mixed type or seed in one run");
+    $cn__DS = $case['src']['obj__arDS'];
+    foreach ($case['src'] as $fld => $val) {
+      if (strlen((string) $val) > ($fld == 'expl__bvKB' ? 1024 : 128)) throw new RuntimeException("$pp Source field too long: $cn__DS.$fld");
+    }
+    if (strlen($case['rule__arDS']) > 128 || strlen($case['te__arDS']) > 128) throw new RuntimeException("$pp Mutated rule/template too long: $cn__DS");
+    if (!isset($src_arr[$cn__DS])) {
+      $src__arID = __raDS_testComby_insert($table_src, ['test__arID' => $test__arID] + $case['src']);
+      $src_arr[$cn__DS] = ['id' => $src__arID, 'src' => $case['src']];
+    } elseif ($src_arr[$cn__DS]['src'] !== $case['src']) throw new InvalidArgumentException("$pp Changed source object($cn__DS)");
+    $src__arID = $src_arr[$cn__DS]['id'];
+    $ret__arID = __raDS_testComby_insert($table_ret, [
+      'src__arID' => $src__arID, 'new__arDS' => '', 'rule__arDS' => $case['rule__arDS'], 'te__arDS' => $case['te__arDS'],
+      'log__nuZB' => 4, 'log__arT' => null,
+    ]);
+    $jobs[] = [$ret__arID, $src__arID, $case];
+  }
+  // Phase 2: each case already has a durable ID. A fatal stop leaves 5 for the current case, 4 for the rest.
+  foreach ($jobs as list($ret__arID, $src__arID, $case)) {
+    __raDS_testComby_sql("UPDATE $table_ret SET log__nuZB = 5 WHERE _arID = $ret__arID");
+    $rec = __raDS_testComby_trans($case, $ret__arID);
+    $log__nuZB = (int) $rec['ret']['log__nuZB'];
+    $new__arDS = __raDS_testComby_sqlSTR($rec['ret']['new__arDS']);
+    $log__arT = null;
+    // __check_err leaves RA_log for the adapter in test mode. PHP errors also arrive here.
+    if ($log__nuZB) $log__arT = __raDS_testComby_db_log($ret__arID, $rec['log_arr'], $rec['log_msg']);
+    $log_sql = ($log__arT === null ? 'NULL' : $log__arT);
+    try {
+      if (strlen($rec['ret']['new__arDS']) > 128) throw new RuntimeException("$pp new__arDS exceeds VARBINARY(128)");
+      __raDS_testComby_sql("UPDATE $table_ret SET new__arDS = $new__arDS, log__nuZB = $log__nuZB, log__arT = $log_sql WHERE _arID = $ret__arID");
+    } catch (Throwable $e) {
+      // For instance, generated designation exceeds the VARBINARY capacity. Retain it in diagnostics.
+      $log__nuZB = 3;
+      $log__arT = __raDS_testComby_db_log($ret__arID, array_merge($rec['log_arr'], [$rec['log_msg'], 'new__arDS = ' . $rec['ret']['new__arDS']]), $e->getMessage());
+      __raDS_testComby_sql("UPDATE $table_ret SET log__nuZB = 3, log__arT = $log__arT WHERE _arID = $ret__arID");
+      $rec['log_msg'] = $e->getMessage();
+    }
+    $rec['ret']['log__nuZB'] = $log__nuZB;
+    $rec['ret']['log__arT'] = $log__arT;
+    $rec['test__arID'] = $test__arID;
+    $rec['src__arID'] = $src__arID;
+    $rec['ret__arID'] = $ret__arID;
+    yield $rec;
+  }
 }
