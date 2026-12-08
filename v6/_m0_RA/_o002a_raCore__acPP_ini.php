@@ -1401,7 +1401,7 @@ $pp = 'p002a-0b'; $pc = "Collect duplicates (\$errd) and undefineds (\$errn)";
             $errd[] = "$ep Errors [cn__DS => cxN__DS] already defined!";
           }
           $errd[] = "$src_tab [$RA_cn__DS => $RA_cxN__DS] - cn__DS($RA_cn__DS)";
-        } elseif (($src_arr_i != 1 || $src_tab != '_raTY__arP') && !isset($RA[RA_cn__DS][$RA_cxN__DS])) {
+        } elseif (($src_arr_i != 1 || $src_tab !== '_raTY__arP') && !isset($RA[RA_cn__DS][$RA_cxN__DS])) {
 
           $ep = "$pp-e2";
           if (!$errn) {
@@ -1423,13 +1423,13 @@ $pp = 'p002a-0c'; $pc = "Evaluate val__tyFLD and cn__TY";
     $val__tyFLD = $ra_arr['val__tyFLD'];
     $__tyFLD__cxN = $RA[RA_cn__DS][$val__tyFLD]['cxN__DS'];
     //de("1-1-1", $cn__DS, $val__tyFLD, $__tyFLD__cxN, $RA[RA_cn__DS][$__tyFLD__cxN]['cxF__EXPR']);
-    if (strpos($RA[RA_cn__DS][$__tyFLD__cxN]['cxF__EXPR'], '__tyFIE') !== false && $__tyFLD__cxN != '_fiEN') { // is it type the enamed value ?
+    if (strpos($RA[RA_cn__DS][$__tyFLD__cxN]['cxF__EXPR'], '__tyFIE') !== false && $__tyFLD__cxN !== '_fiEN') { // is it type the enamed value ?
       $val__bvPQ = substr($ra_arr['expl__bvKB'], strpos($ra_arr['expl__bvKB'], RA_sepVALUE) + $RA_sepVAL_len);
       if (strlen($val__bvPQ) > $_PQ_size) {
 
         $ep = "$pp-e3";
         $err[] = "$ep val__bvPQ($val__bvPQ) expl__bvKB part of cn__DS($cn__DS) is greater: $_PQ_size";
-      } elseif ($__tyFLD__cxN == '_fiES') {
+      } elseif ($__tyFLD__cxN === '_fiES') {
         $val__bvPQ_arr = explode(RA_sepLIST, $val__bvPQ);
         foreach ($val__bvPQ_arr as $val__bvPQ_el) {
           $val__bvPQ_el_arr = explode(RA_sepBACK, $val__bvPQ_el);
@@ -1454,7 +1454,7 @@ $pp = 'p002a-0c'; $pc = "Evaluate val__tyFLD and cn__TY";
     }
     if (1 == 1
         && isset($RA[RA_cn__DS][$cn__DS]['cn__TY'])
-        && ($cn__TY = $RA[RA_cn__DS][$cn__DS]['cn__TY']) != ''
+        && ($cn__TY = $RA[RA_cn__DS][$cn__DS]['cn__TY']) !== ''
         && !isset($RA[RA_cn__DS][$RA[RA_cn__DS][$cn__DS]['cn__TY']])
     ) {
 
@@ -1485,13 +1485,13 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
     $field_name = $src['_raOBJ__acPG_hie'][$src_i][$RA_raOBJ__acPG_hie_chi__OBJ];
     $log[] = "|$table_name|$field_name|" . $RA[RA_cn__DS][$field_name]['cxF__EXPR'] . "|";
     $multi__arP = 'NULL';
-    if ($RA[RA_cn__DS][$RA[RA_cn__DS][$table_name]['cxN__DS']]['cxF__EXPR'] != '_hieM') {
+    if ($RA[RA_cn__DS][$RA[RA_cn__DS][$table_name]['cxN__DS']]['cxF__EXPR'] !== '_hieM') {
 
       $ep = "$pp-e1";
       $err[] = "$ep Bad not like table object found($table_name) in \$src['_raOBJ__acPG_hie']";
     } else {
       if (!isset($dst[$table_name])) {
-        if ($prev_table != '') {
+        if ($prev_table !== '') {
           $sql =  rtrim(
             "CREATE table if not exists " . __get_table($prev_table)
             . " (" . $fields_desc[$prev_table] . $fields_keys[$prev_table] . $fields_constraints[$prev_table]
@@ -1536,15 +1536,15 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
             }
             $real_ty = $RA[RA_cn__DS][$__tyFLD]['val__bvPQ'] . ' ' . $RA[RA_cn__DS][$field_name]['ext__bvKB'];
             $fields_desc[$table_name] .= "\n  $field_name $real_ty,";
-            if (!in_array($old__tyFLD, ['__dsDB'])) {
+            if (!in_array($old__tyFLD, ['__dsDB'], true)) {
               $table_fields[$table_name] .= "$field_name,";
               $RA[RA_tables][$table_name][RA_tables_flds_desc][$field_name] = [
                 RA_desc__isKR => 0,
                 RA_desc__isSTR => (strpos($RA[RA_cn__DS][$RA[RA_cn__DS][$__tyFLD]['cxN__DS']]['cxF__EXPR'], '__tyFIS') !== FALSE ? 1 : 0),
                 RA_desc__isNULL => (strpos($RA[RA_cn__DS][$field_name]['ext__bvKB'], 'NOT NULL') !== false ? 0 : 1),
                 //RA_desc__isNULL => (substr($RA[RA_cn__DS][$field_name]['ext__bvKB'], 0, 4) == 'NULL' ? 1 : 0),
-                RA_desc__isEXPR => ($old__tyFLD == '__EXPR' ? 1 : 0),
-                RA_desc__srcName => ($src['_raOBJ__acPG_hie'][$src_i][$RA_raOBJ__acPG_hie_multi__OBJ] == ''
+                RA_desc__isEXPR => ($old__tyFLD === '__EXPR' ? 1 : 0),
+                RA_desc__srcName => ($src['_raOBJ__acPG_hie'][$src_i][$RA_raOBJ__acPG_hie_multi__OBJ] === ''
                   ? $field_name
                   : $src['_raOBJ__acPG_hie'][$src_i][$RA_raOBJ__acPG_hie_multi__OBJ]
                 ),
@@ -1562,7 +1562,7 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
           if (strpos($RA[RA_cn__DS][$__tyFLD]['cxF__EXPR'], '_icPG') !== FALSE) { //  is just PRIMARY KEY group
             $real_ty = "PRIMARY KEY (" . $RA[RA_cn__DS][$field_name]['cxF__EXPR'];
           } else {
-            if ($RA[RA_cn__DS][$__tyFLD]['cxN__DS'] == '_gkU') { // is it unical
+            if ($RA[RA_cn__DS][$__tyFLD]['cxN__DS'] === '_gkU') { // is it unical
               $real_ty .= "UNIQUE ";
             }
             $real_ty .= "KEY $field_name(" . $RA[RA_cn__DS][$field_name]['cxF__EXPR'];
@@ -1648,7 +1648,7 @@ $pp = 'p002a-0f'; $pc = "Format \$_raOBJ__arPD_seg[] with actual segement start 
           $ep = "$pp-e3";
           $err[] = "$ep Segment object agg($seg_agg__DS) agg_value($seg_agg__val) missmatch agg_value_pattern($pattern)";
         }
-        if ($RA[RA_cn__DS][$seg__DS]['cn__TY'] == '__arT') {
+        if ($RA[RA_cn__DS][$seg__DS]['cn__TY'] === '__arT') {
           $seg_tab = __get_table($seg__DS);
           $seg_agg_start = db_query("SELECT min(_arT) - 1 from $seg_tab")->fetchColumn() ?? 4294967295;
         } else {
@@ -1714,10 +1714,10 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
     $cn_str = '';
     $cn__arP = 0;
     foreach($RA[RA_tables][$seg__DS][RA_tables_flds_desc] as $cn_fld => $cn_fld_arr) {
-      if ($cn_str != '') {
+      if ($cn_str !== '') {
         $cn_str .= ", ";
       }
-      if ($cn_fld == 'cn__arP') {
+      if ($cn_fld === 'cn__arP') {
         $cn__arP = __get_cn__arP($cn__DS);
         $RA[RA_cn__DS][$cn__DS]['cn__arP'] = $cn__arP;
         $cn_str .= "$cn__arP";
@@ -1734,13 +1734,13 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
           $err_notDEF = "Bad not defined $cn_Name($cn_VAL) in cn__DS($cn__DS)";
 //de("0h-1-1", $cn_Name, $cn_VAL, $cn_fld_arr);
           if ($cn_fld_arr[RA_desc__isSTR]) {
-            if ($cn_arr[$cn_Name] == '' && $cn_fld_arr[RA_desc__isNULL]) {
+            if ($cn_arr[$cn_Name] === '' && $cn_fld_arr[RA_desc__isNULL]) {
               $cn_str .= 'NULL';
             } else {
               $cn_str .= "'". preg_replace("/([\\\\])(?!['\\\\])/", "\\\\\\\\" , preg_replace("/(?<![\\'])(['])(?!['])/", "''", $cn_VAL)) . "'";
             }
           } elseif($cn_fld_arr[RA_desc__isEXPR]) {
-            if ($cn_VAL == '') {
+            if ($cn_VAL === '') {
               if (!$cn_fld_arr[RA_desc__isNULL]) {
 
                 $ep = "$pp-e1";
@@ -1763,7 +1763,7 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
             }
             $cn_str .= "$cn_VAL";
           } elseif ($cn_fld_arr[RA_desc__isKR]) {
-            if ($cn_arr[$cn_Name] == '' && $cn_fld_arr[RA_desc__isNULL]) {
+            if ($cn_arr[$cn_Name] === '' && $cn_fld_arr[RA_desc__isNULL]) {
               $cn_str .= 'NULL';
             } else {
               if (!isset($RA[RA_cn__DS][$cn_VAL])) {
@@ -1836,7 +1836,7 @@ function __check_DB($table_name) { $pp = 'p002a-2a';
           $RA[RA_sq][] = "CREATE database $sname";
         }
       }
-      if ($RA[RA_curDB] != $sname) {
+      if ($RA[RA_curDB] !== $sname) {
         $RA[RA_curDB] = $sname;
         $RA[RA_sq][] = "USE $sname";
       }
@@ -1918,7 +1918,7 @@ function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-4a';
       }
     }
   }
-  //if (($hiEL ?? '') == '_numB:_altNUM') du($RA[RA_cn__DS][$exprVAL], $exprVAL, $RA[RA_cn__DS][$hiEL]);
+  //if (($hiEL ?? '') === '_numB:_altNUM') du($RA[RA_cn__DS][$exprVAL], $exprVAL, $RA[RA_cn__DS][$hiEL]);
   return $err;
 }
 /*

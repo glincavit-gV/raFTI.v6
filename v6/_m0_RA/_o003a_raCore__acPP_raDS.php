@@ -100,11 +100,11 @@ function __dsTE_trans(array $ds_arr) { $pp = "p003a-1a";
     $ds_el = $ds_arr[$ds_arr_i];
     do {
       $__dsTE_ret .= __rule_trans($ds_el);
-//de("1a-1-u1",$__dsTE_ret, $RA[RA_DS][DS_ruleFLD]); if(isset($RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]])) de("1a-2-u1",$RA[RA_DS][DS_FLD][$RA[RA_DS][DS_ruleFLD]],$RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]], $RA[RA_DS][DS_arr_i][$RA[RA_DS][DS_ruleFLD]]);
+//de("1a-1-u1",$ds_arr,$ds_el,$__dsTE_ret, $RA[RA_DS][DS_ruleFLD]); if(isset($RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]])) de("1a-2-u1",$RA[RA_DS][DS_FLD][$RA[RA_DS][DS_ruleFLD]],$RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]], $RA[RA_DS][DS_arr_i][$RA[RA_DS][DS_ruleFLD]]);
     } while (1 == 1
               && isset($RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]])
               && $RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]] > $RA[RA_DS][DS_arr_i][$RA[RA_DS][DS_ruleFLD]]
-              && $RA[RA_DS][DS_FLD][$RA[RA_DS][DS_ruleFLD]] == '_numR'
+              && $RA[RA_DS][DS_FLD][$RA[RA_DS][DS_ruleFLD]] === '_numR'
     );
   }
   return $__dsTE_ret;
@@ -131,7 +131,7 @@ function __rule_parse($rule_el) { $pp = 'p003a-3a';
   $parts = explode(RA_sepSTRUC, $rule_el);
   if (($parts_cnt = count($parts)) == 1) {
     $op = $rule_el;
-    if (!($is_set_op = isset($RA[RA_cn__DS][$op])) || $RA[RA_cn__DS][$op]['cxN__DS'] != '_tknNUM') {
+    if (!($is_set_op = isset($RA[RA_cn__DS][$op])) || $RA[RA_cn__DS][$op]['cxN__DS'] !== '_tknNUM') {
       $RA[RA_log][] = "$pp-e1 Bad operation($op) in rule($rule_el) isset(\$op)($is_set_op)";
     } else {
       $op_expr = explode(RA_sepADD, explode(RA_sepOPTION, $RA[RA_cn__DS][$op]['cxF__EXPR'])[0]);
@@ -145,7 +145,7 @@ function __rule_parse($rule_el) { $pp = 'p003a-3a';
     }
   } elseif ($parts_cnt == 2) {
     list($src_tkn, $op) = $parts;
-    if (!($is_set_op = isset($RA[RA_cn__DS][$op])) || $RA[RA_cn__DS][$op]['cxN__DS'] != '_tknNUM') {
+    if (!($is_set_op = isset($RA[RA_cn__DS][$op])) || $RA[RA_cn__DS][$op]['cxN__DS'] !== '_tknNUM') {
       $RA[RA_log][] = "$pp-e3 Bad operation($op) in rule($rule_el) isset(\$op)($is_set_op)";
     } else {
       $op_expr = explode(RA_sepADD, explode(RA_sepOPTION, $RA[RA_cn__DS][$op]['cxF__EXPR'])[0]);
@@ -159,7 +159,7 @@ function __rule_parse($rule_el) { $pp = 'p003a-3a';
   } else {
     $RA[RA_log][] = "$pp-e5 Bad rule($rule_el): structure depth > 2";
   }
-  if (!($is_set_src = isset($RA[RA_cn__DS][$src_tkn])) || !in_array($RA[RA_cn__DS][$src_tkn]['cxN__DS'], ['_altTKN', '_tknNUM'])) {
+  if (!($is_set_src = isset($RA[RA_cn__DS][$src_tkn])) || !in_array($RA[RA_cn__DS][$src_tkn]['cxN__DS'], ['_altTKN', '_tknNUM'], true)) {
     $RA[RA_log][] = "$pp-e6 Bad source($src_tkn) in rule($rule_el) isset(\$src)($is_set_src)";
   }
   $src_expr = explode(RA_sepOPTION, $RA[RA_cn__DS][$src_tkn]['cxF__EXPR']);
@@ -173,7 +173,7 @@ function __rule_parse($rule_el) { $pp = 'p003a-3a';
     'innPATT' => $innPATT,
     '_altTKN' => $_altTKN,
     '_altNUM' => $_altNUM,
-    'ruleFLD_sep' => ($ruleFLD == 'main__bvPQ' ? (in_array($_altTKN, ['_tknU', '_tknZ']) ? RA_sepSPACE : RA_sepWORD) : RA_sepADD_Q),
+    'ruleFLD_sep' => ($ruleFLD == 'main__bvPQ' ? (in_array($_altTKN, ['_tknU', '_tknZ'], true) ? RA_sepSPACE : RA_sepWORD) : RA_sepADD_Q),
   ];
 }
 
@@ -206,7 +206,7 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
       if (!isset($RA[RA_DS][DS_arr][$ruleFLD])) {
         $ruleFLD_src = $ruleFLD;
         $RA_cn__DS_src = $RA[RA_DS][DS_cn__DS];
-        if ($RA[RA_cn__DS][$_func_TKN]['cxF__EXPR'] != '') {
+        if ($RA[RA_cn__DS][$_func_TKN]['cxF__EXPR'] !== '') {
           $RA_cn__DS_src = $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src];
           if (!isset($RA[RA_cn__DS][$RA_cn__DS_src])) {
     
@@ -234,12 +234,12 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
   if (1 != 1
       || !$RA[RA_DS][DS_TKN_FLD]
       || (1 == 1
-          && $_altTKN != '_tknZ'
-          && $RA[RA_DS][DS_TKN_FLD] != $DS_TKN_FLD
+          && $_altTKN !== '_tknZ'
+          && $RA[RA_DS][DS_TKN_FLD] !== $DS_TKN_FLD
       )
   ) {
     $RA[RA_DS][DS_TKN_FLD] = $DS_TKN_FLD;
-    if ($RA[RA_cn__DS][$_func_TKN]['cxF__EXPR'] != '') {
+    if ($RA[RA_cn__DS][$_func_TKN]['cxF__EXPR'] !== '') {
       $arr = explode(RA_sepOPTION, $RA[RA_cn__DS][$_altTKN]['cxF__EXPR']);
       $_func_TKN = end($arr);
     }
@@ -248,7 +248,7 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
       $RA[RA_DS][DS_tkn_cnt][$ruleFLD][$tkn_i] = strlen($RA[RA_DS][DS_TKN_arr][$ruleFLD][$tkn_i]);
       $RA[RA_DS][DS_tkn_i][$ruleFLD][$tkn_i] = 0;
     }
-    if ($_altTKN == '_tknW' && $_altNUM != '_numR') {
+    if ($_altTKN == '_tknW' && $_altNUM !== '_numR') {
       $RA[RA_DS][DS_arr_cnt][$ruleFLD] = (int) $RA[RA_cn__DS][$_altNUM]['val__bvPQ'];
       $RA[RA_DS][DS_FLD][$ruleFLD] = $_altNUM = '_numR';
     }
@@ -263,7 +263,7 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
   }
   __check_err();
   $calc_ret = '';
-  if ($_altTKN != '_tknZ') {
+  if ($_altTKN !== '_tknZ') {
     if (strpos($RA[RA_cn__DS][$_altNUM]['cxF__EXPR'], '_altFUNC') !== false) {
       $_func_NUM = explode(RA_sepOPTION, $RA[RA_cn__DS][$_altNUM]['cxF__EXPR'])[0];
       $calc_ret = $_func_NUM($RA[RA_cn__DS][$_altNUM]['val__bvPQ'], '', $RA[RA_DS][DS_TKN_arr][$ruleFLD][$RA[RA_DS][DS_arr_i][$ruleFLD]]);
@@ -328,7 +328,7 @@ function _raDS_test_all() { $pp = "p003a-12a";
 
 function _raDS_test_one($cn__DS, $cnt = 0) { $pp = "p003a-13a";
   $ret__DS = _raDS_trans($cn__DS);
-  $msg = str_pad("\r " . ($cnt ? "$cnt - " : "") . "cn__DS($cn__DS) - " . (($ret_failed = ($ret__DS != $cn__DS)) ? "FAILED ret__DS($ret__DS)" : "Passed ... "), 160);
+  $msg = str_pad("\r " . ($cnt ? "$cnt - " : "") . "cn__DS($cn__DS) - " . (($ret_failed = ($ret__DS !== $cn__DS)) ? "FAILED ret__DS($ret__DS)" : "Passed ... "), 160);
   if ($ret_failed) dul([$msg. "\n"], 1);
   else echo $msg;
   return $ret_failed;

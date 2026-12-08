@@ -244,7 +244,7 @@ function __format_SQL($flds_str, $seg__arPV = '_logWDOG__arT', $cn__arP = 0) { $
     $RA[RA_sql][$seg__DS][RA_sql_str] = "INSERT into $seg_tab (" . $RA[RA_tables][$seg__DS][RA_tables_flds_str] . ") values ";
   }
   if (!$cn__arP && isset($RA[RA_seg__DS][$seg__DS])) {
-    if ($RA[RA_cn__DS][$seg__DS]['cn__TY'] == '__arT') {
+    if ($RA[RA_cn__DS][$seg__DS]['cn__TY'] === '__arT') {
       $cn__arP = $RA[RA_seg__DS][$seg__DS][RA_seg__DS_next]--;
     } else {
       $cn__arP = $RA[RA_seg__DS][$seg__DS][RA_seg__DS_next]++;

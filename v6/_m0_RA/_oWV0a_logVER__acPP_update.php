@@ -8,8 +8,8 @@ function _logVER_update() {
     SELECT * FROM ( VALUES  
       ('_arT','ref__svPQ','major__nuDB','minor__nuDB','new_build__nuDB','expl__svKB','cre__dsDB'),
 
-	 (4294967252,'@gV / ASUS-960 / _raDS',1,4,12,'_raDS _raDS integral test _chatQUE','2026-12-08 01:38:44.000'),
-	 (4294967253,'@gV / ASUS-960 / _RA',1,3,10,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-08 01:30:22.000'),
+	 (4294967252,'@gV / ASUS-960 / _raDS',1,4,26,'_raDS _raDS integral test _chatQUE','2026-12-08 01:38:44.000'),
+	 (4294967253,'@gV / ASUS-960 / _RA',1,3,16,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-08 01:30:22.000'),
 
 	 (4294967254,'@gV / webdev3.work.deeplace.md / _raDS',1,4,16,'_raDS _raDS integral test _chatQUE','2026-12-03 15:07:05.000'),
 	 (4294967255,'@gV / webdev3.work.deeplace.md / _RA',1,3,14,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-03 14:10:52.000'),
