@@ -12,5 +12,12 @@ $src__ac['_raRES__acPG_chat'] = [
   ['_raDS_v1_4_Review', 'c28:c24', '@gV', '_chatREP', '_raDS', '“... проблема эталона” - согласен - это проблема,'],
   ['_raDS_v1_4_Review', 'c29:c25', '@gV', '_chatREP', '_raDS', '“... воспроизводимость” - согласен - не гарантирована'],
   ['_raDS_v1_4_Review', 'c30', '@gV', '_chatQUE', '_raDS', 'Предлагаю тебе сформировать php процедуры, отдельно для _testComby1 и _testComby2.'],
+  ['_raDS_v1_4_Review', 'c31:c30', '@cG', '_chatREP', '_raDS', 'Оценка стиля PHP и границы реализации'],
+  ['_raDS_v1_4_Review', 'c32:c27:c30', '@cG', '_chatIDEA', '_raDS', 'Точная семантика Comby1 и Comby2'],
+  ['_raDS_v1_4_Review', 'c33:c30', '@cG', '_chatIDEA', '_raDS', 'Процедуры генерации и исполнения тестов'],
+  ['_raDS_v1_4_Review', 'c34:c28', '@cG', '_chatTODO', '_logVER__acTG_test_raDS_srcRET', 'P2 — разделение ошибки и отсутствия оценки'],
+  ['_raDS_v1_4_Review', 'c35:c29', '@cG', '_chatREP', '_logVER__acTG_test', 'Воспроизводимость в текущей сессии'],
+  ['_raDS_v1_4_Review', 'c36:c30', '@cG', '_chatTODO', '_raDS', 'P1 — изоляция ошибок и состояния интегрального теста'],
+  ['_raDS_v1_4_Review', 'c37:c30', '@cG', '_chatREP', '_raDS', 'Итог первого этапа и smoke-test'],
 
 ];
