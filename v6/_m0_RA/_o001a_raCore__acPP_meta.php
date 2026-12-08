@@ -343,20 +343,13 @@ function duv($ver, $ref_obj, $pp = 0) { $pp = ($pp ? $pp : "p001a-10a");
     $ref = $RA[RA_var]['ref'] . $ref_obj;
     $mami = "major__nuDB = $vers_0 and minor__nuDB = $vers_1";
     $where_s = "ref__svPQ = '$ref' and $mami";
-    $sql = "SELECT _arT as cn__arT, build__nuDB as vers_2 from $tname where $where_s";
-    //dz($sql);
-    $rows = db_query($sql)->fetchAll(\PDO::FETCH_ASSOC);
-    if ($rows) {
-      extract($rows[0]);
-      $vers_2++;
-      $RA[RA_sq][] = "UPDATE $tname set build__nuDB = $vers_2 where $where_s";
+    $vers_2 = db_query("SELECT max(build__nuDB) + 1 from $tname where ref__svPQ like '%$ref_obj' and $mami")->fetchColumn() ?? 0;
+    $cn__arT = db_query("SELECT _arT as cn__arT from $tname where $where_s")->fetchColumn() ?? 0;
+    if ($cn__arT) {
+      $RA[RA_sq][] = "UPDATE $tname set build__nuDB = $vers_2 where _arT = $cn__arT";
     } else {
-      $sql = "SELECT max(build__nuDB) + 1 from $tname where ref__svPQ like '%$ref_obj' and $mami";
-      //echo "\n$sql\n";
-      $vers_2 = db_query($sql)->fetchColumn() ?? 0;
-      $cn__arT = __format_SQL("'$ref', $vers_0, $vers_1, $vers_2, '$expl'", '_logVER__arT');
+      $cn__arT = __format_SQL("'$ref', $vers_0, $vers_1, $vars_2, '$expl'", '_logVER__arT');
     }
-    //du($ver, $ref_obj, $vers_2);
     __format_SQL("$cn__arT, $vers_2", '_logVER__acTG_build', 1);
     __exec_SQL();
     dul(["\n$pp Set verssion: $ver, build: $vers_2\n"], 1);

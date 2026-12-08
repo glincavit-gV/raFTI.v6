@@ -318,7 +318,7 @@ function _raDS_test_all() { $pp = "p003a-12a";
   echo "\n";
   $cnt = $errs = 0;
   foreach ($RA[RA_cn__DS] as $cn__DS => $cn_arr) if (isset($cn_arr['te__EXPR'])) if (_raDS_test_one($cn__DS, ++$cnt)) $errs++;
-  dul(["\nTotal test FAILED($errs) from($cnt)"], 1);
+  dul(["\nTotal test FAILED($errs) from($cnt)\n"], 1);
   return $errs;
 }
 
@@ -341,8 +341,7 @@ function _raDS_test_integral() { $pp = "p003a-15a";
   _raCore_iniTables();
   $RA[RA_sql_stop] = 0;
   dul(["$pp-s1 Test Integral running ...\n"], 1);
-  if (_raDS_test_all()) dz(["1. Test ALL - FAILED!"], 1);
-  dul (["1. Test ALL -  Pased ..."], 1); 
-  echo "\n";
+  if (_raDS_test_all()) dz(["\n1. Test ALL - FAILED!\n"], 1);
+  dul (["\n1. Test ALL -  Pased ...\n"], 1); 
   $cnt = $errs = 0;
 }
