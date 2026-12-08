@@ -300,7 +300,11 @@ function __check_err() { $pp = "p003a-11a";
   global $RA;
   if ($RA[RA_log]) {
     $msg = end($RA[RA_log]);
-    dul($RA[RA_log]);
+    $cn__arT = dul($RA[RA_log]);
+    if (($RA[RA_DS][DS_testComby_ID] ?? 0)) {
+      $table = __get_table('_logVER__acTG_test_raDS_srcRET');
+      db_query("UPDATE $table set log__arT = $cn__arT where _arID = " . $RA[RA_DS][DS_testComby_ID]);
+    }
     throw new Exception($msg);
   }
   return false;

@@ -19,5 +19,6 @@ $src__ac['_raRES__acPG_chat'] = [
   ['_raDS_v1_4_Review', 'c35:c29', '@cG', '_chatREP', '_logVER__acTG_test', 'Воспроизводимость в текущей сессии'],
   ['_raDS_v1_4_Review', 'c36:c30', '@cG', '_chatTODO', '_raDS', 'P1 — изоляция ошибок и состояния интегрального теста'],
   ['_raDS_v1_4_Review', 'c37:c30', '@cG', '_chatREP', '_raDS', 'Итог первого этапа и smoke-test'],
+  ['_raDS_v1_4_Review', 'c38:c33', '@gV', '_chatQUE', '_raDS', 'Организовал запуск только _testComby1 для заданных коннтсантных объектов'],
 
 ];

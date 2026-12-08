@@ -56,6 +56,13 @@ function _raRES_iniChat() {
     ['_RA_v1_3_Review', 'c25:c18', '@gV', '_chatREP', '', 'про согласованное ведение изменений…'],
     ['_RA_v1_3_Review', 'c26:c19', '@gV', '_chatDONE', '', 'На счет “... полной истории”'],
     ['_RA_v1_3_Review', 'c27:_raDS_v1_4_Review.c30', '@gV', '_chatQUE', '_RA + _raDS', 'Предлагаю переключится на запрос'],
+    ['_RA_v1_3_Review', 'c28:c23:c24', '@cG', '_chatREP', '_raRES__acPG_chat', 'Переход на fcc__EXPR и принятый формат протокола'],
+    ['_RA_v1_3_Review', 'c29:c23:c4', '@cG', '_chatTODO', '_raRES__acPG_chat', 'P1 — проверка базовой метки и существования адресата в ресурсе'],
+    ['_RA_v1_3_Review', 'c30:c23:c27', '@cG', '_chatTODO', '_raRES__acPG_chat', 'P1 — рассинхронизация типа c23 и межфайловой метки c27'],
+    ['_RA_v1_3_Review', 'c31:c13:c7', '@cG', '_chatTODO', '_RA', 'P1 — обратимость SQL-экранирования и сохранение c13'],
+    ['_RA_v1_3_Review', 'c32:c25:c26', '@cG', '_chatREP', '_logVER__arT', 'MAX достаточен для текущего этапа'],
+    ['_RA_v1_3_Review', 'c33:c26', '@cG', '_chatTODO', '_logVER__arT', 'P1 — опечатка vars_2 в duv и первый build'],
+    ['_RA_v1_3_Review', 'c34:c27:_raDS_v1_4_Review.c30', '@cG', '_chatREP', '_raDS', 'Переход к процедурам интегрального тестирования'],
 
     ['_raDS_v1_4_Review', 'c1', '@gV', '_chatQUE', '_raDS', 'Текущее состояние raDS'],
     ['_raDS_v1_4_Review', 'c2:c1', '@cG', '_chatREP', '_raDS', 'Интегральное тестирование: контекст'],
@@ -67,6 +74,14 @@ function _raRES_iniChat() {
     ['_raDS_v1_4_Review', 'c28:c24', '@gV', '_chatREP', '_raDS', '“... проблема эталона” - согласен - это проблема,'],
     ['_raDS_v1_4_Review', 'c29:c25', '@gV', '_chatREP', '_raDS', '“... воспроизводимость” - согласен - не гарантирована'],
     ['_raDS_v1_4_Review', 'c30', '@gV', '_chatQUE', '_raDS', 'Предлагаю тебе сформировать php процедуры, отдельно для _testComby1 и _testComby2.'],
+    ['_raDS_v1_4_Review', 'c31:c30', '@cG', '_chatREP', '_raDS', 'Оценка стиля PHP и границы реализации'],
+    ['_raDS_v1_4_Review', 'c32:c27:c30', '@cG', '_chatIDEA', '_raDS', 'Точная семантика Comby1 и Comby2'],
+    ['_raDS_v1_4_Review', 'c33:c30', '@cG', '_chatIDEA', '_raDS', 'Процедуры генерации и исполнения тестов'],
+    ['_raDS_v1_4_Review', 'c34:c28', '@cG', '_chatTODO', '_logVER__acTG_test_raDS_srcRET', 'P2 — разделение ошибки и отсутствия оценки'],
+    ['_raDS_v1_4_Review', 'c35:c29', '@cG', '_chatREP', '_logVER__acTG_test', 'Воспроизводимость в текущей сессии'],
+    ['_raDS_v1_4_Review', 'c36:c30', '@cG', '_chatTODO', '_raDS', 'P1 — изоляция ошибок и состояния интегрального теста'],
+    ['_raDS_v1_4_Review', 'c37:c30', '@cG', '_chatREP', '_raDS', 'Итог первого этапа и smoke-test'],
+    ['_raDS_v1_4_Review', 'c38:c33', '@gV', '_chatQUE', '_raDS', 'Организовал запуск только _testComby1 для заданных коннтсантных объектов'],
 
   ];
   return $src__ac;

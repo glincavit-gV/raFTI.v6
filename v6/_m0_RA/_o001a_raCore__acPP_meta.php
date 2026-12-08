@@ -32,6 +32,7 @@ const DS_ruleFLD = 7;
 const DS_FLD = 8;
 const DS_TKN_arr = 9;
 const DS_TKN_FLD = 10;
+const DS_testComby_ID = 11;
 
 const DS_ret_dst = 0;
 const DS_ret_dso = 1;
@@ -383,6 +384,7 @@ function dul(array $log, $echo_it = 0) { $pp = "p001a-11a";
     du($RA[RA_log]);
   }
   $RA[RA_log] = [];
+  return $cn__arT;
 }
 
 function duz(array $log, $ref = 'NULL') { $pp = "p001a-12a";
