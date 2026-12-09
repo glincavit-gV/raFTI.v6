@@ -349,7 +349,7 @@ function duv($ver, $ref_obj, $pp = 0) { $pp = ($pp ? $pp : "p001a-10a");
     if ($cn__arT) {
       $RA[RA_sq][] = "UPDATE $tname set build__nuDB = $vers_2 where _arT = $cn__arT";
     } else {
-      $cn__arT = __format_SQL("'$ref', $vers_0, $vers_1, $vars_2, '$expl'", '_logVER__arT');
+      $cn__arT = __format_SQL("'$ref', $vers_0, $vers_1, $vers_2, '$expl'", '_logVER__arT');
     }
     __format_SQL("$cn__arT, $vers_2", '_logVER__acTG_build', 1);
     __exec_SQL();

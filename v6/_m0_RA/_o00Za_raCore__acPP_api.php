@@ -37,10 +37,13 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         $RA[RA_sql_stop] = 1;
         _raCore_iniTables();
         $RA[RA_sql_stop] = 0;
-        require_once '_o0R1a_raRES__acPD/code/_raDS_testComby.php'; // путь относительно каталога review
+        // $cn = '_tknD + _numB:_altNUM'; dz($RA[RA_cn__DS][$cn], $RA[RA_cn__DS][key($RA[RA_cn__DS][$cn]['exprARR'])]);
+        require_once __DIR__ . '/_o004a_raCore__acPP_raDS_testComby.php';
+        db_query("DELETE from _wRA_LOG._oWV2a_logVER__acTG_test");
         $seed = 12345;
-        foreach (_raDS_testComby_run(_raDS_testComby1($seed, ['_RA', '_raDS'])) as $rec) {
-        de("1-1-1", $rec['ret']);
+        $cn__VER = _raDS_testComby_version(1, 4);
+        foreach (_raDS_testComby_db(_raDS_testComby1($seed, ['_RA', '_raDS']), $cn__VER) as $rec) {
+          de("1-1-1", $rec['ret__arID'], $rec['ret']);
         }
         // foreach (_raDS_testComby_run(_raDS_testComby2($seed, ['_RA'], 32)) as $rec) print_r($rec['ret']);
         break;

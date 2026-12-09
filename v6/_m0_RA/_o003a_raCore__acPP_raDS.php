@@ -2,13 +2,14 @@
 include_once '_o001a_raCore__acPP_meta.php';
 include_once '_o002a_raCore__acPP_ini.php';
 
-function _raDS_trans($cn__DS) { $pp = "p003a-0a";
+function _raDS_trans($cn__DS, $testComby_ID = 0) { $pp = "p003a-0a";
   global $RA;
   $_DS_ref = "_raDS";
   $_DS_ver = "1.4.$_DS_ref _raDS integral test _chatQUE";
   if (!($RA[RA_ver_stop]++)) duv($_DS_ver, $_DS_ref, $pp);
 //de("0a-1-u1 $cn__DS");
   $RA[RA_DS] = $DS_ret = [];
+  $RA[RA_DS][DS_testComby_ID] = $testComby_ID;
   $RA[RA_DS][DS_cn__DS] = $cn__DS;
   $RA[RA_DS][DS_ruleFLD] = $RA[RA_DS][DS_TKN_FLD] = 0;
   extract($RA[RA_cn__DS][$RA[RA_DS][DS_cn__DS]], EXTR_PREFIX_ALL, 'DS');
@@ -138,7 +139,7 @@ function __rule_parse($rule_el) { $pp = 'p003a-3a';
       if (count($op_expr) != 2) {
         $RA[RA_log][] = "$pp-e2 Bad operation definition($op).cxF__EXPR elements count != 2";
       } else {
-        $src_tkn = $_altTKN = $op_expr[0];
+        $src_tkn = $_altTKN = (strpos($RA[RA_cn__DS][$op_expr[0]]['cxF__EXPR'], '_altFUNC') === false ? '_tknA' : $op_expr[0]);
         $_altNUM = $op_expr[1];
         $innPATT = $RA[RA_cn__DS]['_exM']['val__bvPQ'];
       }
@@ -197,38 +198,31 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
   }
   $outPATT = $RA[RA_cn__DS][$_altTKN]['val__bvPQ'];
   if (!isset($RA[RA_DS][DS_FLD][$ruleFLD])) {
-    $cxF__EXPR = $RA[RA_cn__DS][$_altTKN]['cxF__EXPR'];
-    if (strpos($cxF__EXPR, '_altFUNC') === false) {
-    
-      $ep = "$pp-e1";
-      $RA[RA_log][] = "$ep cn__DS($cn__DS) rule_el($rule_el) has bad _altTKN($_altTKN) - not _altFUNC like token in cxF__EXPR($cxF__EXPR) field";
-    } else {
-      if (!isset($RA[RA_DS][DS_arr][$ruleFLD])) {
-        $ruleFLD_src = $ruleFLD;
-        $RA_cn__DS_src = $RA[RA_DS][DS_cn__DS];
-        if ($RA[RA_cn__DS][$_func_TKN]['cxF__EXPR'] !== '') {
-          $RA_cn__DS_src = $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src];
-          if (!isset($RA[RA_cn__DS][$RA_cn__DS_src])) {
-    
-            $ep = "$pp-e2";
-            $RA[RA_log][] = "$ep cn__DS($cn__DS) rule_el($rule_el) _altTKN($_altTKN) - Not defined reference ($ref_val)";
-          } else {
-            $ruleFLD_src = $RA[RA_cn__DS][$_func_TKN]['cxF__EXPR'];
-            $ruleFLD_sep = '###';
-            if ($ruleFLD_src == 'main__bvPQ') {
-              $ruleFLD_sep = RA_sepWORD;
-            }
-          }
-          $RA[RA_DS][DS_arr][$ruleFLD] = preg_split("/$ruleFLD_sep/", $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src]);
+    if (!isset($RA[RA_DS][DS_arr][$ruleFLD])) {
+      $ruleFLD_src = $ruleFLD;
+      $RA_cn__DS_src = $RA[RA_DS][DS_cn__DS];
+      if ($RA[RA_cn__DS][$_func_TKN]['cxF__EXPR'] !== '') {
+        $RA_cn__DS_src = $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src];
+        if (!isset($RA[RA_cn__DS][$RA_cn__DS_src])) {
+  
+          $ep = "$pp-e2";
+          $RA[RA_log][] = "$ep cn__DS($cn__DS) rule_el($rule_el) _altTKN($_altTKN) - Not defined ($RA_cn__DS_src) for ruleFLD_src($ruleFLD_src)";
         } else {
-          $RA[RA_DS][DS_arr][$ruleFLD] = preg_split("/$ruleFLD_sep/", explode(RA_sepOPTION, $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src])[0]);
+          $ruleFLD_src = $RA[RA_cn__DS][$_func_TKN]['cxF__EXPR'];
+          $ruleFLD_sep = '###';
+          if ($ruleFLD_src == 'main__bvPQ') {
+            $ruleFLD_sep = RA_sepWORD;
+          }
         }
-        $RA[RA_DS][DS_arr_cnt][$ruleFLD] = count($RA[RA_DS][DS_arr][$ruleFLD]);
-        $RA[RA_DS][DS_arr_i][$ruleFLD] = 0;
+        $RA[RA_DS][DS_arr][$ruleFLD] = preg_split("/$ruleFLD_sep/", $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src]);
+      } else {
+        $RA[RA_DS][DS_arr][$ruleFLD] = preg_split("/$ruleFLD_sep/", explode(RA_sepOPTION, $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src])[0]);
       }
-//de("3a-1-u2",$ruleFLD_src,$ruleFLD_sep, $innPATT, $outPATT, $RA[RA_cn__DS][$_altNUM]['val__bvPQ'],  $RA[RA_DS][DS_arr][$ruleFLD]);
-      $RA[RA_DS][DS_FLD][$ruleFLD] = $_altNUM;
+      $RA[RA_DS][DS_arr_cnt][$ruleFLD] = count($RA[RA_DS][DS_arr][$ruleFLD]);
+      $RA[RA_DS][DS_arr_i][$ruleFLD] = 0;
     }
+//de("3a-1-u2",$ruleFLD_src,$ruleFLD_sep, $innPATT, $outPATT, $RA[RA_cn__DS][$_altNUM]['val__bvPQ'],  $RA[RA_DS][DS_arr][$ruleFLD]);
+    $RA[RA_DS][DS_FLD][$ruleFLD] = $_altNUM;
   }
   $DS_TKN_FLD = $ruleFLD . $_altTKN;
   if (1 != 1
@@ -300,11 +294,7 @@ function __check_err() { $pp = "p003a-11a";
   global $RA;
   if ($RA[RA_log]) {
     $msg = end($RA[RA_log]);
-    $cn__arT = dul($RA[RA_log]);
-    if (($RA[RA_DS][DS_testComby_ID] ?? 0)) {
-      $table = __get_table('_logVER__acTG_test_raDS_srcRET');
-      db_query("UPDATE $table set log__arT = $cn__arT where _arID = " . $RA[RA_DS][DS_testComby_ID]);
-    }
+    if (!($RA[RA_DS][DS_testComby_ID] ?? 0)) dul($RA[RA_log]);
     throw new Exception($msg);
   }
   return false;
