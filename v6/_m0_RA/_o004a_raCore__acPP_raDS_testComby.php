@@ -51,6 +51,7 @@ function __raDS_testComby_catalog(array $obj_arr, array $src_tkn_arr) { $pp = 'p
   ksort($objs, SORT_STRING);
   $rules = array_keys($rule_arr);
   $abrs = array_keys($abr_arr);
+  de('1-1-1', $rules,$abrs,$op_arr,$objs); dz("stop");
   sort($rules, SORT_STRING);
   sort($abrs, SORT_STRING);
   return [$objs, $rules, $abrs];
@@ -76,7 +77,12 @@ function __raDS_testComby_case($ty, $seed, $cn__DS, array $cn_arr, array $re_arr
 }
 
 function _raDS_testComby1($seed = 0, array $obj_arr = [], array $src_tkn_arr = []) { $pp = 'p004a-test-3';
-  if (!$seed) $seed = random_int(1, 2147483647);
+  global $RA;
+  if (!$seed) {
+    $obj_TY_cnt  = $RA[RA_seg__DS]['_arTY__arP'][RA_seg__DS_next] - $RA[RA_seg__DS]['_arTY__arP'][RA_seg__DS_start];
+    $obj_cnt = $obj_TY_cnt + $RA[RA_seg__DS]['_arOBJ__arP'][RA_seg__DS_next] - $RA[RA_seg__DS]['_arOBJ__arP'][RA_seg__DS_start];
+    $seed = random_int(0, $obj_cnt);
+  }
   list($objs, $rules, $abrs) = __raDS_testComby_catalog($obj_arr, $src_tkn_arr);
   foreach ($objs as $cn__DS => $cn_arr) {
     $re_arr = explode(RA_sepLIST, $cn_arr['rule__EXPR']);

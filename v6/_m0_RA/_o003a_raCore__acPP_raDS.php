@@ -101,11 +101,11 @@ function __dsTE_trans(array $ds_arr) { $pp = "p003a-1a";
     $ds_el = $ds_arr[$ds_arr_i];
     do {
       $__dsTE_ret .= __rule_trans($ds_el);
-//de("1a-1-u1",$ds_arr,$ds_el,$__dsTE_ret, $RA[RA_DS][DS_ruleFLD]); if(isset($RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]])) de("1a-2-u1",$RA[RA_DS][DS_FLD][$RA[RA_DS][DS_ruleFLD]],$RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]], $RA[RA_DS][DS_arr_i][$RA[RA_DS][DS_ruleFLD]]);
+de("1a-1-u1",$ds_arr,$ds_el,$__dsTE_ret, $RA[RA_DS][DS_ruleFLD]); if(isset($RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]])) de("1a-2-u1",$RA[RA_DS][DS_FLD][$RA[RA_DS][DS_ruleFLD]],$RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]], $RA[RA_DS][DS_arr_i][$RA[RA_DS][DS_ruleFLD]]);
     } while (1 == 1
               && isset($RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]])
               && $RA[RA_DS][DS_arr_cnt][$RA[RA_DS][DS_ruleFLD]] > $RA[RA_DS][DS_arr_i][$RA[RA_DS][DS_ruleFLD]]
-              && $RA[RA_DS][DS_FLD][$RA[RA_DS][DS_ruleFLD]] === '_numR'
+              && $RA[RA_DS][DS_FLD][$RA[RA_DS][DS_ruleFLD]]
     );
   }
   return $__dsTE_ret;
@@ -190,7 +190,7 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
     return '';
   }
   $_altNUM_add = (int) $RA[RA_cn__DS][$_altNUM_for_cnt]['val__bvPQ'];
-//de("3a-1-u1",$_altNUM_add, $rule_arr);
+de("3a-1-u1",$_altNUM_add, $_altNUM_for_cnt, $rule_arr);
   if ($_altTKN == '_tknZ' && $RA[RA_DS][DS_ruleFLD]) {
     $ruleFLD = $RA[RA_DS][DS_ruleFLD];
   } else {
@@ -218,12 +218,12 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
       } else {
         $RA[RA_DS][DS_arr][$ruleFLD] = preg_split("/$ruleFLD_sep/", explode(RA_sepOPTION, $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src])[0]);
       }
-      $RA[RA_DS][DS_arr_cnt][$ruleFLD] = count($RA[RA_DS][DS_arr][$ruleFLD]);
       $RA[RA_DS][DS_arr_i][$ruleFLD] = 0;
     }
-//de("3a-1-u2",$ruleFLD_src,$ruleFLD_sep, $innPATT, $outPATT, $RA[RA_cn__DS][$_altNUM]['val__bvPQ'],  $RA[RA_DS][DS_arr][$ruleFLD]);
-    $RA[RA_DS][DS_FLD][$ruleFLD] = $_altNUM;
+de("3a-1-u2",$ruleFLD_src,$ruleFLD_sep, $innPATT, $outPATT, $RA[RA_cn__DS][$_altNUM]['val__bvPQ'],  $RA[RA_DS][DS_arr][$ruleFLD]);
+    $RA[RA_DS][DS_FLD][$ruleFLD] = ($_altNUM === '_numR' || $_altTKN === '_tknW' ? 1 : 0);
   }
+  $RA[RA_DS][DS_arr_cnt][$ruleFLD] = count($RA[RA_DS][DS_arr][$ruleFLD]);
   $DS_TKN_FLD = $ruleFLD . $_altTKN;
   if (1 != 1
       || !$RA[RA_DS][DS_TKN_FLD]
@@ -244,9 +244,8 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
     }
     if ($_altTKN == '_tknW' && $_altNUM !== '_numR') {
       $RA[RA_DS][DS_arr_cnt][$ruleFLD] = (int) $RA[RA_cn__DS][$_altNUM]['val__bvPQ'];
-      $RA[RA_DS][DS_FLD][$ruleFLD] = $_altNUM = '_numR';
     }
-//de("3a-1-u3", $_altNUM_add, $_altNUM, $_func_TKN,$RA[RA_DS][DS_arr_cnt][$ruleFLD], $RA[RA_DS][DS_arr_i][$ruleFLD], $RA[RA_DS][DS_tkn_cnt][$ruleFLD], $RA[RA_DS][DS_tkn_i][$ruleFLD], $RA[RA_DS][DS_TKN_arr][$ruleFLD]);    
+de("3a-1-u3", $_altNUM_add, $_altNUM, $_func_TKN,$RA[RA_DS][DS_arr_cnt][$ruleFLD], $RA[RA_DS][DS_arr_i][$ruleFLD], $RA[RA_DS][DS_tkn_cnt][$ruleFLD], $RA[RA_DS][DS_tkn_i][$ruleFLD], $RA[RA_DS][DS_TKN_arr][$ruleFLD]);    
   }
   if ($RA[RA_DS][DS_arr_cnt][$ruleFLD] <= $RA[RA_DS][DS_arr_i][$ruleFLD]) {
 

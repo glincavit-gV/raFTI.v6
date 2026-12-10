@@ -133,7 +133,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_tknF', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut' // exclude all after type prefix and leave only 1-st symbol of fixie
       , 'fixe -- words represented in mor-phe-me to use as legature : /(?<=__).*|(?!\b[a-z])[a-z]|[[:punct:]]/i', '__evPQ', '_cxN._NA , _WR , _sUU', '_/ds'],
     ['_tknN', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut' // exclude all after type prefix and leave all after 1-st upper case
-      , '_cN -- use symbols from part _cN : /(?<=__).*|[[:punct:]]|[a-z0-9]+(?=[A-Z].*)/', '__evPQ', '_cxN._NA , _NA , _sUU', '_/ds'],
+      , '_cN -- use symbols from part _cN : /(?<=__).*|[[:punct:]]|^(?:[a-z0-9]+(?=[A-Z].*)|.*$)/', '__evPQ', '_cxN._NA , _NA , _sUU', '_/ds'],
     ['_tknX', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut' // exclude all after type prefix and leave all before 1-st upper case
       , '_cX -- use symbols from part _cX : /(?<=__).*|[[:punct:]]|[A-Z]+|(?<=[A-Z]).*/', '__evPQ', '_cxN._NA , _NA , _sUU', '_/ds'],
     ['_tknU', '_altTKN', 'main__bvPQ:_altFUNC:__unTuch'
@@ -143,9 +143,9 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_exV', '_altTKN', 'val__bvPQ:_altFUNC:__eraseInnOut'
       , 'expl__bvKB -- use this field content : /(?<=__).*|[[:punct:]]/', '__evPQ', '_exM._AD , _cxF._AS , _sUU', '_/ds'],
     ['_exMT', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut'
-      , '_exM type part of this field content : /.*(?=__)|[[:punct:]]/', '__evPQ', '_AA , _AS , _zUU', '_/ds'],
+      , '_exM type part of this field content : /^(?:.*__|.*$)|[[:punct:]]/', '__evPQ', '_AA , _AS , _zUU', '_/ds'],
     ['_exVT', '_altTKN', 'val__bvPQ:_altFUNC:__eraseInnOut'
-      , '_exV type part of this field content : /.*(?=__)|[[:punct:]]/', '__evPQ', '_AA , _AS , _zUU', '_/ds'],
+      , '_exV type part of this field content : /^(?:.*__|.*$)|[[:punct:]]/', '__evPQ', '_AA , _AS , _zUU', '_/ds'],
     ['_exMO', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut'
       , '_exM option part of this field content : /.*(?=[[:punct:]])|[[:punct:]]/', '__evPQ', '_AA , _AS , _zUU', '_/ds'],
     ['_exVO', '_altTKN', 'val__bvPQ:_altFUNC:__eraseInnOut'
@@ -163,9 +163,9 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_cxF', '_altTKN', 'cxF__EXPR:_altFUNC:__eraseInnOut'
       , ' -- use this field content : /(?<=__).*|[[:punct:]]/', '__evPQ', '_cxF._AA , _ZZ , _zzz', '_/ds'],
     ['_cxNT', '_altTKN', 'cxN__DS:_altFUNC:__eraseInnOut'
-      , 'type part of this field content : /.*(?=__)|[[:punct:]]/', '__evPQ', '_cxF._AA , _AS , _zUU', '_/ds'],
+      , 'type part of this field content : /^(?:.*__|.*$)|[[:punct:]]/', '__evPQ', '_cxF._AA , _AS , _zUU', '_/ds'],
     ['_cxFT', '_altTKN', 'cxF__EXPR:_cxF:_altFUNC:__eraseInnOut'
-      , 'type part of this field content : /.*(?=__)|[[:punct:]]/', '__evPQ', '_cxF._AA , _AS , _zUU', '_/ds'],
+      , 'type part of this field content : /^(?:.*__|.*$)|[[:punct:]]/', '__evPQ', '_cxF._AA , _AS , _zUU', '_/ds'],
     ['_cxNO', '_altTKN', 'cxN__DS:_altFUNC:__eraseInnOut'
       , 'option part of this field content : /.*(?=[[:punct:]])|[[:punct:]]/', '__evPQ', '_cxF._AA , _AS , _zUU', '_/ds'],
     ['_cxFO', '_altTKN', 'cxF__EXPR:_altFUNC:__eraseInnOut'
@@ -224,7 +224,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_AP', '_tknNUM', '_tknA + _numP:_altNUM', ' -- use any pintet (vocals or consonants) symbols : 5', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_APS', '_tknNUM', '_tknA + _numPS:_altNUM', ' -- use any pintet (vocals or consonants) symbols : 6', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_APD', '_tknNUM', '_tknA + _numPD:_altNUM', ' -- use any pintet (vocals or consonants) symbols : 7', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
-    ['_AO', '_tknNUM', '_tknA + _numO:_altNUM', ' -- use any octet (vocals or consonants) symbols : 0', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
+    ['_AO', '_tknNUM', '_tknA + _numO:_altNUM', ' -- use any octet (vocals or consonants) symbols : 8', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_IS', '_tknNUM', '_tknI + _numS:_altNUM', ' -- singlet any invers (from back to front) : -1', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_ID', '_tknNUM', '_tknI + _numD:_altNUM', ' -- duplet --//-- : -2', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_IT', '_tknNUM', '_tknI + _numT:_altNUM', ' -- triplet --//-- : -3', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
@@ -234,7 +234,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_VT', '_tknNUM', '_tknV + _numT:_altNUM', ' -- use vocals triplet symbols : 3', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_CS', '_tknNUM', '_tknC + _numS:_altNUM', ' -- use consonant singlet symbol : 1', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_CD', '_tknNUM', '_tknC + _numD:_altNUM', ' -- use consonant duplet symbols : 2', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
-    ['_CT', '_tknNUM', '_tknC + _numT:_altNUM', ' -- use consonant triplet symbols : 3', '__enZB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
+    ['_CT', '_tknNUM', '_tknC + _numT:_altNUM', ' -- use consonant triplet symbols : 3', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_LS', '_tknNUM', '_tknL + _numS:_altNUM', ' -- use singlet ligature 1-st symbol : 1', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_LD', '_tknNUM', '_tknL + _numD:_altNUM', ' -- use duplet ligature 1-st symbol : 2', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_LT', '_tknNUM', '_tknL + _numT:_altNUM', ' -- use triplet ligature 1-st symbol : 3', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
@@ -289,7 +289,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_GD', '_tknNUM', '_tknG + _numD:_altNUM', ' -- number - 2 ^ _numG * _numD : 2147483648', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_GQ', '_tknNUM', '_tknG + _numQ:_altNUM', ' -- number - 2 ^ _numG * _numQ : 4294967296', '__evDB', '_ZZ , _cxF._NR , _UUU', '_/ds'],
     ['_dsABR', '_raDS', '_raTE', 'abris -- rule for capitalisation abris of _raDS in 3 parts', '__enZB', '_cxN._NA , _AT , _sUU', '_/ds'],
-    ['_tyABR', '_dsABR', '_raTY', ' -- type of abris', '__enZB', '_cxF._NA , _cxN._NA , _sUU', '_/ds'],
+    ['_tyABR', '_raTY', '_dsABR', ' -- type of abris', '__enZB', '_cxN._NA , _cxF._NA , _sUU', '_/ds'],
     ['_abrZ', '_tyABR', '', 'zero -- capitalisation = leave as is', '__enZB', '_cxN._NA , _WR , _sUU', '_/ds'],
     ['_abrS', '_tyABR', '', 'stringify -- capitalisation = lower case', '__enZB', '_cxN._NA , _WR , _sUU', '_/ds'],
     ['_abrU', '_tyABR', '', 'upper -- case - capitalisation = upper case', '__enZB', '_cxN._NA , _WR , _sUU', '_/ds'],
