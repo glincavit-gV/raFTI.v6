@@ -2,10 +2,11 @@
 include_once '_o001a_raCore__acPP_meta.php';
 include_once '_o0R2a_raRES__acPP_ini.php';
 
-function _raCore_iniTables() { $pp = 'p002a-0a';
+function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
   global $RA;
+  $RA[RA_sql_stop] = $stop_SQL;
   $_OM_ref = "_RA";
-  $_OM_ver = "1.3.$_OM_ref updates to _raRES__acPG_chat and __tyCHAT";
+  $_OM_ver = "1.4.$_OM_ref updates to _raRES__acPG_chat and __tyCHAT";
   $RA_raTY__DS_cn__DS = 0;
   $RA_raTY__DS_cxN__DS = 1;
   $cons = 'bcdfghjklmnpqrstvwxyz';
@@ -133,7 +134,7 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_tknF', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut' // exclude all after type prefix and leave only 1-st symbol of fixie
       , 'fixe -- words represented in mor-phe-me to use as legature : /(?<=__).*|(?!\b[a-z])[a-z]|[[:punct:]]/i', '__evPQ', '_cxN._NA , _WR , _sUU', '_/ds'],
     ['_tknN', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut' // exclude all after type prefix and leave all after 1-st upper case
-      , '_cN -- use symbols from part _cN : /(?<=__).*|[[:punct:]]|^(?:[a-z0-9]+(?=[A-Z].*)|.*$)/', '__evPQ', '_cxN._NA , _NA , _sUU', '_/ds'],
+      , '_cN -- use symbols from part _cN : /\A(?:(?!__)[^A-Z])+|__.*|[[:punct:]]/', '__evPQ', '_cxN._NA , _NA , _sUU', '_/ds'],
     ['_tknX', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut' // exclude all after type prefix and leave all before 1-st upper case
       , '_cX -- use symbols from part _cX : /(?<=__).*|[[:punct:]]|[A-Z]+|(?<=[A-Z]).*/', '__evPQ', '_cxN._NA , _NA , _sUU', '_/ds'],
     ['_tknU', '_altTKN', 'main__bvPQ:_altFUNC:__unTuch'
@@ -147,9 +148,9 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_exVT', '_altTKN', 'val__bvPQ:_altFUNC:__eraseInnOut'
       , '_exV type part of this field content : /^(?:.*__|.*$)|[[:punct:]]/', '__evPQ', '_AA , _AS , _zUU', '_/ds'],
     ['_exMO', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut'
-      , '_exM option part of this field content : /.*(?=[[:punct:]])|[[:punct:]]/', '__evPQ', '_AA , _AS , _zUU', '_/ds'],
+      , '_exM option part of this field content : /^(?:.+[[:punct:]]|.*$)|[[:punct:]]/', '__evPQ', '_AA , _AS , _zUU', '_/ds'],
     ['_exVO', '_altTKN', 'val__bvPQ:_altFUNC:__eraseInnOut'
-      , '_exV option part of this field content : /.*(?=[[:punct:]])|[[:punct:]]/', '__evPQ', '_AA , _AS , _zUU', '_/ds'],
+      , '_exV option part of this field content : /^(?:.+[[:punct:]]|.*$)|[[:punct:]]/', '__evPQ', '_AA , _AS , _zUU', '_/ds'],
     ['_exMU', '_altTKN', 'main__bvPQ:_altFUNC:__unTuch'
       , '_exM _tknU -- untuch all parts of this field content : /###/', '__evPQ', '_AA , _NA , _zUU', '_/ds'],
     ['_exVU', '_altTKN', 'val__bvPQ:_altFUNC:__unTuch'
@@ -167,9 +168,9 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_cxFT', '_altTKN', 'cxF__EXPR:_cxF:_altFUNC:__eraseInnOut'
       , 'type part of this field content : /^(?:.*__|.*$)|[[:punct:]]/', '__evPQ', '_cxF._AA , _AS , _zUU', '_/ds'],
     ['_cxNO', '_altTKN', 'cxN__DS:_altFUNC:__eraseInnOut'
-      , 'option part of this field content : /.*(?=[[:punct:]])|[[:punct:]]/', '__evPQ', '_cxF._AA , _AS , _zUU', '_/ds'],
+      , 'option part of this field content : /^(?:.+[[:punct:]]|.*$)|[[:punct:]]/', '__evPQ', '_cxF._AA , _AS , _zUU', '_/ds'],
     ['_cxFO', '_altTKN', 'cxF__EXPR:_altFUNC:__eraseInnOut'
-      , 'option part of this field content : /.*(?=[[:punct:]])|[[:punct:]]/', '__evPQ', '_cxF._AA , _AS , _zUU', '_/ds'],
+      , 'option part of this field content : /^(?:.+[[:punct:]]|.*$)|[[:punct:]]/', '__evPQ', '_cxF._AA , _AS , _zUU', '_/ds'],
     ['_cxNU', '_altTKN', 'cxN__DS:_altFUNC:__unTuch'
       , '_tknU -- untuch all parts of this field content : /###/', '__evPQ', '_cxF._AA , _NA , _zUU', '_/ds'],
     ['_cxFU', '_altTKN', 'cxF__EXPR:_altFUNC:__unTuch'
@@ -669,9 +670,20 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_stStop', '__raST', '', 'stop', '__enZB', '_cxNT._NA , _AQ , _sHz', '_/ds'],
     ['_stResid', '__raST', '', 'resident', '__enZB', '_cxNT._NA , _AP , _sHz', '_/ds'],
     ['_stGuest', '__raST', '', 'guest', '__enZB', '_cxNT._NA , _AP , _sHz', '_/ds'],
+    ['_stLevel', '__raST', '', 'level', '__enZB', '_cxNT._NA , _AA , _sHz', '_/ds'],
     ['__tyTest', '_raTY', '', 'test -- types name : __arP', '__evQB', '_cxN._NA , _AA , _sHz', '__/ds'],
     ['_testComby1', '__tyTest', '', 'combynations -- one rule field is changed to all ruels : 1', '__evQB', '_cxNT._NA , _AP , _sHz', '_/ds/dso:_exV._UA'],
     ['_testComby2', '__tyTest', '', 'combynations -- one reule field changsed to all comby of 2 subrules : 2', '__evQB', '_cxNT._NA , _AP , _sHz', '_/ds/dso:_exV._UA'],
+    ['__tyERR', '_raTY', '', 'error -- types name : __enZB', '__evQB', '_cxN._NA , _AT , _sUz', '__/ds'],
+    ['_eNO_ERR', '__tyERR', '', 'no errors - default', '__enZB', '_cxNT._NS , _AA , _sUU', '_/dsx/dsn/_/dso:_AT'],
+    ['_eDS_ERR', '__tyERR', '_raDS', 'errors', '__enZB', '_cxNT._NS , _cxF._NA , _sUU', '_/dsx/dsn/_/dso:_AT'],
+    ['_ePHP_ERR', '__tyERR', '_filePHP', 'errors', '__enZB', '_cxNT._NS , _cxF._NA , _sUU', '_/dsx/dsn/_/dso:_AT'],
+    ['_eSQL_ERR', '__tyERR', '_fileSQL', 'errors', '__enZB', '_cxNT._NS , _cxF._NA , _sUU', '_/dsx/dsn/_/dso:_AT'],
+    ['_eWAIT', '__tyERR', '', 'wait', '__enZB', '_cxNT._NS , _AA , _sUU', '_/dsx/dsn'],
+    ['_eRUN', '__tyERR', '', 'run', '__enZB', '_cxNT._NS , _AA , _sUU', '_/dsx/dsn'],
+    ['_stWarn', '_stLevel', '', 'warning -- level state : __enZB', '__evQB', '_cxN._XA , _AQ , _sHz', '_/ds'],
+    ['_stDang', '_stLevel', '', 'danger -- level state : __enZB', '__evQB', '_cxN._XA , _AQ , _sHz', '_/ds'],
+    ['_stSolv', '_stLevel', '', 'solved -- level state : __enZB', '__evQB', '_cxN._XA , _AQ , _sHz', '_/ds'],
     
   ];
   $src__ar['_raOBJ__arP'] = [
@@ -942,10 +954,10 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
       'ds/__/dst', '__arID', 'NOT NULL', ''],
     ['new__arDS', '_logVER__acTG_test_raDS_srcRET', '_hieV', 'new', '__enZB', '_AA , _ZZ , _szz', 'ds/__/dst', '_arDS', 'NOT NULL', ''],
     ['log__arT', '_logVER__acTG_test_raDS_srcRET', '_logWDOG__arT:_hieV', '', '__enZB', '_cxF._XA , _ZZ , _szz', 'ds/__/dst', '__arT', 'NULL DEFAULT NULL', ''],
-    ['log__nuZB', '_logVER__acTG_test_raDS_srcRET', 'log__arT:_hieV', ' -- 0:NO_ERR / 1:arDS_ERR / 2:PHP_ERR / 3:SQL_ERR', '__enZB',
-      '_cxF._XA , _ZZ , _szz','ds/__/dst', '__nuZB', 'NOT NULL DEFAULT 0', ''],
-    ['level__nuZB', '_logVER__acTG_test_raDS_srcRET', '_hieV', 'level -- 0:NO_ERR / 1:WARNING / 2:DANGER', '__enZB', '_AA , _ZZ , _szz',
-      'ds/__/dst', '__nuZB', 'NOT NULL DEFAULT 0', ''],
+    ['log__enZB', '_logVER__acTG_test_raDS_srcRET', 'log__arT:_hieV', ' -- 0:_eNO_ERR / 1:_eDS_ERR / 2:_ePHP_ERR / 3:_eSQL_ERR / ...', '__enZB',
+      '_cxF._XA , _ZZ , _szz','ds/__/dst', '__enZB', 'NOT NULL DEFAULT 0', ''],
+    ['level__enZB', '_logVER__acTG_test_raDS_srcRET', '_hieV', 'level -- 0:default / 1:_stWarn / 2:_stDang / 3:_stSolv', '__enZB', '_AA , _ZZ , _szz',
+      'ds/__/dst', '__enZB', 'NOT NULL DEFAULT 0', ''],
     ['FK_logVER__acTG_test_raDS_srcRET_src', '_logVER__acTG_test_raDS_srcRET', 'src__arID', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
       'dst/ds/_/dso:_cxF._AA', 'FK_', '_logVER__acTG_test_raDS_src (_arID) ON DELETE CASCADE ON UPDATE CASCADE', ''],
     ['FK_logVER__acTG_test_raDS_srcRET_log', '_logVER__acTG_test_raDS_srcRET', 'log__arT', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
@@ -1123,8 +1135,8 @@ function _raCore_iniTables() { $pp = 'p002a-0a';
     ['_logVER__acTG_test_raDS_srcRET', 'rule__arDS', ''],
     ['_logVER__acTG_test_raDS_srcRET', 'te__arDS', ''],
     ['_logVER__acTG_test_raDS_srcRET', 'log__arT', ''],
-    ['_logVER__acTG_test_raDS_srcRET', 'log__nuZB', ''],
-    ['_logVER__acTG_test_raDS_srcRET', 'level__nuZB', ''],
+    ['_logVER__acTG_test_raDS_srcRET', 'log__enZB', ''],
+    ['_logVER__acTG_test_raDS_srcRET', 'level__enZB', ''],
     ['_logVER__acTG_test_raDS_srcRET', 'PK_arID', ''],
     ['_logVER__acTG_test_raDS_srcRET', 'FK_logVER__acTG_test_raDS_srcRET_src', ''],
     ['_logVER__acTG_test_raDS_srcRET', 'FK_logVER__acTG_test_raDS_srcRET_log', ''],
@@ -1423,32 +1435,40 @@ $pp = 'p002a-0c'; $pc = "Evaluate val__tyFLD and cn__TY";
     $val__tyFLD = $ra_arr['val__tyFLD'];
     $__tyFLD__cxN = $RA[RA_cn__DS][$val__tyFLD]['cxN__DS'];
     //de("1-1-1", $cn__DS, $val__tyFLD, $__tyFLD__cxN, $RA[RA_cn__DS][$__tyFLD__cxN]['cxF__EXPR']);
-    if (strpos($RA[RA_cn__DS][$__tyFLD__cxN]['cxF__EXPR'], '__tyFIE') !== false && $__tyFLD__cxN !== '_fiEN') { // is it type the enamed value ?
-      $val__bvPQ = substr($ra_arr['expl__bvKB'], strpos($ra_arr['expl__bvKB'], RA_sepVALUE) + $RA_sepVAL_len);
-      if (strlen($val__bvPQ) > $_PQ_size) {
+    if (strpos($RA[RA_cn__DS][$__tyFLD__cxN]['cxF__EXPR'], '__tyFIE') !== false) { // is it type the enamed value ?
+      if ($__tyFLD__cxN === '_fiEN') {
+        $cxN__DS = $RA[RA_cn__DS][$cn__DS]['cxN__DS'];
+        if (!isset($RA[RA_en_val][$cxN__DS])) {
+          $RA[RA_en_val][$cxN__DS] = [];
+        }
+        $val__bvPQ = count($RA[RA_en_val][$cxN__DS]);
+        $RA[RA_en_val][$cxN__DS][] = $cn__DS;
+      } else {
+        $val__bvPQ = substr($ra_arr['expl__bvKB'], strpos($ra_arr['expl__bvKB'], RA_sepVALUE) + $RA_sepVAL_len);
+        if (strlen($val__bvPQ) > $_PQ_size) {
 
-        $ep = "$pp-e3";
-        $err[] = "$ep val__bvPQ($val__bvPQ) expl__bvKB part of cn__DS($cn__DS) is greater: $_PQ_size";
-      } elseif ($__tyFLD__cxN === '_fiES') {
-        $val__bvPQ_arr = explode(RA_sepLIST, $val__bvPQ);
-        foreach ($val__bvPQ_arr as $val__bvPQ_el) {
-          $val__bvPQ_el_arr = explode(RA_sepBACK, $val__bvPQ_el);
-          if (($cnt = count($val__bvPQ_el_arr)) != 2) {
+          $ep = "$pp-e3";
+          $err[] = "$ep val__bvPQ($val__bvPQ) expl__bvKB part of cn__DS($cn__DS) is greater: $_PQ_size";
+        } elseif ($__tyFLD__cxN === '_fiES') {
+          $val__bvPQ_arr = explode(RA_sepLIST, $val__bvPQ);
+          foreach ($val__bvPQ_arr as $val__bvPQ_el) {
+            $val__bvPQ_el_arr = explode(RA_sepBACK, $val__bvPQ_el);
+            if (($cnt = count($val__bvPQ_el_arr)) != 2) {
 
-            $ep = "$pp-e4";
-            $err[] = "$ep Bad val__tyFLD($val__tyFLD) leike _fiES type for cn__DS($cn__DS) with val__bvPQ($val__bvPQ) but it has count pairs($cnt) != 2";
-          } elseif (!isset($RA[RA_cn__DS][$val__bvPQ_el_arr[1]])) {
+              $ep = "$pp-e4";
+              $err[] = "$ep Bad val__tyFLD($val__tyFLD) leike _fiES type for cn__DS($cn__DS) with val__bvPQ($val__bvPQ) but it has count pairs($cnt) != 2";
+            } elseif (!isset($RA[RA_cn__DS][$val__bvPQ_el_arr[1]])) {
 
-            $ep = "$pp-e5";
-            $err[] = "$ep Bad val__tyFLD($val__tyFLD) leike _fiES type for cn__DS($cn__DS) with val__bvPQ($val__bvPQ) not registered: " . $val__bvPQ_el_arr[1];
-          } else {
-            $ra_arr['val__bvPQ'] = $val__bvPQ_el_arr[1]; // set name of variable
-            $ra_arr[$val__bvPQ_el_arr[1]] = $val__bvPQ_el_arr[0]; // set it value
+              $ep = "$pp-e5";
+              $err[] = "$ep Bad val__tyFLD($val__tyFLD) leike _fiES type for cn__DS($cn__DS) with val__bvPQ($val__bvPQ) not registered: " . $val__bvPQ_el_arr[1];
+            } else {
+              $ra_arr['val__bvPQ'] = $val__bvPQ_el_arr[1]; // set name of variable
+              $ra_arr[$val__bvPQ_el_arr[1]] = $val__bvPQ_el_arr[0]; // set it value
+            }
           }
         }
-      } else {
-        $ra_arr['val__bvPQ'] = $val__bvPQ;
       }
+      $ra_arr['val__bvPQ'] = $val__bvPQ;
     } else {
       $ra_arr['val__bvPQ'] = 0;
     }
@@ -1804,6 +1824,7 @@ $pp = 'p002a-0i'; $pc = "Exec innsert SQLs and update segment values. Register n
     //du($_OM_ver, $_OM_ref, $pp);
     duv($_OM_ver, $_OM_ref, $pp);
   }
+  $RA[RA_sql_stop] = 0;
 }
 
 function _raCore_dropDB($sprefix = '_wRA') { $pp = 'p002a-1a';

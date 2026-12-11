@@ -5,6 +5,7 @@ include_once '_oWV0a_logVER__acPP_update.php';
 
 function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
   global $RA;
+  if ($step != 'v6_0') _raCore_iniTables(1);
   switch ($step) {
     case 'v6_0':
         _raCore_dropDB();
@@ -12,10 +13,7 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         break;
     case 'v6_1':
         //_raCore_dropDB();
-        $RA[RA_sql_stop] = 1;
-        _raCore_iniTables();
-        $RA[RA_sql_stop] = 0;
-        $_raDS_test = '_mW_LOG'; //'_cxN'; //'vitalie.glinca@deeplace.md'; //'@glincavit'; //'_altCX_CN'; //'#chiFLOR-34_1'; //'__eraseInnOut'; //'#MD';
+        $_raDS_test = '__niZB';//'_mW_LOG'; //'_cxN'; //'vitalie.glinca@deeplace.md'; //'@glincavit'; //'_altCX_CN'; //'#chiFLOR-34_1'; //'__eraseInnOut'; //'#MD';
         // '_logVER__acTG_test_raDS_src'; //'069053162';// '_raRES__arP'; //'_liMIN'; //_altMIN
         $_raDS_num = "t5";
         $_raDS_name = "$_raDS_num.Simple test for _raDS_test($_raDS_test)";
@@ -34,9 +32,6 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         _raCore_createSQL();
         break;
     case 'v6_5':
-        $RA[RA_sql_stop] = 1;
-        _raCore_iniTables();
-        $RA[RA_sql_stop] = 0;
         // $cn = '_tknD + _numB:_altNUM'; dz($RA[RA_cn__DS][$cn], $RA[RA_cn__DS][key($RA[RA_cn__DS][$cn]['exprARR'])]);
         require_once __DIR__ . '/_o004a_raCore__acPP_raDS_testComby.php';
         //db_query("DELETE from _wRA_LOG._oWV2a_logVER__acTG_test");
@@ -48,9 +43,6 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         // foreach (_raDS_testComby_run(_raDS_testComby2($seed, ['_RA'], 32)) as $rec) print_r($rec['ret']);
         break;
     case 'v6_51':
-        $RA[RA_sql_stop] = 1;
-        _raCore_iniTables();
-        $RA[RA_sql_stop] = 0;
         $table_srcRET = __get_table('_logVER__acTG_test_raDS_srcRET');
         $table_src = __get_table('_logVER__acTG_test_raDS_src');
         $_arID = 1065;
@@ -59,7 +51,7 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
             t1.src__arID, t1.new__arDS, t1.rule__arDS, t1.te__arDS, t2.obj__arDS
           FROM $table_srcRET as t1
             left join $table_src as t2 on t2._arID = t1.src__arID
-          where t1._arID = 1399
+          where t1._arID = 1456
         ";
         //echo "\n$sql\n";
         $row = db_query($sql)->fetchAll(\PDO::FETCH_ASSOC);
@@ -71,6 +63,9 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         break;
     case 'v6_u1':
         _logVER_update();
+        break;
+    case 'v6_u2':
+        _logVER_update_DB_RA_v1_4();
         break;
     case 'v6_d1':
         __explore_EXPR(' + ', RA_sepOPTION, 'c27:_raDS_v1_4_Review.с30');

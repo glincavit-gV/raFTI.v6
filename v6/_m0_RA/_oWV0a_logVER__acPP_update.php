@@ -1,5 +1,7 @@
 <?php
 function _logVER_update() {
+  $tab__arT = __get_table('_logVER__arT');
+  $tab__acTG = __get_table('_logVER__acTG_build');
   $sql = //_wRA_LOG._oWV0a_logVER__arT
 "SELECT 
     _arT, ref__svPQ, major__nuDB, minor__nuDB, expl__svKB, cre__dsDB,
@@ -8,11 +10,13 @@ function _logVER_update() {
     SELECT * FROM ( VALUES  
       ('_arT','ref__svPQ','major__nuDB','minor__nuDB','new_build__nuDB','expl__svKB','cre__dsDB'),
 
+	 (4294967251,'@gV / webdev3.work.deeplace.md / _RA',1,4,0,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-11 17:04:24.000'),
+
 	 (4294967252,'@gV / ASUS-960 / _raDS',1,4,26,'_raDS _raDS integral test _chatQUE','2026-12-08 01:38:44.000'),
 	 (4294967253,'@gV / ASUS-960 / _RA',1,3,16,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-08 01:30:22.000'),
 
-	 (4294967254,'@gV / webdev3.work.deeplace.md / _raDS',1,4,27,'_raDS _raDS integral test _chatQUE','2026-12-03 15:07:05.000'),
-	 (4294967255,'@gV / webdev3.work.deeplace.md / _RA',1,3,49,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-03 14:10:52.000'),
+	 (4294967254,'@gV / webdev3.work.deeplace.md / _raDS',1,4,76,'_raDS _raDS integral test _chatQUE','2026-12-03 15:07:05.000'),
+	 (4294967255,'@gV / webdev3.work.deeplace.md / _RA',1,3,18,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-03 14:10:52.000'),
       (4294967256,'@gV / webdev3.work.deeplace.md / _raDS',1,3,1,'_raDS new _raDS disign with modiviers as 4-th dimension of rules','2026-11-27 16:26:43.000'),
       (4294967257,'@gV / webdev3.work.deeplace.md / _raDS',1,2,189,'_raDS adjust dso template','2026-11-20 17:00:46.000'),
       (4294967258,'@gV / webdev3.work.deeplace.md / _RA',1,2,10,'_RA init _raLOC, _raCON, _raRES','2026-11-20 16:55:34.000'),
@@ -48,7 +52,7 @@ function _logVER_update() {
     ) as t1
       left join (
         select cn__VER, max(build__nuDB) as max_build__nuDB
-        from _wRA_LOG._oWV1a_logVER__acTG_build
+        from $tab__acTG
         group by cn__VER
       ) as t2 on t2.cn__VER = t1._arT
     where _arT <> '_arT'
@@ -58,7 +62,7 @@ function _logVER_update() {
     dz("Error sql to update _oWV0a_logVER__arT : \n$sql\n");
   }  
   $sql =
-"INSERT INTO _wRA_LOG._oWV0a_logVER__arT
+"INSERT INTO $tab__arT
     (`_arT`, ref__svPQ, major__nuDB, minor__nuDB, expl__svKB, cre__dsDB, build__nuDB)
   $sql
   ON DUPLICATE KEY UPDATE
@@ -67,10 +71,21 @@ function _logVER_update() {
     minor__nuDB = b1.minor__nuDB, 
     expl__svKB  = b1.expl__svKB,
     build__nuDB = GREATEST(
-        COALESCE(_wRA_LOG._oWV0a_logVER__arT.build__nuDB, 0), 
+        COALESCE($tab__arT.build__nuDB, 0), 
         VALUES(build__nuDB)
     )
   ";
   //echo $sql;
+  db_query($sql);
+}
+
+function _logVER_update_DB_RA_v1_4() {
+  global $RA;
+  $tab__acTG = __get_table('_logVER__acTG_test_raDS_srcRET');
+  $sql =
+    "ALTER TABLE $tab__acTG
+	CHANGE log__nuZB log__enZB tinyint(3) unsigned DEFAULT 0 NOT NULL,
+	CHANGE level__nuZB level__enZB tinyint(3) unsigned DEFAULT 0 NOT NULL
+  ";
   db_query($sql);
 }

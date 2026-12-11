@@ -17,22 +17,24 @@ const RA_DS = 13;
 const RA_ver_stop = 14;
 const RA_du_sepNLINE = 15;
 const RA_du_src = 16;
+const RA_en_val = 17;
 
 $RA[RA_sql_stop] = 0;
 $RA[RA_ver_stop] = 0;
 
 const DS_arr = 0;
 const DS_arr_cnt = 1;
-const DS_arr_i = 2;
-const DS_tkn_cnt = 3;
-const DS_tkn_i = 4;
-const DS_tkn_add = 5;
-const DS_cn__DS = 6;
-const DS_ruleFLD = 7;
-const DS_FLD = 8;
-const DS_TKN_arr = 9;
-const DS_TKN_FLD = 10;
-const DS_testComby_ID = 11;
+const DS_ini_cnt = 2;
+const DS_arr_i = 3;
+const DS_tkn_cnt = 4;
+const DS_tkn_i = 5;
+const DS_tkn_add = 6;
+const DS_cn__DS = 7;
+const DS_ruleFLD = 8;
+const DS_FLD = 9;
+const DS_TKN_arr = 10;
+const DS_TKN_FLD = 11;
+const DS_testComby_ID = 12;
 
 const DS_testComby_cnt = 10;
 
