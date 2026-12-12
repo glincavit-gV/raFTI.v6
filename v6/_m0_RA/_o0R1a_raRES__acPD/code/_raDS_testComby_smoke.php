@@ -40,9 +40,9 @@ chk(count(array_unique(array_column($s1, 'rule__arDS'))) === 8, 'sample distinct
 $extra = iterator_to_array(_raDS_testComby1(123, ['_RA'], ['_cxF']));
 chk(count($extra) === 7, 'extra source');
 $out = iterator_to_array(_raDS_testComby_run($a));
-chk(in_array(1, array_column(array_column($out, 'ret'), 'log__nuZB'), true), 'raDS error captured');
+chk(in_array(1, array_column(array_column($out, 'ret'), 'log__enZB'), true), 'raDS error captured');
 chk($RA === $old, 'state restored after success and exception');
 $out2 = iterator_to_array(_raDS_testComby_run($b));
-chk(in_array(2, array_column(array_column($out2, 'ret'), 'log__nuZB'), true), 'PHP warning captured');
+chk(in_array(2, array_column(array_column($out2, 'ret'), 'log__enZB'), true), 'PHP warning captured');
 chk($RA === $old, 'state restored after warning');
 echo "PASS: Comby1=5, Comby2=18, sample=8, extra source=7; one-field mutation, ordered pairs, seed and state isolation.\n";

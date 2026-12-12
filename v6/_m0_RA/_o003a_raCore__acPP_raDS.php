@@ -137,11 +137,15 @@ function __rule_parse($rule_el) { $pp = 'p003a-3a';
     } else {
       $op_expr = explode(RA_sepADD, explode(RA_sepOPTION, $RA[RA_cn__DS][$op]['cxF__EXPR'])[0]);
       if (count($op_expr) != 2) {
-        $RA[RA_log][] = "$pp-e2 Bad operation definition($op).cxF__EXPR elements count != 2";
+        $RA[RA_log][] = "$pp-e1 Bad operation definition($op).cxF__EXPR elements count != 2";
       } else {
-        $src_tkn = $_altTKN = (strpos($RA[RA_cn__DS][$op_expr[0]]['cxF__EXPR'], '_altFUNC') === false ? '_tknA' : $op_expr[0]);
-        $_altNUM = $op_expr[1];
-        $innPATT = $RA[RA_cn__DS]['_exM']['val__bvPQ'];
+        $src_tkn = $_altTKN = $op_expr[0];
+        if (strpos($RA[RA_cn__DS][$src_tkn]['cxF__EXPR'], '_altFUNC') === false) {
+          $RA[RA_log][] = "$pp-e2 Bad operation definition($op).cxF__EXPR 1-st element($src_tkn) has not '_altFUNC' option";
+        } else {
+          $_altNUM = $op_expr[1];
+          $innPATT = $RA[RA_cn__DS]['_exM']['val__bvPQ'];
+        }
       }
     }
   } elseif ($parts_cnt == 2) {
@@ -213,11 +217,12 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
           if ($ruleFLD_src == 'main__bvPQ') {
             $ruleFLD_sep = RA_sepWORD;
           }
+          $RA[RA_DS][DS_arr][$ruleFLD] = preg_split("/$ruleFLD_sep/", $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src]);
         }
-        $RA[RA_DS][DS_arr][$ruleFLD] = preg_split("/$ruleFLD_sep/", $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src]);
       } else {
         $RA[RA_DS][DS_arr][$ruleFLD] = preg_split("/$ruleFLD_sep/", explode(RA_sepOPTION, $RA[RA_cn__DS][$RA_cn__DS_src][$ruleFLD_src])[0]);
       }
+      __check_err();
       $RA[RA_DS][DS_arr_i][$ruleFLD] = 0;
       $RA[RA_DS][DS_ini_cnt][$ruleFLD] = count($RA[RA_DS][DS_arr][$ruleFLD]);
     }
@@ -243,7 +248,8 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
       $RA[RA_DS][DS_tkn_i][$ruleFLD][$tkn_i] = 0;
     }
     if ($_altTKN == '_tknW' && $_altNUM !== '_numR') {
-      $RA[RA_DS][DS_ini_cnt][$ruleFLD] = (int) $RA[RA_cn__DS][$_altNUM]['val__bvPQ'];
+      $val__bvPQ = (int) $RA[RA_cn__DS][$_altNUM]['val__bvPQ'];
+      $RA[RA_DS][DS_ini_cnt][$ruleFLD] = (($val__cnt = count($RA[RA_DS][DS_arr][$ruleFLD])) < $val__bvPQ ? $val__cnt : $val__bvPQ);
     }
 //de("2-1-u3", $_altNUM_add, $_altNUM, $_func_TKN,$RA[RA_DS][DS_ini_cnt][$ruleFLD], $RA[RA_DS][DS_arr_i][$ruleFLD], $RA[RA_DS][DS_tkn_cnt][$ruleFLD], $RA[RA_DS][DS_tkn_i][$ruleFLD], $RA[RA_DS][DS_TKN_arr][$ruleFLD]);    
   }

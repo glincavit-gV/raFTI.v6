@@ -36,7 +36,7 @@ const DS_TKN_arr = 10;
 const DS_TKN_FLD = 11;
 const DS_testComby_ID = 12;
 
-const DS_testComby_cnt = 10;
+const DS_testComby_cnt = 3;
 
 const DS_ret_dst = 0;
 const DS_ret_dso = 1;

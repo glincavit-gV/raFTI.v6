@@ -34,7 +34,7 @@ function _raDS_trans($cn__DS,$testComby_ID=0) {
   chk($ids['_logVER__acTG_test_raDS_src']===1,'one src per object');
   chk($ids['_logVER__acTG_test_raDS_srcRET']===3,'all ret before translation');
   chk($testComby_ID===3+$calls,'expected ret ID');
-  chk(strpos(end($sqls),'log__nuZB = 5 WHERE _arID = '.$testComby_ID)!==false,'RUN before translation');
+  chk(strpos(end($sqls),'log__enZB = 5 WHERE _arID = '.$testComby_ID)!==false,'RUN before translation');
   $RA[RA_DS]=[DS_testComby_ID=>$testComby_ID];
   $calls++;
   if ($calls===2) { $RA[RA_log]=['p003a-4a-e2 token failed']; throw new Exception(end($RA[RA_log])); }
@@ -46,7 +46,7 @@ $base=['ty'=>'_testComby1','seed__nuDB'=>123,'src'=>['obj__arDS'=>'_RA','cxN__ar
 $cases=[]; foreach (['_AT','_CD','_AS'] as $op) {$cases[]=$base+['rule__arDS'=>"$op , _AA , _zzz"];}
 $old=$RA[RA_cn__DS];
 $rec=iterator_to_array(_raDS_testComby_db($cases,_raDS_testComby_version()),false);
-chk(array_column(array_column($rec,'ret'),'log__nuZB')===[0,1,2],'success and both errors classified');
+chk(array_column(array_column($rec,'ret'),'log__enZB')===[0,1,2],'success and both errors classified');
 chk($rec[1]['ret']['log__arT']===4294967295 && $rec[2]['ret']['log__arT']===4294967294,'distinct WDOG IDs');
 chk($RA[RA_cn__DS]===$old && $RA[RA_DS]===['old'] && $RA[RA_log]===[] && $RA[RA_sql_stop]===0,'restore state');
 chk($RA[RA_seg__DS]['_logWDOG__arT'][RA_seg__DS_next]===4294967293,'persisted counter not rolled back');

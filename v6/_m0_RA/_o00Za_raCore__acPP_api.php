@@ -35,9 +35,10 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         // $cn = '_tknD + _numB:_altNUM'; dz($RA[RA_cn__DS][$cn], $RA[RA_cn__DS][key($RA[RA_cn__DS][$cn]['exprARR'])]);
         require_once __DIR__ . '/_o004a_raCore__acPP_raDS_testComby.php';
         //db_query("DELETE from _wRA_LOG._oWV2a_logVER__acTG_test");
-        $seed = 12345;
-        $cn__VER = _raDS_testComby_version(1, 4);
-        foreach (_raDS_testComby_db(_raDS_testComby1($seed, ['_RA', '_raDS']), $cn__VER) as $rec) {
+        $seed = 12346;
+        $cn__VER = _raDS_testComby_version();
+        $test_arr = []; //['_RA', '_raDS'];
+        foreach (_raDS_testComby_db(_raDS_testComby1($seed, $test_arr), $cn__VER) as $rec) {
           de("1-1-1", $rec['ret__arID'], $rec['ret']);
         }
         // foreach (_raDS_testComby_run(_raDS_testComby2($seed, ['_RA'], 32)) as $rec) print_r($rec['ret']);
@@ -51,7 +52,7 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
             t1.src__arID, t1.new__arDS, t1.rule__arDS, t1.te__arDS, t2.obj__arDS
           FROM $table_srcRET as t1
             left join $table_src as t2 on t2._arID = t1.src__arID
-          where t1._arID = 1456
+          where t1._arID = 3518
         ";
         //echo "\n$sql\n";
         $row = db_query($sql)->fetchAll(\PDO::FETCH_ASSOC);

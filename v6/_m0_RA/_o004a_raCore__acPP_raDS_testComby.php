@@ -6,7 +6,7 @@ function __raDS_testComby_catalog(array $obj_arr, array $src_tkn_arr) { $pp = 'p
   global $RA;
   $op_arr = $abr_arr = $rule_arr = $obj_all = [];
   foreach ($RA[RA_cn__DS] as $cn__DS => $cn_arr) {
-    if (($cn_arr['cxN__DS'] ?? '') == '_tknNUM') $op_arr[$cn__DS] = 1;
+    if (($cn_arr['cxN__DS'] ?? '') == '_tknNUM' && strpos($cn_arr['cxF__EXPR'], '_altFUNC') !== false) $op_arr[$cn__DS] = 1;
     if (($cn_arr['cxN__DS'] ?? '') == '_dsABR') $abr_arr[$cn__DS] = 1;
     if (1 == 1
         && isset($cn_arr['rule__EXPR'], $cn_arr['te__EXPR'])
@@ -150,7 +150,7 @@ function __raDS_testComby_trans(array $case, $testComby_ID = 0) { $pp = 'p004a-t
   $RA[RA_log] = $RA[RA_sql] = $RA[RA_sq] = [];
   $new__arDS = $log_msg = '';
   $log_arr = [];
-  $log__nuZB = 0;
+  $log__enZB = 0;
   // One exception boundary per test. No exception handling in the elementary rules.
   set_error_handler(function ($errno, $errstr, $errfile, $errline) {
     if (!(error_reporting() & $errno)) return false;
@@ -160,7 +160,7 @@ function __raDS_testComby_trans(array $case, $testComby_ID = 0) { $pp = 'p004a-t
     $new__arDS = _raDS_trans($cn__DS, $testComby_ID);
   } catch (Throwable $e) {
     $log_msg = $e->getMessage();
-    $log__nuZB = ($e instanceof PDOException ? 3 : (get_class($e) == 'Exception' && strpos($log_msg, 'p003a-') === 0 ? 1 : 2));
+    $log__enZB = ($e instanceof PDOException ? 3 : (get_class($e) == 'Exception' && strpos($log_msg, 'p003a-') === 0 ? 1 : 2));
     $log_arr = $RA[RA_log];
     $log_msg .= "\n" . $e->getFile() . ':' . $e->getLine();
   } finally {
@@ -177,9 +177,9 @@ function __raDS_testComby_trans(array $case, $testComby_ID = 0) { $pp = 'p004a-t
     'rule__arDS' => $case['rule__arDS'],
     'te__arDS' => $case['te__arDS'],
     'log__arT' => null, // DB adapter links watchdog record if it persists a message
-    'log__nuZB' => $log__nuZB,
+    'log__enZB' => $log__enZB,
   ];
-  $case['assessed'] = false; // separate from log__nuZB; do not insert into current schema
+  $case['assessed'] = false; // separate from log__enZB; do not insert into current schema
   $case['log_msg'] = $log_msg;
   $case['log_arr'] = $log_arr;
   return $case;
@@ -189,7 +189,7 @@ function _raDS_testComby_run(iterable $cases) { $pp = 'p004a-test-7';
   foreach ($cases as $case) yield __raDS_testComby_trans($case);
 }
 
-// Persistence layer. log__nuZB: 4 = WAIT, 5 = RUN; 0..3 retain their original meanings.
+// Persistence layer. log__enZB: 4 = WAIT, 5 = RUN; 0..3 retain their original meanings.
 // No use of RA SQL queues. The complete plan is persisted before the first translation.
 function __raDS_testComby_sqlSTR($val) { $pp = 'p004a-db-1';
   return "X'" . bin2hex((string) $val) . "'";
@@ -217,13 +217,19 @@ function __raDS_testComby_insert($table, array $row, $id_fld = '_arID') { $pp = 
   return $id;
 }
 
-function _raDS_testComby_version($major = 1, $minor = 4) { $pp = 'p004a-db-4';
-  global $RA;
+function _raDS_testComby_version($major = 4294967295, $minor = 4294967295) { $pp = 'p004a-db-4';
+  global $RA;  
   $table = __get_table('_logVER__arT');
   $ref = __raDS_testComby_sqlSTR($RA[RA_var]['ref'] . RA_sepALT . '_raDS');
-  $major = (int) $major;
-  $minor = (int) $minor;
-  $stmt = __raDS_testComby_sql("SELECT _arT FROM $table WHERE ref__svPQ = $ref AND major__nuDB = $major AND minor__nuDB = $minor");
+  $stmt = __raDS_testComby_sql(
+    "SELECT _arT FROM $table
+      WHERE 1 = 1
+        and ref__svPQ = $ref
+        AND major__nuDB <= $major
+        AND minor__nuDB <= $minor
+      order by major__nuDB DESC, minor__nuDB DESC
+      limit 1
+  ");
   $cn__VER = (int) $stmt->fetchColumn();
   $stmt->closeCursor();
   if (!$cn__VER) throw new RuntimeException("$pp Register the local _raDS version $major.$minor first (duv)");
@@ -298,31 +304,31 @@ function _raDS_testComby_db(iterable $cases, $cn__VER) { $pp = 'p004a-db-6';
     $src__arID = $src_arr[$cn__DS]['id'];
     $ret__arID = __raDS_testComby_insert($table_ret, [
       'src__arID' => $src__arID, 'new__arDS' => '', 'rule__arDS' => $case['rule__arDS'], 'te__arDS' => $case['te__arDS'],
-      'log__nuZB' => 4, 'log__arT' => null,
+      'log__enZB' => 4, 'log__arT' => null,
     ]);
     $jobs[] = [$ret__arID, $src__arID, $case];
   }
   // Phase 2: each case already has a durable ID. A fatal stop leaves 5 for the current case, 4 for the rest.
   foreach ($jobs as list($ret__arID, $src__arID, $case)) {
-    __raDS_testComby_sql("UPDATE $table_ret SET log__nuZB = 5 WHERE _arID = $ret__arID");
+    __raDS_testComby_sql("UPDATE $table_ret SET log__enZB = 5 WHERE _arID = $ret__arID");
     $rec = __raDS_testComby_trans($case, $ret__arID);
-    $log__nuZB = (int) $rec['ret']['log__nuZB'];
+    $log__enZB = (int) $rec['ret']['log__enZB'];
     $new__arDS = __raDS_testComby_sqlSTR($rec['ret']['new__arDS']);
     $log__arT = null;
     // __check_err leaves RA_log for the adapter in test mode. PHP errors also arrive here.
-    if ($log__nuZB) $log__arT = __raDS_testComby_db_log($ret__arID, $rec['log_arr'], $rec['log_msg']);
+    if ($log__enZB) $log__arT = __raDS_testComby_db_log($ret__arID, $rec['log_arr'], $rec['log_msg']);
     $log_sql = ($log__arT === null ? 'NULL' : $log__arT);
     try {
       if (strlen($rec['ret']['new__arDS']) > 128) throw new RuntimeException("$pp new__arDS exceeds VARBINARY(128)");
-      __raDS_testComby_sql("UPDATE $table_ret SET new__arDS = $new__arDS, log__nuZB = $log__nuZB, log__arT = $log_sql WHERE _arID = $ret__arID");
+      __raDS_testComby_sql("UPDATE $table_ret SET new__arDS = $new__arDS, log__enZB = $log__enZB, log__arT = $log_sql WHERE _arID = $ret__arID");
     } catch (Throwable $e) {
       // For instance, generated designation exceeds the VARBINARY capacity. Retain it in diagnostics.
-      $log__nuZB = 3;
+      $log__enZB = 3;
       $log__arT = __raDS_testComby_db_log($ret__arID, array_merge($rec['log_arr'], [$rec['log_msg'], 'new__arDS = ' . $rec['ret']['new__arDS']]), $e->getMessage());
-      __raDS_testComby_sql("UPDATE $table_ret SET log__nuZB = 3, log__arT = $log__arT WHERE _arID = $ret__arID");
+      __raDS_testComby_sql("UPDATE $table_ret SET log__enZB = 3, log__arT = $log__arT WHERE _arID = $ret__arID");
       $rec['log_msg'] = $e->getMessage();
     }
-    $rec['ret']['log__nuZB'] = $log__nuZB;
+    $rec['ret']['log__enZB'] = $log__enZB;
     $rec['ret']['log__arT'] = $log__arT;
     $rec['test__arID'] = $test__arID;
     $rec['src__arID'] = $src__arID;

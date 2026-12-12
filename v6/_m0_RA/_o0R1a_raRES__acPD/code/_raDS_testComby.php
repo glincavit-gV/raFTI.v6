@@ -140,7 +140,7 @@ function __raDS_testComby_trans(array $case) { $pp = 'p003a-test-6';
   $RA[RA_sql_stop] = $RA[RA_ver_stop] = 1;
   $RA[RA_log] = $RA[RA_sql] = $RA[RA_sq] = [];
   $new__arDS = $log_msg = '';
-  $log__nuZB = 0;
+  $log__enZB = 0;
   // One exception boundary per test. No exception handling in the elementary rules.
   set_error_handler(function ($errno, $errstr, $errfile, $errline) {
     if (!(error_reporting() & $errno)) return false;
@@ -150,7 +150,7 @@ function __raDS_testComby_trans(array $case) { $pp = 'p003a-test-6';
     $new__arDS = _raDS_trans($cn__DS);
   } catch (Throwable $e) {
     $log_msg = $e->getMessage();
-    $log__nuZB = (get_class($e) == 'Exception' && strpos($log_msg, 'p003a-') === 0 ? 1 : 2);
+    $log__enZB = (get_class($e) == 'Exception' && strpos($log_msg, 'p003a-') === 0 ? 1 : 2);
     $log_msg .= "\n" . $e->getFile() . ':' . $e->getLine();
   } finally {
     restore_error_handler();
@@ -166,9 +166,9 @@ function __raDS_testComby_trans(array $case) { $pp = 'p003a-test-6';
     'rule__arDS' => $case['rule__arDS'],
     'te__arDS' => $case['te__arDS'],
     'log__arT' => null, // DB adapter links watchdog record if it persists a message
-    'log__nuZB' => $log__nuZB,
+    'log__enZB' => $log__enZB,
   ];
-  $case['assessed'] = false; // separate from log__nuZB; do not insert into current schema
+  $case['assessed'] = false; // separate from log__enZB; do not insert into current schema
   $case['log_msg'] = $log_msg;
   return $case;
 }

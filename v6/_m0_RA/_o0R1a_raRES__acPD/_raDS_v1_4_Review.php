@@ -22,7 +22,7 @@ $src__ac['_raRES__acPG_chat'] = [
   ['_raDS_v1_4_Review', 'c38:c33', '@gV', '_chatQUE', '_raDS', 'Организовал запуск только _testComby1 для заданных коннтсантных объектов'],
   ['_raDS_v1_4_Review', 'c39:c38', '@cG', '_chatIDEA', '_logVER__acTG_test', 'Двухфазное сохранение Comby'],
   ['_raDS_v1_4_Review', 'c40:c38', '@cG', '_chatTODO', '_raDS', 'P1 — передача DS_testComby_ID и изоляция логов'],
-  ['_raDS_v1_4_Review', 'c41:c38', '@cG', '_chatIDEA', '_logVER__acTG_test_raDS_srcRET', 'WAIT и RUN в log__nuZB'],
+  ['_raDS_v1_4_Review', 'c41:c38', '@cG', '_chatIDEA', '_logVER__acTG_test_raDS_srcRET', 'WAIT и RUN в log__enZB'],
   ['_raDS_v1_4_Review', 'c42:c38', '@cG', '_chatTODO', '_raDS', 'P2 — одна рабочая копия процедур и классификация ошибок'],
   ['_raDS_v1_4_Review', 'c43:c38', '@cG', '_chatREP', '_raDS', 'Реализация и интеграция адаптера Comby DB'],
 
