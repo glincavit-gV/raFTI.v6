@@ -13,7 +13,7 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         break;
     case 'v6_1':
         //_raCore_dropDB();
-        $_raDS_test = '__niZB';//'_mW_LOG'; //'_cxN'; //'vitalie.glinca@deeplace.md'; //'@glincavit'; //'_altCX_CN'; //'#chiFLOR-34_1'; //'__eraseInnOut'; //'#MD';
+        $_raDS_test = 'vitalie.glinca@deeplace.md'; //'@glincavit';//'__niZB';//'_mW_LOG'; //'_cxN; //'_altCX_CN'; //'#chiFLOR-34_1'; //'__eraseInnOut'; //'#MD';
         // '_logVER__acTG_test_raDS_src'; //'069053162';// '_raRES__arP'; //'_liMIN'; //_altMIN
         $_raDS_num = "t5";
         $_raDS_name = "$_raDS_num.Simple test for _raDS_test($_raDS_test)";
@@ -37,7 +37,7 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         //db_query("DELETE from _wRA_LOG._oWV2a_logVER__acTG_test");
         $seed = 12346;
         $cn__VER = _raDS_testComby_version();
-        $test_arr = []; //['_RA', '_raDS'];
+        $test_arr = ['vitalie.glinca@deeplace.md', '_logVER__acTG_test_raDS_src', '#chiFLOR-34_1']; //['_RA', '_raDS'];
         foreach (_raDS_testComby_db(_raDS_testComby1($seed, $test_arr), $cn__VER) as $rec) {
           de("1-1-1", $rec['ret__arID'], $rec['ret']);
         }
@@ -52,7 +52,7 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
             t1.src__arID, t1.new__arDS, t1.rule__arDS, t1.te__arDS, t2.obj__arDS
           FROM $table_srcRET as t1
             left join $table_src as t2 on t2._arID = t1.src__arID
-          where t1._arID = 3518
+          where t1._arID = 1127
         ";
         //echo "\n$sql\n";
         $row = db_query($sql)->fetchAll(\PDO::FETCH_ASSOC);

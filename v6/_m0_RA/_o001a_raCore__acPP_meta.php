@@ -101,6 +101,7 @@ const RA_sepSTRUC = ".";
 const RA_sepSTRUC_Q = "\\.";
 const RA_sepPHP = "\$";
 const RA_sepNLINE = "\n";
+const RA_sepNONE = "###";
 
 $RA[RA__tySEP]['RA_sepCN'] = RA_sepCN;
 $RA[RA__tySEP]['RA_sepTY'] = RA_sepTY;

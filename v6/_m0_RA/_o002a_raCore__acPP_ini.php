@@ -157,7 +157,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
       , '_exV _tknU -- // -- : /###/', '__evPQ', '_AA , _NA , _zUU', '_/ds'],
     ['_exMM', '_altTKN', 'main__bvPQ:_altFUNC:__extractMain'
       , '_exM _exM -- reference to main__bvPQ : /###/', '__evPQ', '_AA , _NA , _zUU', '_/ds'],
-    ['_exMV', '_altTKN', 'val__bvPQ:_altFUNC:__extractVal'
+    ['_exMV', '_altTKN', 'main__bvPQ:_altFUNC:__extractVal'
       , '_exM _exV -- reference to val__bvPQ : /###/', '__evPQ', '_AA , _NA , _zUU', '_/ds'],
     ['_cxN', '_altTKN', 'cxN__DS:_altFUNC:__eraseInnOut'
       , ' -- use this field content : /(?<=__).*|[[:punct:]]/', '__evPQ', '_cxF._AA , _ZZ , _zzz', '_/ds'],
@@ -944,7 +944,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
       'ds/__/dst', '__arID', 'NOT NULL', ''],
     ['obj__arDS', '_logVER__acTG_test_raDS_src', '_raOBJ__arP:_hieV', '', '__enZB', '_cxF._NA , _ZZ , _szz', 'ds/__/dst', '_arDS', 'NOT NULL', ''],
     ['cxN__arDS', '_logVER__acTG_test_raDS_src', 'cxN__DS:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _zzz', 'ds/__/dst', '_arDS', 'NOT NULL', ''],
-    ['cxF__arDS', '_logVER__acTG_test_raDS_src', 'cxF__EXPR:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _zzz', 'ds/__/dst', '_arDS', 'NOT NULL', ''],
+    ['cxF__arDS', '_logVER__acTG_test_raDS_src', 'cxF__EXPR:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _zzz', 'ds/__/dst', '_arDS', "NOT NULL DEFAULT ''", ''],
     ['rule__arDS', '_logVER__acTG_test_raDS_src', 'rule__EXPR:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _zzz', 'ds/__/dst', '_arDS', 'NOT NULL', ''],
     ['te__arDS', '_logVER__acTG_test_raDS_src', 'te__EXPR:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _zzz', 'ds/__/dst', '_arDS', 'NOT NULL', ''],
     ['FK_logVER__acTG_test_raDS_src_test__arID', '_logVER__acTG_test_raDS_src', 'test__arID', '', '__enZB', '_cxNU._UA , _cxFU._UA , _zzz',
@@ -952,7 +952,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     // _logVER__acTG_test_raDS_srcRET
     ['src__arID', '_logVER__acTG_test_raDS_srcRET', '_logVER__acTG_test_raDS_src:_hieV', '_raOBJ__arP', '__enZB', '_cxFO._AA , _ZZ , _ssz',
       'ds/__/dst', '__arID', 'NOT NULL', ''],
-    ['new__arDS', '_logVER__acTG_test_raDS_srcRET', '_hieV', 'new', '__enZB', '_AA , _ZZ , _szz', 'ds/__/dst', '_arDS', 'NOT NULL', ''],
+    ['new__arDS', '_logVER__acTG_test_raDS_srcRET', '_hieV', 'new', '__enZB', '_AA , _ZZ , _szz', 'ds/__/dst', '_arDS', "NOT NULL DEFAULT ''", ''],
     ['log__arT', '_logVER__acTG_test_raDS_srcRET', '_logWDOG__arT:_hieV', '', '__enZB', '_cxF._XA , _ZZ , _szz', 'ds/__/dst', '__arT', 'NULL DEFAULT NULL', ''],
     ['log__enZB', '_logVER__acTG_test_raDS_srcRET', 'log__arT:_hieV', ' -- 0:_eNO_ERR / 1:_eDS_ERR / 2:_ePHP_ERR / 3:_eSQL_ERR / ...', '__enZB',
       '_cxF._XA , _ZZ , _szz','ds/__/dst', '__enZB', 'NOT NULL DEFAULT 0', ''],
@@ -1318,7 +1318,8 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
 
   $src__ar['_raPER__arP'] = [
     [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD', 'ym__nuDB'],
-    ['@gV', '_OM', '', 'Glinca Vitalie', '_AS:_ZA , _AS , _sUU', '@/ds', '_pijPhis', '__enZB', 196010],
+    ['@glincavit', '_OM', '', 'Glinca Vitalie', '_AA , _AT , _sss', '@/ds', '_pijPhis', '__enZB', 196010],
+    ['@gV', '@glincavit', '', '', '_cxN._LS:_ZS , _cxN._LS , _sUU', '@/ds', '_pijPhis', '__enZB', 196010],
     ['@mA', '_OM', '', 'Moscvin Andrei', '_AS:_ZA , _AS , _sUU', '@/ds', '_pijPhis', '__enZB', 0],
     ['@pI', '_OM', '', 'Prilepov Igor', '_AS:_ZA , _AS , _sUU', '@/ds', '_pijPhis', '__enZB', 0],
     ['@sI', '_OM', '', 'Shapovalov Igor', '_AS:_ZA , _AS , _sUU', '@/ds', '_pijPhis', '__enZB', 0],
@@ -1361,9 +1362,8 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
   $src__ar['_raCON__arP'] = [
     [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD'],
     ['069053162', '@gV', '', '(+373) 069053162', '_ZZ , _ZA:_AA , _zzz', 'dsn', '_cpGSM', '__enZB'],
-    ['@glincavit', '@gV', '@gL', '', '_cxNM._AA , _cxNM._AT , _ssz', '@/ds', '_cpLogin', '__enZB'],
-    ['glincavit@gmail.com', '@glincavit', 'gmail.com', '', '_cxN._AA , _cxFU._UA , _szz', 'dsx/@/dsn', '_cpMail', '__enZB'],
-    ['vitalie.glinca@deeplace.md', '@gV', 'deeplace.md', '', '_cxNM._AA , _cxNM._AA , _ssz', 'dsn/./dsx/@/dso:_cxFU._UA', '_ctMail', '__enZB'],
+    ['glincavit@gmail.com', '@gV', 'gmail.com', '@glincavit', '_AA , _cxFU._UA , _szz', 'dsx/@/dsn', '_cpMail', '__enZB'],
+    ['vitalie.glinca@deeplace.md', '@gV', 'deeplace.md', '@glincavit', '_exMM._AA , _AA , _ssz', 'dsn/./dsx/@/dso:_cxFU._UA', '_ctMail', '__enZB'],
     
   ];
   
