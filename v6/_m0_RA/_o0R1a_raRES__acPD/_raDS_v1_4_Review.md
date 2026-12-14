@@ -224,3 +224,52 @@ flowchart TD
 ## Реализация и интеграция
 
 Обновлённый [рабочий PHP](../_o004a_raCore__acPP_raDS_testComby.php) добавляет `_raDS_testComby_db()` и `_raDS_testComby_version()`. Генераторы не изменены; dry run остаётся доступным. Детальные инструкции правки p003a-0a, p003a-11a и v6_5 — в README_Comby_DB.md из пакета. Для байтовых полей используется X'hex' без двойного экранирования; SQL не проходит через общую RA-очередь. Реестр тестов заранее заполнен, лог каждой ошибки привязан к уже существующему srcRET._arID. В версиях ищется локальный _raDS 1.4, а не произвольный MAX версии. Автономная проверка в PHP 8.4 с фиктивными DB/raDS подтверждает регистрацию всех вариантов до трансляции, передачу ID, разделение src/ret, классификацию успешного результата, raDS_ERR и PHP_ERR, отдельные WDOG ID и восстановление RA. Реальный MariaDB и db_query() не проверены; требуется PDOStatement для INSERT RETURNING, autocommit и один локальный писатель WDOG. В случае ошибки сохранения лога или остановки процесса RUN может остаться без конечного статуса. Для больших наборов текущую материализацию плана в памяти нужно заменить порциями/очередью в БД. Репозиторий не изменял.
+
+# c44:c39 _chatREP.@gV
+## Утратился смысл отдельных инструкций insert
+для каждой мутации (только увеличивает время генерации). На HP раз в 5 медленнее генерирует весь набор, но это пока не важно.
+
+# c45:c40 _chatDONE.@gV
+# c46:c41 _chatDONE.@gV
+# c47:c42 _chatDONE.@gV
+
+# c48 _chatREP.@gV
+## Ниже привожу выборку мутаций для обсуждения:
+```sql
+SELECT a2.* , a1.*
+FROM _wRA_LOG._oWV4a_logVER__acTG_test_raDS_srcRET as a1
+ left join _wRA_LOG._oWV3a_logVER__acTG_test_raDS_src as a2 on a2._arID = a1.src__arID
+WHERE  level__enZB > 0
+```
+
+|_arID|test__arID|obj__arDS|cxN__arDS|cxF__arDS|expl__bvKB|rule__arDS|te__arDS|val__bvPQ|_arID|src__arID|new__arDS|rule__arDS|te__arDS|log__arT|log__enZB|level__enZB|
+|-----|----------|---------|---------|---------|----------|----------|--------|---------|-----|---------|---------|----------|--------|--------|---------|-----------|
+|5|3|_RA|_OM||Relate Assemblis -- global context|_ZZ , _WR , _UUU|_\/dsn|0|1074|5||_AR , _WR , _UUU|_\/dsn|4294960509|1|3|
+|5|3|_RA|_OM||Relate Assemblis -- global context|_ZZ , _WR , _UUU|_\/dsn|0|1102|5||_MMA , _WR , _UUU|_\/dsn|4294960505|2|3|
+|5|3|_RA|_OM||Relate Assemblis -- global context|_ZZ , _WR , _UUU|_\/dsn|0|1266|5|_OM|_ZZ , _cxNO._AA , _UUU|_\/dsn||0|6|
+|5|3|_RA|_OM||Relate Assemblis -- global context|_ZZ , _WR , _UUU|_\/dsn|0|1297|5||_ZZ , _WR , _tyABR|_\/dsn|4294960481|2|4|
+|6|3|_raDS|_RA||designation -- all type of desegnation by rules abrised in template|_cxN._AA , _CD , _sUU|_\/ds|0|1323|6|_dsgntnDS|_CT , _CD , _sUU|_\/ds||0|7|
+|6|3|_raDS|_RA||designation -- all type of desegnation by rules abrised in template|_cxN._AA , _CD , _sUU|_\/ds|0|1382|6|_DS|_cxF._AA , _CD , _sUU|_\/ds||0|5|
+|6|3|_raDS|_RA||designation -- all type of desegnation by rules abrised in template|_cxN._AA , _CD , _sUU|_\/ds|0|1429|6|_raDSGNTN|_cxN._AA , _CT , _sUU|_\/ds||0|7|
+|6|3|_raDS|_RA||designation -- all type of desegnation by rules abrised in template|_cxN._AA , _CD , _sUU|_\/ds|0|1456|6|_raDESIGNATION|_cxN._AA , _NA , _sUU|_\/ds||0|8|
+|16|8|_raRES__acPD|_m0_RA|_aR_RES|folder|_cxNO._AA , _cxFO._AA , _sUz|_\/ds\/__\/dst|18|3536|16|_aRRES__acPD|_cxF._AS , _cxFO._AA , _sUz|_\/ds\/__\/dst||0|9|
+|19|9|_raRES__acPD|_m0_RA|_aR_RES|folder|_cxNO._AA , _cxFO._AA , _sUz|_\/ds\/__\/dst|18|4211|19||_MMA , _cxFO._AA , _sUz|_\/ds\/__\/dst|4294959065|2|2|
+|19|9|_raRES__acPD|_m0_RA|_aR_RES|folder|_cxNO._AA , _cxFO._AA , _sUz|_\/ds\/__\/dst|18|4253|19|_aRRES__acPD|_cxF._AS , _cxFO._AA , _sUz|_\/ds\/__\/dst||0|9|
+
+# c49 _chatREP.@gV
+## Разбор тестов
+1. _arID.1074 - ожидаемая ошибка
+2. _arID.1102 - тоже ожидаемая ошибка, но порождала PHP.exception - исправил
+Общий принцип таков, что все записи с ошибками в log__enZB > 1 явные ошибки для исправления.
+3. _arID.1266 - таких ошибок было много и близких по типу все исправлены новыми regexp в декларации
+…
+_arID.1429 - тонкая ошибка типа из-за чего числовое значение правила было не верно. Такие ошибки только на тестах типа Comby обнаруживаются а могут жить годами.
+_arID.3536 - видимо нужна модификация дизайна языка такая чтобы не только смена типа конечного токена приводила к перезагрузке вторичного массива RA[RA_DS][DS_TKN_arr], но и смена типа первичных токенов типа _cxF / _cxFO / …
+
+# c50 _chatREP.@gV
+## Подключил @cgDo (dot)
+провел успешное его тестирование -  он тоже идентифицировал _arID.3536 как контринтуитивное. 
+
+# c51 _chatQUE.@gV
+## Нужно подключить сохранения в БД и для _testComby2
+

@@ -10,12 +10,13 @@ function _logVER_update() {
     SELECT * FROM ( VALUES  
       ('_arT','ref__svPQ','major__nuDB','minor__nuDB','new_build__nuDB','expl__svKB','cre__dsDB'),
 
-	 (4294967250,'@gV / ASUS-960 / _RA',1,4,5,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-12 20:38:10.000'),
-	 (4294967251,'@gV / webdev3.work.deeplace.md / _RA',1,4,1,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-11 17:04:24.000'),
-	 (4294967252,'@gV / ASUS-960 / _raDS',1,4,138,'_raDS _raDS integral test _chatQUE','2026-12-08 01:38:44.000'),
-	 (4294967253,'@gV / ASUS-960 / _RA',1,3,16,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-08 03:30:22.000'),
-	 (4294967254,'@gV / webdev3.work.deeplace.md / _raDS',1,4,81,'_raDS _raDS integral test _chatQUE','2026-12-03 15:07:05.000'),
-	 (4294967255,'@gV / webdev3.work.deeplace.md / _RA',1,3,18,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-03 14:10:52.000'),
+      (4294967250,'@gV / ASUS-960 / _RA',1,4,5,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-12 22:38:10.000'),
+      (4294967251,'@gV / webdev3.work.deeplace.md / _RA',1,4,10,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-11 17:04:24.000'),
+      (4294967252,'@gV / ASUS-960 / _raDS',1,4,138,'_raDS _raDS integral test _chatQUE','2026-12-08 03:38:44.000'),
+      (4294967253,'@gV / ASUS-960 / _RA',1,3,16,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-08 03:30:22.000'),
+      (4294967254,'@gV / webdev3.work.deeplace.md / _raDS',1,4,142,'_raDS _raDS integral test _chatQUE','2026-12-03 15:07:05.000');
+
+	    (4294967255,'@gV / webdev3.work.deeplace.md / _RA',1,3,18,'_RA updates to _raRES__acPG_chat and __tyCHAT','2026-12-03 14:10:52.000'),
       (4294967256,'@gV / webdev3.work.deeplace.md / _raDS',1,3,1,'_raDS new _raDS disign with modiviers as 4-th dimension of rules','2026-11-27 16:26:43.000'),
       (4294967257,'@gV / webdev3.work.deeplace.md / _raDS',1,2,189,'_raDS adjust dso template','2026-11-20 17:00:46.000'),
       (4294967258,'@gV / webdev3.work.deeplace.md / _RA',1,2,10,'_RA init _raLOC, _raCON, _raRES','2026-11-20 16:55:34.000'),

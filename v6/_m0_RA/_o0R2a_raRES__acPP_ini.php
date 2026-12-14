@@ -88,6 +88,15 @@ function _raRES_iniChat() {
     ['_raDS_v1_4_Review', 'c42:c38', '@cG', '_chatTODO', '_raDS', 'P2 — одна рабочая копия процедур и классификация ошибок'],
     ['_raDS_v1_4_Review', 'c43:c38', '@cG', '_chatREP', '_raDS', 'Реализация и интеграция адаптера Comby DB'],
 
+    ['_raDS_v1_4_Review', 'c44:c39', '@gV', '_chatREP', '_raDS', 'Реализация и интеграция адаптера Comby DB'],
+    ['_raDS_v1_4_Review', 'c45:c40', '@gV', '_chatDONE', '_raDS', ''],
+    ['_raDS_v1_4_Review', 'c46:c41', '@gV', '_chatDONE', '_raDS', ''],
+    ['_raDS_v1_4_Review', 'c47:c42', '@gV', '_chatDONE', '_raDS', ''],
+    ['_raDS_v1_4_Review', 'c48', '@gV', '_chatREP', '_raDS', 'Ниже привожу выборку мутаций для обсуждения:'],
+    ['_raDS_v1_4_Review', 'c49', '@gV', '_chatREP', '_raDS', 'Разбор тестов'],
+    ['_raDS_v1_4_Review', 'c50', '@gV', '_chatREP', '_raDS', 'Подключил @cgDo (dot)'],
+    ['_raDS_v1_4_Review', 'c51', '@gV', '_chatQUE', '_raDS', 'Нужно подключить сохранения в БД и для _testComby2'],
+
   ];
   return $src__ac;
 
