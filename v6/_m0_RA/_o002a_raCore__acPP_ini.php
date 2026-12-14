@@ -969,7 +969,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['cn__arT', '_logVER__acTG_test_raDS_srcRET', '_cN:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _szz', 'ds/__/dst', '__arT', 'NOT NULL', ''],
     ['PKM_logWDOG__acTG_cn', '_logWDOG__acTG', 'cn__arT', '', '__enZB', '_cxNU._UA , _ZZ , _zzz', 'dst/ds/_/dso:_cxF._AA', 'PKM_', '', ''],
     ['FK_logWDOG__acTG_cn', '_logWDOG__acTG', 'cn__arT', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
-      'dst/ds/_/dso:_cxF._AA', 'FK_', '_logWDOG__arT (cn__arT) ON DELETE CASCADE ON UPDATE CASCADE', ''],
+      'dst/ds/_/dso:_cxF._AA', 'FK_', '_logWDOG__arT (_arT) ON DELETE CASCADE ON UPDATE CASCADE', ''],
 
   ];
 
