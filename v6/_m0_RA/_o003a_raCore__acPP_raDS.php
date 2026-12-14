@@ -239,9 +239,12 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
         if ($tkn_i == $RA[RA_DS][DS_arr_i][$ruleFLD]) {
           if (isset($RA[RA_cn__DS][$tkn_word][$_func_FLD])) {
             $ref_arr = preg_split("/$ruleFLD_sep/",  $RA[RA_cn__DS][$tkn_word][$_func_FLD]);
-            array_splice($RA[RA_DS][DS_arr][$ruleFLD], $tkn_i, 1, $ref_arr);
-            $RA[RA_DS][DS_ini_cnt][$ruleFLD] += count($ref_arr) - 1;
             $RA[RA_DS][DS_TKN_arr][$ruleFLD][$tkn_i] = $ref_arr[0];
+            if (($ref_cnt = count($ref_arr)) > 1) {
+              $ref_arr[0] = $tkn_word; // preserv original $tkn_word for using after _ZZ (reset source)
+              array_splice($RA[RA_DS][DS_arr][$ruleFLD], $tkn_i, 1, $ref_arr);
+            }
+            $RA[RA_DS][DS_ini_cnt][$ruleFLD] += $ref_cnt - 1;
 //de("2-1-r2", $RA[RA_DS][DS_TKN_arr][$ruleFLD][$tkn_i], $tkn_i, $ref_arr, $RA[RA_DS][DS_ini_cnt][$ruleFLD], $RA[RA_DS][DS_arr][$ruleFLD]);
           } else $RA[RA_log][] = "$pp-e2 Extract RA_cn__DS[$tkn_word][$_func_FLD] not defined";
         }

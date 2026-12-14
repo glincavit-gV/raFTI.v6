@@ -2,6 +2,7 @@
 include_once '_o002a_raCore__acPP_ini.php';
 include_once '_o003a_raCore__acPP_raDS.php';
 include_once '_oWV0a_logVER__acPP_update.php';
+include_once '_o004a_raCore__acPP_raDS_testComby.php';
 
 function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
   global $RA;
@@ -32,16 +33,13 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         _raCore_createSQL();
         break;
     case 'v6_5':
-        // $cn = '_tknD + _numB:_altNUM'; dz($RA[RA_cn__DS][$cn], $RA[RA_cn__DS][key($RA[RA_cn__DS][$cn]['exprARR'])]);
-        require_once __DIR__ . '/_o004a_raCore__acPP_raDS_testComby.php';
-        //db_query("DELETE from _wRA_LOG._oWV2a_logVER__acTG_test");
         $seed = 12346;
         $cn__VER = _raDS_testComby_version();
-        $test_arr = ['vitalie.glinca@deeplace.md', '_logVER__acTG_test_raDS_src', '#chiFLOR-34_1']; //['_RA', '_raDS'];
+        
+        $test_arr = ($arg_val ? [$arg_val] : ['vitalie.glinca@deeplace.md', '_logVER__acTG_test_raDS_src', '#chiFLOR-34_1']); //['_RA', '_raDS'];
         foreach (_raDS_testComby_db(_raDS_testComby1($seed, $test_arr), $cn__VER) as $rec) {
           de("1-1-1", $rec['ret__arID'], $rec['ret']);
         }
-        // foreach (_raDS_testComby_run(_raDS_testComby2($seed, ['_RA'], 32)) as $rec) print_r($rec['ret']);
         break;
     case 'v6_51':
         $table_srcRET = __get_table('_logVER__acTG_test_raDS_srcRET');
@@ -61,6 +59,14 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         $RA[RA_cn__DS][$obj__arDS]['te__EXPR'] = $te__arDS;//'ds'; //
         echo "\nTest for cn__DS($obj__arDS), rule__arDS($rule__arDS), te__arDS($te__arDS)\n";
         _raDS_test_one($obj__arDS);
+        break;
+    case 'v6_6':
+        $seed = 12346;
+        $cn__VER = _raDS_testComby_version();
+        $test_arr = ['_RA']; //['vitalie.glinca@deeplace.md', '_logVER__acTG_test_raDS_src', '#chiFLOR-34_1']; //['_RA', '_raDS'];
+        foreach (_raDS_testComby_run(_raDS_testComby2($seed, $test_arr, 32)) as $rec) {
+          de("1-1-2", $rec['ret']);
+        }
         break;
     case 'v6_u1':
         _logVER_update();
