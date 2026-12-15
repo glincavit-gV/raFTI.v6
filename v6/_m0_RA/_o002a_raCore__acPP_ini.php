@@ -1327,6 +1327,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['@cP', '@ms', '', 'Copilot', '_CS , _CS , _sUU', '@/ds', '_pijReg', '__enZB', 202108],
     ['@oA', '_OM', '', 'OpenAI', '_VS:_ZS , _VS , _sUU', '@/ds', '_pijJur', '__enZB', 201512],
     ['@cG', '@oA', '', 'ChatGPT', '_CS:_ZD , _CS , _sUU', '@/ds', '_pijReg', '__enZB', 202211],
+    ['@cgDo', '@cG', '', 'dots', '_cxN._AA , _AD , _sHz', '@/ds', '_pijReg', '__enZB', 202211],
     ['@gL', '_OM', '', 'google', '_CS , _CL , _sUU', '@/ds', '_pijJur', '__enZB', 199809],
     ['@gG', '@gL', '', 'gemeni', '_cxN._XA , _AS , _sUU', '@/ds', '_pijReg', '__enZB', 202312],
     ['@dP', '_OM', '', 'deeplace', '_CS , _CS , _sUU', '@/ds', '_pijJur', '__enZB', 200011],

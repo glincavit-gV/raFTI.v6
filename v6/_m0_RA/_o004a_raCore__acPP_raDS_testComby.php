@@ -75,17 +75,22 @@ function __raDS_testComby_case($ty, $seed, $cn__DS, array $cn_arr, array $re_arr
   ];
 }
 
+function __raDS_testComby_getOBJ($seed) {
+  global $RA;
+  mt_srand($seed);
+  $table = __get_table('_raCore__arPD_DS');
+  $max__arP = $RA[RA_cn__DS]['c0']['cn__arP'];
+  $rows = db_query("SELECT _arDS from $table where cn__arP < $max__arP order by cn__arP")->fetchAll(\PDO::FETCH_COLUMN);
+  $max__i = count($rows) - 1;
+  $obj_arr = [];
+  for ($i = 0; $i < DS_testComby_obj_cnt; $i++) $obj_arr[] = $rows[mt_rand(0, $max__i)];
+  return $obj_arr;
+}
+
 function _raDS_testComby1($seed = 0, array $obj_arr = [], array $src_tkn_arr = []) { $pp = 'p004a-test-3';
   global $RA;
-  if (!$obj_arr) {
-    if (!$seed) $seed = random_int(1, 2147483647);
-    mt_srand($seed);
-    $table = __get_table('_raCore__arPD_DS');
-    $max__arP = $RA[RA_cn__DS]['c0']['cn__arP'];
-    $rows = db_query("SELECT _arDS from $table where cn__arP < $max__arP order by cn__arP")->fetchAll(\PDO::FETCH_COLUMN);
-    $max__i = count($rows);
-    for ($i = 0; $i < DS_testComby_cnt; $i++) $obj_arr[] = $rows[mt_rand(0, $max__i)];
-  }
+  if (!$seed) $seed = random_int(1, 2147483647);
+  if (!$obj_arr) $obj_arr = __raDS_testComby_getOBJ($seed);
   list($objs, $rules, $abrs) = __raDS_testComby_catalog($obj_arr, $src_tkn_arr);
   foreach ($objs as $cn__DS => $cn_arr) {
     $re_arr = explode(RA_sepLIST, $cn_arr['rule__EXPR']);
@@ -120,6 +125,7 @@ function __raDS_testComby_indexes($cnt, $limit, $seed, $scope) { $pp = 'p004a-te
 function _raDS_testComby2($seed = 0, array $obj_arr = [], $limit = 32, array $src_tkn_arr = []) { $pp = 'p004a-test-5';
   if ($limit < 0) throw new InvalidArgumentException("$pp Negative limit");
   if (!$seed) $seed = random_int(1, 2147483647);
+  if (!$obj_arr) $obj_arr = __raDS_testComby_getOBJ($seed);
   list($objs, $rules, $abrs) = __raDS_testComby_catalog($obj_arr, $src_tkn_arr);
   $cnt = count($rules);
   if (!$cnt) return;

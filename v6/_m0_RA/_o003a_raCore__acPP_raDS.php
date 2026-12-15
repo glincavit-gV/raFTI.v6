@@ -246,7 +246,7 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
             }
             $RA[RA_DS][DS_ini_cnt][$ruleFLD] += $ref_cnt - 1;
 //de("2-1-r2", $RA[RA_DS][DS_TKN_arr][$ruleFLD][$tkn_i], $tkn_i, $ref_arr, $RA[RA_DS][DS_ini_cnt][$ruleFLD], $RA[RA_DS][DS_arr][$ruleFLD]);
-          } else $RA[RA_log][] = "$pp-e2 Extract RA_cn__DS[$tkn_word][$_func_FLD] not defined";
+          } else $RA[RA_log][] = "$pp-e1 Extract RA_cn__DS[$tkn_word][$_func_FLD] not defined";
         }
       } else $RA[RA_DS][DS_TKN_arr][$ruleFLD][$tkn_i] = $_func_TKN($innPATT, $outPATT, $tkn_word);
       $RA[RA_DS][DS_tkn_cnt][$ruleFLD][$tkn_i] = strlen($RA[RA_DS][DS_TKN_arr][$ruleFLD][$tkn_i]);
@@ -261,8 +261,8 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
   $RA[RA_DS][DS_arr_cnt][$ruleFLD] = $RA[RA_DS][DS_ini_cnt][$ruleFLD];
   if ($RA[RA_DS][DS_arr_cnt][$ruleFLD] <= $RA[RA_DS][DS_arr_i][$ruleFLD]) {
 
-    $ep = "$pp-e3";
-    $RA[RA_log][] = "$ep cn__DS($cn__DS) rule_el($rule_el) Bad \$RA[RA_DS][DS_arr_cnt][\$_altTKN] <= \$RA[RA_DS][DS_tkn_i][\$_altTKN]:\n"
+    $ep = "$pp-e2";
+    $RA[RA_log][] = "$ep cn__DS($cn__DS) rule_el($rule_el) Bad \$RA[RA_DS][DS_arr_cnt][$ruleFLD] <= \$RA[RA_DS][DS_tkn_i][$ruleFLD]:\n"
     . $RA[RA_DS][DS_arr_cnt][$ruleFLD] . " <= " . $RA[RA_DS][DS_arr_i][$ruleFLD];
 //dz($RA[RA_DS]);
   }
@@ -323,7 +323,7 @@ function _raDS_test_all() { $pp = "p003a-9a";
 
 function _raDS_test_one($cn__DS, $cnt = 0) { $pp = "p003a-10a";
   $ret__DS = _raDS_trans($cn__DS);
-  $msg = str_pad("\r " . ($cnt ? "$cnt - " : "") . "cn__DS($cn__DS) - " . (($ret_failed = ($ret__DS !== $cn__DS)) ? "FAILED ret__DS($ret__DS)" : "Passed ... "), 160);
+  $msg = str_pad("\r " . ($cnt ? "$cnt - " : "") . "cn__DS($cn__DS) - " . (($ret_failed = ($ret__DS !== $cn__DS)) ? "FAILED ret__DS($ret__DS)" : "Pased ... "), 160);
   if ($ret_failed) dul([$msg. "\n"], 1);
   else echo $msg;
   return $ret_failed;
@@ -334,10 +334,27 @@ function _raDS_test_integral_gen($seed = 0) { $pp = "p003a-11a";
   
 }
 
-function _raDS_test_integral() { $pp = "p003a-12a";
-  global $RA;  
-  dul(["$pp-s1 Test Integral running ...\n"], 1);
+function _raDS_test_integral($seed = 0) { $pp = "p003a-12a";
+  global $RA;
+  if (!$seed) $seed = random_int(1, 2147483647);
+  dul(["$pp-s1 Test Integral running ...seed($seed)\n"], 1);
   if (_raDS_test_all()) dz(["\n1. Test ALL - FAILED!\n"], 1);
-  dul (["\n1. Test ALL -  Pased ...\n"], 1); 
-  $cnt = $errs = 0;
+  dul (["\n1. Test ALL -  Pased ...\n"], 1);
+  $cn__VER = _raDS_testComby_version();
+  $cnt2 = $cnt1 = $errs = 0;
+  extract(array_flip($RA[RA_en_val]['__tyERR']));
+  $obj_arr = __raDS_testComby_getOBJ($seed);
+  foreach (_raDS_testComby_db(_raDS_testComby1($seed, $obj_arr), $cn__VER) as $rec) {
+    if (in_array($rec['ret']['log__enZB'], [$_ePHP_ERR, $_eSQL_ERR])) $errs++;
+    $cnt1++;
+  }
+  if ($errs) dz(["\n2. Test Comby1 - FAILED! Errors_cnt($errs) from all_cnt($cnt1)\n"], 1);
+  dul (["\n2. Test Comby1 -  Pased ... from all_cnt($cnt1)\n"], 1);
+  foreach (_raDS_testComby_db(_raDS_testComby2($seed, $obj_arr, DS_testComby_rule_cnt), $cn__VER) as $rec) {
+    if (in_array($rec['ret']['log__enZB'], [$_ePHP_ERR, $_eSQL_ERR])) $errs++;
+    $cnt2++;
+  }
+  if ($errs) dz(["\n3. Test Comby2 - FAILED! Errors_cnt($errs) from all_cnt($cnt2)\n"], 1);
+  dul (["\n3. Test Comby2 -  Pased ... from all_cnt($cnt2)\n"], 1);
+
 }

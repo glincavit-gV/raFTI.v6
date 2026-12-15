@@ -20,14 +20,14 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
         $_raDS_name = "$_raDS_num.Simple test for _raDS_test($_raDS_test)";
         du($RA[RA_cn__DS][$_raDS_test]);
         $_raDS_ret = _raDS_trans($_raDS_test);
-        if ($_raDS_test == $_raDS_ret) dul(["$_raDS_name - passed"], 1);
+        if ($_raDS_test == $_raDS_ret) dul(["$_raDS_name - pased"], 1);
         else dul(["$_raDS_name - FAILED, _raDS_ret($_raDS_ret)"], 1);
         break;
     case 'v6_2':
         _raDS_test_all();
         break;
     case 'v6_3':
-        _raDS_test_integral();
+        _raDS_test_integral($arg_val);
         break;
     case 'v6_4':
         _raCore_createSQL();
@@ -50,7 +50,7 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
             t1.src__arID, t1.new__arDS, t1.rule__arDS, t1.te__arDS, t2.obj__arDS
           FROM $table_srcRET as t1
             left join $table_src as t2 on t2._arID = t1.src__arID
-          where t1._arID = 1127
+          where t1._arID = 39867
         ";
         //echo "\n$sql\n";
         $row = db_query($sql)->fetchAll(\PDO::FETCH_ASSOC);
@@ -63,9 +63,9 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
     case 'v6_6':
         $seed = 12346;
         $cn__VER = _raDS_testComby_version();
-        $test_arr = ['_RA']; //['vitalie.glinca@deeplace.md', '_logVER__acTG_test_raDS_src', '#chiFLOR-34_1']; //['_RA', '_raDS'];
-        foreach (_raDS_testComby_run(_raDS_testComby2($seed, $test_arr, 32)) as $rec) {
-          de("1-1-2", $rec['ret']);
+        $test_arr = ($arg_val ? [$arg_val] : ['_RA']);
+        foreach (_raDS_testComby_db(_raDS_testComby2($seed, $test_arr, 1000), $cn__VER) as $rec) {
+          de("1-1-2", $rec['ret__arID'], $rec['ret']);
         }
         break;
     case 'v6_u1':

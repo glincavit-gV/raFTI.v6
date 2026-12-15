@@ -36,7 +36,8 @@ const DS_TKN_arr = 10;
 const DS_TKN_FLD = 11;
 const DS_testComby_ID = 12;
 
-const DS_testComby_cnt = 3;
+const DS_testComby_obj_cnt = 10;
+const DS_testComby_rule_cnt = 100;
 
 const DS_ret_dst = 0;
 const DS_ret_dso = 1;
@@ -369,7 +370,7 @@ function dul(array $log, $echo_it = 0) { $pp = "p001a-11a";
   if (!$log) $log = $RA[RA_log];
   if (__get_table('_logWDOG__acTG')) {
     foreach ($log as $log_i => $log_s) {
-      if ($echo_it) echo "\n$log_i - $log_s";
+      if ($echo_it) echo "\n$log_i - $log_s\n";
       if (($is_fcc = preg_match("/p\w\w\w\w-/", $log_s)) || !$log_i) {
         if ($is_fcc) {
           $fcc = explode(' ', $log_s)[0];

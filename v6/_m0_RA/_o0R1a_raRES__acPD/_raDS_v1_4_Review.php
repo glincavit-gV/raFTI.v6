@@ -35,4 +35,10 @@ $src__ac['_raRES__acPG_chat'] = [
   ['_raDS_v1_4_Review', 'c50', '@gV', '_chatREP', '_raDS', 'Подключил @cgDo (dot)'],
   ['_raDS_v1_4_Review', 'c51', '@gV', '_chatQUE', '_raDS', 'Нужно подключить сохранения в БД и для _testComby2'],
 
+  ['_raDS_v1_4_Review', 'c52:c51', '@cG', '_chatREP', '_raDS', 'Подключение сохранения Comby2'],
+  ['_raDS_v1_4_Review', 'c53:c44', '@cG', '_chatREP', '_logVER__acTG_test_raDS_srcRET', 'Пакетная регистрация мутаций'],
+  ['_raDS_v1_4_Review', 'c54:c48:c49', '@cG', '_chatIDEA', '_raDS', 'P1 — идентичность режима подготовки вторичного токена'],
+  ['_raDS_v1_4_Review', 'c55:c49:c50', '@cG', '_chatREP', '_raDS', 'Интерпретация оценок и опыт cgDo'],
+  ['_raDS_v1_4_Review', 'c56:c51', '@cG', '_chatTODO', '_raDS', 'Перед длинными Comby2 — границы запуска и диагностика'],
+
 ];
