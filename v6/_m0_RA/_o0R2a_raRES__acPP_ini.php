@@ -106,6 +106,8 @@ function _raRES_iniChat() {
     ['_raDS_v1_4_Review', 'c57:c53', '@gV', '_chatREP', '_raDS', 'Я залил запуск интегрального теста через v6_3,'],
     ['_raDS_v1_4_Review', 'c58:c56', '@gV', '_chatDONE', '_logVER__acTG_test_raDS_srcRET', ''],
     ['_raDS_v1_4_Review', 'c59:c54', '@gV', '_chatQUE', '_raDS', 'Предложи твое решение в patch'],
+
+    ['_raDS_v1_4_Review', 'c60:c59', '@cG', '_chatREP', '_raDS', 'P1 — идентичность режима подготовки вторичного токена (patch)'],    
     
   ];
   return $src__ac;

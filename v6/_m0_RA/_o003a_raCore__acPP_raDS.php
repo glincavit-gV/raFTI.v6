@@ -173,6 +173,7 @@ function __rule_parse($rule_el) { $pp = 'p003a-3a';
   $_func_TKN = end($src_expr);
   return [
     '_altNUM_for_cnt' => $op,
+    'src_tkn' => $src_tkn,
     'ruleFLD' => $ruleFLD,
     '_func_TKN' => $_func_TKN,
     'innPATT' => $innPATT,
@@ -222,7 +223,7 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
 //de("2-1-u2",$ruleFLD_sep, $innPATT, $outPATT, $RA[RA_cn__DS][$_altNUM]['val__bvPQ'],  $RA[RA_DS][DS_arr][$ruleFLD]);
     $RA[RA_DS][DS_FLD][$ruleFLD] = ($_altNUM === '_numR' || $_altTKN === '_tknW' ? 1 : 0);
   }
-  $DS_TKN_FLD = $ruleFLD . $_altTKN;
+  $DS_TKN_FLD = $ruleFLD . RA_sepSTRUC . $src_tkn . RA_sepSTRUC . $_altTKN;
   if (1 != 1
       || $RA[RA_DS][DS_TKN_FLD] === 0
       || (1 == 1
