@@ -174,6 +174,7 @@ function __rule_parse($rule_el) { $pp = 'p003a-3a';
   return [
     '_altNUM_for_cnt' => $op,
     'src_tkn' => $src_tkn,
+    'src_explicit' => ($parts_cnt == 2),
     'ruleFLD' => $ruleFLD,
     '_func_TKN' => $_func_TKN,
     'innPATT' => $innPATT,
@@ -205,6 +206,16 @@ function __rule_trans($rule_el) { $pp = "p003a-4a";
     }
     $RA[RA_DS][DS_TKN_FLD] = 0;
     return '';
+  }
+  // main__bvPQ: select explicit or implicit notation for the entire translation.
+  // _tknZ is navigation only; _ZZ does not reset the notation.
+  if ($ruleFLD === 'main__bvPQ' && $_altTKN !== '_tknZ') {
+    if (isset($RA[RA_DS][DS_main_src_explicit]) && $RA[RA_DS][DS_main_src_explicit] !== $src_explicit) {
+      $ep = "$pp-e3";
+      $RA[RA_log][] = "$ep cn__DS($cn__DS) rule_el($rule_el) Mixed explicit and implicit main__bvPQ source rules";
+      __check_err();
+    }
+    $RA[RA_DS][DS_main_src_explicit] = $src_explicit;
   }
   $_altNUM_add = (int) $RA[RA_cn__DS][$_altNUM_for_cnt]['val__bvPQ'];
 //de("2-1-u1",$_altNUM_add, $_altNUM_for_cnt,$RA[RA_DS][DS_TKN_FLD], $rule_arr);
