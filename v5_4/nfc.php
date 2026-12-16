@@ -452,15 +452,15 @@ function norm_it($in_str, $is_elim_salpha = 0) {
   // 9. change some number styles designation before digits to normalized form (no \d+)
   preg_replace("/(\bno|\bn|#) *(?=\d+)|№/ium", " num ",   
   // 8. eliminate some case sensitive stop words without their legal analog. Example: (Al) and (al) to exclude but not (AL)
-  preg_replace("/(?<=[[:alpha:]]\w)`(?=\w)|\b((i|I)(n|l)|(a|A|d|D)l|(l|L)a|lui|LUI)\b/um", "", // |(c|C)a // \\b[^ ]\\s*\´
+  preg_replace("/\b((i|I)(n|l)|(a|A|d|D)l|(l|L)a|lui|LUI)\b/um", " ", // |(c|C)a // \\b[^ ]\\s*\´
   //preg_replace("/(?<=[[:alpha:]]\w)`(?=\w)|\b((d|D)(o|u|e|E)|(c|C)a|(i|I)(n|l)|(a|A)l|(l|L)a|lui|LUI)\b|(?<!(\w|`))[[:alpha:]](?!(\w|$))/um", "",
   // 7. change rest of punctuations and extra spaces to one space
-  preg_replace("/ y +| +|\v+|\t+|[%?$!\^]+|(?<=[[:alpha:]])\s*[-.]\s*|(?<=\d)[-.]\s*(?=[[:alpha:]])/ium"," ",
+  preg_replace("/ y +| +|\v+|\t+|[%?$!\^]+|(?<=[[:alpha:]])\s*[-.]\s*|(?<=\d)[-.]\s*(?=[[:alpha:]])|`[[:alpha:]]`|(?<=\b\w)[\/\\\\]/ium"," ",
   // 6. change some different styles of abbreviation to one without punctuations at all
   //preg_replace("/\d*[.]?\d+\s*((((m|)l|g(r|)|alc))\.?(?!\w)|%)|(?<!\.|\w)0?\.\d+(?!\.|\w)|(\d|\b)[[:alpha:]]\K\s*\.\s*(?!([[:alpha:]]\w|\d))|-do\b/ium", "",
   preg_replace("/(\bal(c\.?|\.)\s*)?\d*[.]?\b\d+\s*(((m|)l|g(r|)|alc)\.?(?!\w)|%(\s*alc(\.|\b))?)|\bvol\b|(?<!\.|\w)0?\.\d+(?!\.|\w)|(\d|\b)[[:alpha:]]\K\s*\.\s*(?!([[:alpha:]]\w|\d))|-do\b/ium", "",
   // 5. change all different punctuation near \w to dot
-  preg_replace("/(?<=\d)\s*[`,\/\\\\*+\-@#$!&_:;<>?|!]+(?=\d)|(?<=\b\w)\s*[`\/\\\\*+\-@#$!&_:;<>?|!]+\s*(?=\w)/um", ".",
+  preg_replace("/(?<=\d)\s*[`,\/\\\\*+\-@#$!&_:;<>?|!]+(?=\d)|(?<=\b\w)\s*[`\/\\\\*+\-@#$!&_:;<>?|!]+\s*(?=\w\b)/um", ".",
   //preg_replace("/(?<=\w)\s*[,\/\\\\*+\-@#$!&_:;<>?|!]+\s*(?=\w)/um", ".",
   // 4. change some special punctuation sequence to comma (not complete)
   preg_replace("/\s+-\s*|(?<=[[:alpha:]]\w)\s*[|\/\\\\+@&]\s*/um", ",",
@@ -469,7 +469,8 @@ function norm_it($in_str, $is_elim_salpha = 0) {
   // 2. eliminate some apostrophes after some words when was used as grammatic form - (this is bad rule but was used as compromise)
   preg_replace("/(?<=\w\w)` /um", " ", //(?<=\w\w)` //\b[[:alpha:]]\s*`//
   // 1. change extend punctuation to 'comma' and 'apostrophe' like symbols to 'back apostrophe' and 1-st round converting diacritic to its analogs
-  preg_replace("/[\x{0300}-\x{036f}]|\b[[:alpha:]]\s*`(?![[:alpha:]]\b)/um","", normalizer_normalize(strtr($in_str, $fti_latin_spc), Normalizer::FORM_D))
+  //preg_replace("/[\x{0300}-\x{036f}]|\b[[:alpha:]]\s*`(?!`|[[:alpha:]]\b)|(?<=[[:alpha:]]\w)`(?=\w)/um","", normalizer_normalize(strtr($in_str, $fti_latin_spc), Normalizer::FORM_D))
+  preg_replace("/[\x{0300}-\x{036f}]|^[[:alpha:]]\s*`(?!`|[[:alpha:]]\b)|(?<=\s)[[:alpha:]]\s*`(?!`|[[:alpha:]]\b)|(?<=[[:alpha:]]\w)`(?=(\w\s|\w\w|\w$))/um","", normalizer_normalize(strtr($in_str, $fti_latin_spc), Normalizer::FORM_D))
     ,1))))
 ))
 )
@@ -2180,7 +2181,7 @@ function search_regions_src__exDB() {
               }
             }
             $msg = str_pad((", id($row_regi)"), 11);
-            echo "\r entries(" .str_pad(++$fti_entry_cnt, 5) . str_pad((")$msg, for($Country>" . substr($path, 0, 100) . ")"), 140);
+            echo "\r entries(" . str_pad(++$fti_entry_cnt, 5) . str_pad((")$msg, for($Country>" . substr($path, 0, 100) . ")"), 140);
             if ($iter_ii) {
               $sql_i =
                 "INSERT INTO $fti_parsedwine__exDB.nfc_src_regions
@@ -2521,7 +2522,7 @@ function reg_vineyards() {
       $max_id = db_query("SELECT max(id) from nfc_expr__arP where expr__eS = $exVINE")->fetchColumn() ?? 0;
       $rows = db_query("CALL nfc_expr__asPL_vine_gustosapp($max_id, 0)")->fetchAll(PDO::FETCH_ASSOC); // 26525
       $fti_entry_done = $fti_entry_cnt;
-      dop("Next " . FTI_VINEYARD_BL_20000 . " rows vineyards registration, prior rows number: $fti_entry_done, start id: " . $max_id + 1);
+      dop("Next " . FTI_VINEYARD_BL_20000 . " rows vineyards registration, prior rows number: $fti_entry_done, start id: " . ($max_id + 1));
       foreach ($rows as $fti_row) {
         echo "\r Vineyard entries=" . $fti_entry_cnt++ . ", ID=" . $fti_row['id'];
         $fti_row['expr__eMI'] = $link__eMI;
@@ -3410,7 +3411,6 @@ function search_terms($search__eMI = 0, $rule__eMI = 0) {
               if (($pos = strpos($dsP, $term__dsP)) !== false && !($pos % FTI_RANG_SZ)) {
                 $mix__RV = [];
                 $found_word__cnt = $found__cnt = 0;
-                $isset__RV = false;
 //    var_dump($term__dsP,$dsP, $typa);
                 foreach ($typa as $typ_expr => $ids) {
 //  echo "\nP2a. dsP=$dsP, term__dsP=$term__dsP, j=$j, typ_expr=$typ_expr, typ_hex=".dechex($typ_expr).", search__eMI_hex=".dechex($search__eMI).",found=".implode(',', (array_map('hexdec', str_split($term__dsP, FTI_RANG_SZ)))); // print_r($ids);
@@ -3484,7 +3484,7 @@ function search_terms($search__eMI = 0, $rule__eMI = 0) {
                           }
                         }
                         if (1 != 1
-                              || $rule__eMI != $exWINE
+                              ||  $rule__eMI != $exWINE
                               || ($search__eMI & $syGroupRP) == $syGroupRP
                               || !($typ_expr & $syGroupRV)
                               || !$country__ids
@@ -3502,7 +3502,6 @@ function search_terms($search__eMI = 0, $rule__eMI = 0) {
                                 )
                         ) {
                           if (($typ_expr & $syGroupRV) && $search__eMI != $syGroupGRP) {
-                            $isset__RV = true;
                             $is_vine = ($typ_expr == $exVINE && $vineyard && $vineyard == $id);
                             if (1 != 1
                                   || !isset($mix__RV[$typ_expr])
@@ -3521,7 +3520,7 @@ function search_terms($search__eMI = 0, $rule__eMI = 0) {
                               $mix__RV[$typ_expr]['term__arP'] = $found_term__arP;
                               $mix__RV[$typ_expr]['term_found'] = $term_found;
                               $found__cnt |= FTI_FOUND__RV;
-//  echo "\nP2a-RV";
+//  echo "\nP2a-RV is_vine=$is_vine, vineyard=$vineyard, cnt=".$mix__RV[$typ_expr]['cnt'];
                             }
                           } else {
                             $fti_terms[$typ_expr][$found_term__arP] = $id;
@@ -3532,7 +3531,7 @@ function search_terms($search__eMI = 0, $rule__eMI = 0) {
                             $found__cnt |= FTI_FOUND__rest;
 //  echo "\nP2a-rest";                              
                           }
-                          if ($found__cnt && $found__cnt != FTI_FOUND__RV && $typ_expr != $wineTRIG) {
+                          if ($found__cnt && $typ_expr != $wineTRIG) {
                             if (($typ_expr & $syGroupAttrTitle)) {
                               $found_TITLE++;
                             }
@@ -3554,15 +3553,9 @@ function search_terms($search__eMI = 0, $rule__eMI = 0) {
                     }
                   }
                 }
-                if ($isset__RV) {
-//  echo "\nP2a-delete words, found_term__arP=$found_term__arP";// print_r($mix__RV);
-                  $found__cnt |= FTI_FOUND__RV;
-                  $words = array_diff_key($words, $term_found);
-                  $isset__RV = false;
-                }
-//  echo "\nP2b"; if (($id??0)) echo " j=$j, id=$id, el__id=$el__id, dsP($dsP), typ_expr($typ_expr), found__cnt($found__cnt), terme=" . implode(',', $fti_terme[$j]) . ", words=" . implode(',', $words) . ", found=" . implode(',', $term_found); print_r($mix__arr);
+//  echo "\nP2b"; if (($id??0)) echo " j=$j, id=$id, el__id=$el__id, dsP($dsP), typ_expr($typ_expr), found__cnt($found__cnt), terme=" . implode(',', $fti_terme[$j]) . ", words=" . implode(',', $words) . ", found=" . implode(',', $term_found).",TARAs="; print_r($country__ids); print_r($mix__arr);
                 if ($found__cnt) {
-                  if (($found__cnt & FTI_FOUND__RV)) {
+                  if ($found__cnt == FTI_FOUND__RV) {
                     $typ_arr = (isset($mix__RV[$exREGI]) ? [0 => $exREGI] : []) + (isset($mix__RV[$exVINE]) ? [1 => $exVINE] : []);
                     foreach ($typ_arr as $typ_expr) {
                       $id = $mix__RV[$typ_expr]['id'];
@@ -3581,14 +3574,11 @@ function search_terms($search__eMI = 0, $rule__eMI = 0) {
                                 )
                             )
                         ) {
-                          if ($found__cnt == FTI_FOUND__RV) {
-                            $words += $mix__arr[$typ_expr]['term_found'];
-                          }
+                          $words += $mix__arr[$typ_expr]['term_found'];
                           unset($mix__arr[$typ_expr]);
                           unset($fti_terms[$typ_expr]);
                         } else {
                           $found_term__arP = 0;
-                          $words += $term_found;
                         }
                       }                      
                       if ($found_term__arP) {
@@ -3604,6 +3594,7 @@ function search_terms($search__eMI = 0, $rule__eMI = 0) {
                         $mix__arr[$typ_expr]['arP'][$id]['cnt'] = $mix__RV[$typ_expr]['cnt'];
                         $mix__arr[$typ_expr]['arP'][$id]['el__id'] = $mix__RV[$typ_expr]['el__id'];
                         $mix__arr[$typ_expr]['term_found'] = $mix__arr[$typ_expr]['arP'][$id]['term_found'] = $mix__RV[$typ_expr]['term_found'];
+                        $words = array_diff_key($words, $term_found);
                       }
                     }
                   }
@@ -3706,9 +3697,9 @@ function search_terms($search__eMI = 0, $rule__eMI = 0) {
             }
             if (count($term_found_AttrExtend) && $rule__eMI == $exVINE) {
               $terme_diff = array_diff($fti_terme[$j], $term_found_AttrExtend);
-              array_splice($fti_terme, ++$j, 0, [$terme_diff]);
               array_splice($fti_terme, ++$j, 0, [array_merge($terme_diff,$term_found_AttrExtend)]);
               array_splice($fti_terme, ++$j, 0, [array_merge($term_found_AttrExtend,$terme_diff)]);
+              array_splice($fti_terme, ++$j, 0, [$terme_diff]);
               $term_found_AttrExtend__cnt += 2;
             }
             $terme_cnt += $term_found_AttrExtend__cnt;
@@ -4219,10 +4210,10 @@ function nfc_match_create_sql__raFTI_v5($sq_limit = 1, $sq_mode = 0, $gw_wine = 
   if ($vineyard) {
     $vineyard__to_id = $fti_seg['vine_link'][$vineyard] ?? $vineyard;
     $sc_exe += $sc_vine;
-    $sq_calc .= ",
-      GREATEST(b1.vine__lvl, $vine__lvl) as vine__sub"
-    ;
     if ($vine__id) {
+      $sq_calc .= ",
+        GREATEST(b1.vine__lvl, $vine__lvl) + sc_vine__sub as vine__sub"
+      ;
       $vine__terms = '';
       foreach (explode(',', $vine__term) as $vine__term_id) {
         $vine__terms .= " or FIND_IN_SET($vine__term_id, b1.vine__term) > 0";
@@ -4231,7 +4222,6 @@ function nfc_match_create_sql__raFTI_v5($sq_limit = 1, $sq_mode = 0, $gw_wine = 
       $vine__to_id = $fti_seg['vine_link'][$vine__id] ?? $vine__id;
       $__to_ids = implode(',', array_flip(array_flip(explode(',', "$vineyard__to_id,$vine__to_id"))));
       $__ids = implode(',', array_flip(array_flip(explode(',', "$vineyard,$vine__id"))));
-      //d($__ids,$__to_ids,$vineyard,$vine__id,$vineyard__to_id,$vine__to_id);
       $sq_where_sum .= "
           + if(b1.vineyard in ($__ids) or b1.vine__id in ($__ids) or b3.vine__id in ($__to_ids), $sc_ext, 0)"
       ;
@@ -4239,9 +4229,12 @@ function nfc_match_create_sql__raFTI_v5($sq_limit = 1, $sq_mode = 0, $gw_wine = 
       if(b1.vineyard in ($__ids) or b1.vine__id in ($__ids),
             $sc_vine, if(b3.vine__id in ($__to_ids), $sc_ext, b1.vine__lvl - $sc_ext)) as sc_vine,
       if(b1.vine__id = $vine__id, $sc_name, if(b3.vine__id in ($__to_ids), 1, 0)
-      ) - if(b1.vine__id = 0 $vine__terms, 0, 1) as sc_vine_new"
+      ) - sc_vine__sub as sc_vine_new"
       ;
     } else {
+      $sq_calc .= ",
+        GREATEST(b1.vine__lvl, $vine__lvl) as vine__sub"
+      ;
       $sq_where_sum .= "
           + if(b1.vineyard in ($vineyard__to_id) or b1.vine__id in ($vineyard__to_id) or b3.vine__id in ($vineyard__to_id), $sc_ext, 0)"
       ;
@@ -4285,13 +4278,18 @@ function nfc_match_create_sql__raFTI_v5($sq_limit = 1, $sq_mode = 0, $gw_wine = 
       0 as sc_co2"
     ;
   }
-  if ($word__cnt || $blend__arS) {
+  if ($word__cnt || $blend__arS || $vine__id) {
     $sq_from = "(
       SELECT
         $sq_fields1,
         $sq_fields2,
         b1.attrTYPE__cnt, b1.attrTITLE__cnt, b1.attrTITLE__eMB"
     ;
+    if ($vine__id) {
+      $sq_from .= ",
+        if(b1.vine__id = 0 $vine__terms, 0, 1) as sc_vine__sub"
+      ;
+    }
     if ($term__cnt) {
       $sq_from .= ",
         ($count_term) as count_term"
