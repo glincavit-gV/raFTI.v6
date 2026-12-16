@@ -122,7 +122,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_tknA', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut' // exclude all after type prefix - types and options
       , 'any -- use vocals or consonants symbols : /(?<=__).*|[[:punct:]]/', '__evPQ', '_cxN._NA , _WR , _sUU', '_/ds'],
     ['_tknI', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut'
-      , 'inverse order any -- from back to front : /(?<=__).*|[[:punct:]]/', '__evPQ', '_cxN._NA , _WS , _sUU', '_/ds'],
+      , 'inverse order any -- suffix selection, original symbol order : /(?<=__).*|[[:punct:]]/', '__evPQ', '_cxN._NA , _WS , _sUU', '_/ds'],
     ['_tknC', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut' // exclude all after type prefix and all vocal symbols
       , "consonant -- use consonants symbols : /(?<=__).*|[$son]|[[:punct:]]/i", '__evPQ', '_cxN._NA , _WR , _sUU', '_/ds'],
     ['_tknV', '_altTKN', 'main__bvPQ:_altFUNC:__eraseInnOut' // exclude all after type prefix and all consonants
@@ -1364,7 +1364,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD'],
     ['069053162', '@gV', '', '(+373) 069053162', '_ZZ , _ZA:_AA , _zzz', 'dsn', '_cpGSM', '__enZB'],
     ['glincavit@gmail.com', '@gV', 'gmail.com', '@glincavit', '_AA , _cxFU._UA , _szz', 'dsx/@/dsn', '_cpMail', '__enZB'],
-    ['vitalie.glinca@deeplace.md', '@gV', 'deeplace.md', '@glincavit', '_exMM._AA , _AA , _ssz', 'dsn/./dsx/@/dso:_cxFU._UA', '_ctMail', '__enZB'],
+    ['vitalie.glinca@deeplace.md', '@gV', 'deeplace.md', '@glincavit', '_exMM._AA , _exM._AA , _ssz', 'dsn/./dsx/@/dso:_cxFU._UA', '_ctMail', '__enZB'],
     
   ];
   
