@@ -35,6 +35,7 @@ const DS_FLD = 9;
 const DS_TKN_arr = 10;
 const DS_TKN_FLD = 11;
 const DS_testComby_ID = 12;
+const DS_main_src_explicit = 13;
 
 const DS_testComby_obj_cnt = 200;
 const DS_testComby_rule_cnt = 200;
