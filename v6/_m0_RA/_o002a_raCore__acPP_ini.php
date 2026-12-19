@@ -2,13 +2,17 @@
 include_once '_o001a_raCore__acPP_meta.php';
 include_once '_o0R2a_raRES__acPP_ini.php';
 
+const RA_raTY__DS_cn__DS = 0;
+const RA_raTY__DS_cxN__DS = 1;
+const RA_raOBJ__acPG_hie_par__OBJ = 0;
+const RA_raOBJ__acPG_hie_chi__OBJ = 1;
+const RA_raOBJ__acPG_hie_multi__OBJ = 2;
+
 function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
   global $RA;
   $RA[RA_sql_stop] = $stop_SQL;
   $_OM_ref = "_RA";
   $_OM_ver = "1.4.$_OM_ref updates to _raRES__acPG_chat and __tyCHAT";
-  $RA_raTY__DS_cn__DS = 0;
-  $RA_raTY__DS_cxN__DS = 1;
   $cons = 'bcdfghjklmnpqrstvwxyz';
   $son = 'aeiou';
   $src__ar['_raTY__arP'] = [
@@ -973,11 +977,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
 
   ];
 
-
-  $RA_raOBJ__acPG_hie_par__OBJ = 0;
-  $RA_raOBJ__acPG_hie_chi__OBJ = 1;
-  $RA_raOBJ__acPG_hie_multi__OBJ = 2;
-  $src['_raOBJ__acPG_hie'] = [
+  $src__seg['_raOBJ__acPG_hie'] = [
     ['par__OBJ', 'chi__OBJ', 'multi__OBJ'],
 
     ['_raCore__arP', '_arP', ''],
@@ -1156,7 +1156,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_logWDOG__acTG', 'FK_logWDOG__acTG_cn', ''],
 
   ];
-  $src['_raOBJ__arPD_seg'] = [
+  $src__seg['_raOBJ__arPD_seg'] = [
     ['cn__arP'],
     ['_raCore__arP'], ['_raDOC__arP'], ['_raTY__arP'], ['_raOBJ__arP'], ['_raLOC__arP'], ['_raPER__arP'], ['_raCON__arP'], ['_raRES__arP'],
     ['_raEXPR__arP'], ['_raYBUG__arP'], ['_logVER__arT'], ['_logWDOG__arT'], 
@@ -1397,6 +1397,17 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     $cn__DS = "c$i";
     $src__ar['_raRES__arP'][] = [$cn__DS, '_resLABEL', '', $cn__DS, '_AA , _ZZ , _zzz', 'ds', '_resLABEL', '__enZB'];
   }
+  __iniTables ($src__ar, $src__ac, $src__seg);
+
+  if (!$RA[RA_sql_stop]) {
+    //du($_OM_ver, $_OM_ref, $pp);
+    duv($_OM_ver, $_OM_ref, $pp);
+  }
+  $RA[RA_sql_stop] = 0;
+}
+
+function __iniTables(array $src__ar, array $src__ac, array $src__seg) {
+  global $RA;
 $pp = 'p002a-0b'; $pc = "Collect duplicates (\$errd) and undefineds (\$errn)";
   $RA[RA_cn__DS] =  $errn = $errd = $err = [];
 
@@ -1404,8 +1415,8 @@ $pp = 'p002a-0b'; $pc = "Collect duplicates (\$errd) and undefineds (\$errn)";
     $fields = array_merge($src_arr[0], ['src_tab', 'src_arr_i']);
     foreach ($src_arr as $src_arr_i => $src_arr_val) {
       if ($src_arr_i) {
-        $RA_cn__DS = $src_arr_val[$RA_raTY__DS_cn__DS];
-        $RA_cxN__DS = $src_arr_val[$RA_raTY__DS_cxN__DS];
+        $RA_cn__DS = $src_arr_val[RA_raTY__DS_cn__DS];
+        $RA_cxN__DS = $src_arr_val[RA_raTY__DS_cxN__DS];
         $src_arr_val = array_merge($src_arr_val, [$src_tab, $src_arr_i - 1]);
         if (isset($RA[RA_cn__DS][$RA_cn__DS])) {
 
@@ -1500,16 +1511,16 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
   $log[] ="$pp-s3 Create all tables\n|---|---|---|\n|table_name|field_name|object_type|\n|---|---|---|";
   $table_name = $prev_table = '';
   $seg_OBJ_start = __seg_agg_INT(substr($RA[RA_cn__DS]['_a3_OBJ']['fcc__svQB'], 1));
-  for ($src_i = 1; $src_i < count($src['_raOBJ__acPG_hie']); $src_i++) {
+  for ($src_i = 1; $src_i < count($src__seg['_raOBJ__acPG_hie']); $src_i++) {
     $prev_table = $table_name;
-    $table_name = $src['_raOBJ__acPG_hie'][$src_i][$RA_raOBJ__acPG_hie_par__OBJ];
-    $field_name = $src['_raOBJ__acPG_hie'][$src_i][$RA_raOBJ__acPG_hie_chi__OBJ];
+    $table_name = $src__seg['_raOBJ__acPG_hie'][$src_i][RA_raOBJ__acPG_hie_par__OBJ];
+    $field_name = $src__seg['_raOBJ__acPG_hie'][$src_i][RA_raOBJ__acPG_hie_chi__OBJ];
     $log[] = "|$table_name|$field_name|" . $RA[RA_cn__DS][$field_name]['cxF__EXPR'] . "|";
     $multi__arP = 'NULL';
     if ($RA[RA_cn__DS][$RA[RA_cn__DS][$table_name]['cxN__DS']]['cxF__EXPR'] !== '_hieM') {
 
       $ep = "$pp-e1";
-      $err[] = "$ep Bad not like table object found($table_name) in \$src['_raOBJ__acPG_hie']";
+      $err[] = "$ep Bad not like table object found($table_name) in \$src__seg['_raOBJ__acPG_hie']";
     } else {
       if (!isset($dst[$table_name])) {
         if ($prev_table !== '') {
@@ -1565,9 +1576,9 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
                 RA_desc__isNULL => (strpos($RA[RA_cn__DS][$field_name]['ext__bvKB'], 'NOT NULL') !== false ? 0 : 1),
                 //RA_desc__isNULL => (substr($RA[RA_cn__DS][$field_name]['ext__bvKB'], 0, 4) == 'NULL' ? 1 : 0),
                 RA_desc__isEXPR => ($old__tyFLD === '__EXPR' ? 1 : 0),
-                RA_desc__srcName => ($src['_raOBJ__acPG_hie'][$src_i][$RA_raOBJ__acPG_hie_multi__OBJ] === ''
+                RA_desc__srcName => ($src__seg['_raOBJ__acPG_hie'][$src_i][RA_raOBJ__acPG_hie_multi__OBJ] === ''
                   ? $field_name
-                  : $src['_raOBJ__acPG_hie'][$src_i][$RA_raOBJ__acPG_hie_multi__OBJ]
+                  : $src__seg['_raOBJ__acPG_hie'][$src_i][RA_raOBJ__acPG_hie_multi__OBJ]
                 ),
               ];
             }
@@ -1590,7 +1601,7 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
           }
           $is_key = (strpos($RA[RA_cn__DS][$__tyFLD]['cxF__EXPR'], '_icsK') !== FALSE ? 1 : 0);
           if (strpos($RA[RA_cn__DS][$__tyFLD]['cxF__EXPR'], '_icsoM') !== FALSE) {
-            $index_field = $src['_raOBJ__acPG_hie'][$src_i][$RA_raOBJ__acPG_hie_multi__OBJ];
+            $index_field = $src__seg['_raOBJ__acPG_hie'][$src_i][RA_raOBJ__acPG_hie_multi__OBJ];
             if (isset($RA[RA_cn__DS][$index_field])) {
               $multi__arP = $seg_OBJ_start + $RA[RA_cn__DS][$index_field]['src_arr_i'];
               if (isset($fields_keys_M[$table_name][$field_name])) {
@@ -1640,7 +1651,7 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
   $RA[RA_sq][] = $sql;
 $pp = 'p002a-0e';  $pc = "Execute created SQLs in \$RA[RA_sq][]";
   $log[] ="$pp-s4  Created tables number: " . count($dst);
-  $log[] ="$pp-s5  Creating Aggergates segments number: " . count($src['_raOBJ__arPD_seg']);
+  $log[] ="$pp-s5  Creating Aggergates segments number: " . count($src__seg['_raOBJ__arPD_seg']);
   //dz($RA[RA_sq]);
   if ($err || $errd || $errn) {
     dz(array_merge(["Errors found"], $err));
@@ -1648,7 +1659,7 @@ $pp = 'p002a-0e';  $pc = "Execute created SQLs in \$RA[RA_sq][]";
   __exec_SQL();
   $_raOBJ__arPD_seg = $err = [];
 $pp = 'p002a-0f'; $pc = "Format \$_raOBJ__arPD_seg[] with actual segement start and next values";
-  foreach ($src['_raOBJ__arPD_seg'] as $seg_i => $seg__arr) {
+  foreach ($src__seg['_raOBJ__arPD_seg'] as $seg_i => $seg__arr) {
     if ($seg_i) {
       $seg__DS = $seg__arr[0];
       if (!isset($RA[RA_cn__DS][$seg__DS])) {
@@ -1821,11 +1832,7 @@ $pp = 'p002a-0i'; $pc = "Exec innsert SQLs and update segment values. Register n
     $RA[RA_sq][] = "UPDATE $OBJ_seg_tab set next__nuDB = " . $seg_arr[RA_seg__DS_next] . " where cn__arP = " . $seg_arr[RA_seg__DS_arP];
   }
   __exec_SQL(1);
-  if (!$RA[RA_sql_stop]) {
-    //du($_OM_ver, $_OM_ref, $pp);
-    duv($_OM_ver, $_OM_ref, $pp);
-  }
-  $RA[RA_sql_stop] = 0;
+
 }
 
 function _raCore_dropDB($sprefix = '_wRA') { $pp = 'p002a-1a';
