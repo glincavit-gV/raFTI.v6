@@ -43,3 +43,8 @@
 
 Спасибо за ваши ответы! Они помогут сформировать варианты решения с различной степенью автоматизации, оценить их ожидаемую эффективность, стоимость внедрения и сопровождения.
 
+
+Tatiana MOREI
+Psychotherapist, Medical Psychologist, MHPSS Program Coordinator
+Emojimoreitatiana@yahoo.com
+Emoji+373 780 63 076
