@@ -64,6 +64,9 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_altTB', '_raALT', '', 'top/bottom -- ', '__enZB', '_cxN._NA , _WR , _sUU', '_/ds'],
     ['_altTop', '_altLR', '', 'top -- ', '__enZB', '_cxN._XA , _AT , _sHU', '_/ds'],
     ['_altBot', '_altLR', '', 'bottom -- ', '__enZB', '_cxN._XA , _AT , _sHU', '_/ds'],
+    ['_altBL', '_raALT', '', 'top/bottom -- ', '__enZB', '_cxN._NA , _WR , _sUU', '_/ds'],
+    ['_altBig', '_altBL', '', 'big -- ', '__enZB', '_cxN._XA , _AT , _sHU', '_/ds'],
+    ['_altLit', '_altBL', '', 'little -- ', '__enZB', '_cxN._XA , _AT , _sHU', '_/ds'],
     ['_altLI', '_raALT', '_raLI', ' -- named list of consecutive values', '__enZB', '_cxN._NA , _cxF._NA , _sUU', '_/ds'],
 
     //_liMIN - 26 (english letters number) as alternatives number
@@ -312,6 +315,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_szz', '_dsABR', '_abrS + _abrZ + _abrZ', '', '__enZB', '_cxF._NA , _cxF._NA , _sss', '_/ds/dso:_cxF._NA'],
     ['_zzs', '_dsABR', '_abrZ + _abrZ + _abrS', '', '__enZB', '_cxF._NA , _cxF._NA , _sss', '_/ds/dso:_cxF._NA'],
     ['_zzH', '_dsABR', '_abrZ + _abrZ + _abrH', '', '__enZB', '_cxF._NA , _cxF._NA , _ssU', '_/ds/dso:_cxF._NA'],
+    ['_zHz', '_dsABR', '_abrZ + _abrH + _abrZ', '', '__enZB', '_cxF._NA , _cxF._NA , _sUs', '_/ds/dso:_cxF._NA'],
     ['_zUU', '_dsABR', '_abrZ + _abrU + _abrU', '', '__enZB', '_cxF._NA , _cxF._NA , _sUU', '_/ds/dso:_cxF._NA'],
     ['_sUU', '_dsABR', '_abrS + _abrU + _abrU', 'common ra cxCN like abris', '__enZB', '_cxF._NA , _cxF._NA , _sUU', '_/ds/dso:_cxF._NA'],
     ['_sss', '_dsABR', '_abrS + _abrS + _abrS', '', '__enZB', '_cxF._NA , _cxF._NA , _sss', '_/ds/dso:_cxF._NA'],
@@ -731,6 +735,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_a9_PSIH', '_RA', '_hieA', 'psiholgia', '__enZB', '_ZZ , _AQ , _UUU', '_/fcc/_/ds', '', '', 'a9'],
     ['_aA_CHIR', '_RA', '_hieA', 'chirurgia', '__enZB', '_ZZ , _AQ , _UUU', '_/fcc/_/ds', '', '', 'aA'],
     ['_aB_CARD', '_RA', '_hieA', 'cardiologia', '__enZB', '_ZZ , _AQ , _UUU', '_/fcc/_/ds', '', '', 'aB'],
+    ['_aC_NEUR', '_RA', '_hieA', 'neurology', '__enZB', '_ZZ , _AQ , _UUU', '_/fcc/_/ds', '', '', 'aC'],
     ['_aR_RES', '_RA', '_hieA', 'resources', '__enZB', '_ZZ , _AT , _UUU', '_/fcc/_/ds', '', '', 'aR'],
     ['_aS_SOL', '_RA', '_hieA', 'solutions', '__enZB', '_ZZ , _AT , _UUU', '_/fcc/_/ds', '', '', 'aS'],
     ['_aU_URP', '_RA', '_hieA', 'user role permissions', '__enZB', '_ZZ , _WR , _UUU', '_/fcc/_/ds', '', '', 'aU'],
@@ -800,6 +805,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_mtPSIH__arS', '_m2_MT', '_a9_PSIH', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o290a'],
     ['_mtCHIR__arS', '_m2_MT', '_aA_CHIR', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o2A0a'],
     ['_mtCARD__arS', '_m2_MT', '_aB_CARD', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o2B0a'],
+    ['_mtCARD__arS', '_m2_MT', '_aC_NEUR', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o2C0a'],
     ['__DS', '_raCore__arPD_DS', '__tyOBJ:_hieV', '', '__enZB', '_ZZ , _cxNO._AA , _zzz', '__/ds', '__arP', 'NULL', ''],
     ['__TY', '_raTY__arP', '__tyOBJ:_hieV', '', '__enZB', '_ZZ , _cxN._NA , _zzz', '__/ds', '__arP', 'NULL', ''],
     ['__OBJ', '_raOBJ__arP', '__tyOBJ:_hieV', '', '__enZB', '_ZZ , _cxN._NA , _zzz', '__/ds', '__arP', 'NULL', ''],
