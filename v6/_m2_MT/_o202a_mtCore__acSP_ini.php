@@ -138,9 +138,8 @@ function _mtUROL_iniTables() { $pp = 'p002a-0a';
 
   ];
   $src__obj['_raOBJ__arPD_seg'] = [
-    ['cn__arP'],
-    ['_raCore__arP'], ['_raDOC__arP'], ['_raTY__arP'], ['_raOBJ__arP'], ['_raLOC__arP'], ['_raPER__arP'], ['_raCON__arP'], ['_raRES__arP'],
-    ['_raEXPR__arP'], ['_raYBUG__arP'], ['_logVER__arT'], ['_logWDOG__arT'], 
+    ['cn__arS'],
+    ['_mtCore__arS'], ['_mtTY__arP'], ['_mtOBJ__arP'], ['_mtPER__arP'], ['_mtCON__arP'], ['_mtRES__arP'], ['_mtEXPR__arS'], 
   ];
 
   $src__ar['_mtBODY__arS'] = [
@@ -149,7 +148,7 @@ function _mtUROL_iniTables() { $pp = 'p002a-0a';
     
   ];
 
-  $src__ar['_raPER__arP'] = [
+  $src__ar['_mtPER__arP'] = [
     [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD', 'ym__nuDB'],
     
   ];
