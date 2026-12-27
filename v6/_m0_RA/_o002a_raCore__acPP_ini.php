@@ -64,7 +64,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_altTB', '_raALT', '', 'top/bottom -- ', '__enZB', '_cxN._NA , _WR , _sUU', '_/ds'],
     ['_altTop', '_altLR', '', 'top -- ', '__enZB', '_cxN._XA , _AT , _sHU', '_/ds'],
     ['_altBot', '_altLR', '', 'bottom -- ', '__enZB', '_cxN._XA , _AT , _sHU', '_/ds'],
-    ['_altBL', '_raALT', '', 'top/bottom -- ', '__enZB', '_cxN._NA , _WR , _sUU', '_/ds'],
+    ['_altBL', '_raALT', '', 'big/little -- ', '__enZB', '_cxN._NA , _WR , _sUU', '_/ds'],
     ['_altBig', '_altBL', '', 'big -- ', '__enZB', '_cxN._XA , _AT , _sHU', '_/ds'],
     ['_altLit', '_altBL', '', 'little -- ', '__enZB', '_cxN._XA , _AT , _sHU', '_/ds'],
     ['_altLI', '_raALT', '_raLI', ' -- named list of consecutive values', '__enZB', '_cxN._NA , _cxF._NA , _sUU', '_/ds'],
@@ -366,6 +366,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['RA_sepSTRUC_Q', '__tySEP', '_RA', "structure quoted -- components : " . RA_sepSTRUC_Q, '__evQB', '_cxF._AA , _cxNT._NA , _UsU', 'dsx/_/dsn/dso:_AP:_ZA/_/dso:_AS'],
     ['RA_sepPHP', '__tySEP', '_RA', "PHP variable prefix : " . RA_sepPHP, '__evQB', '_cxF._AA , _cxNT._NA , _UsU', 'dsx/_/dsn/dso:_AA'],
     ['RA_sepNLINE', '__tySEP', '_RA', "new line : " . RA_sepNLINE, '__evQB', '_cxF._AA , _cxNT._NA , _UsU', 'dsx/_/dsn/dso:_AS:_ZA:_AA'],
+    ['RA_sep0', '__tySEP', '_RA', "0 : " . RA_sep0, '__evQB', '_cxF._AA , _cxNT._NA , _UsU', 'dsx/_/dsn/dso:_AS'],
     [RA_sepCN, 'RA_sepCN', '__tySEP', "content -- or hierarchy level separator", '__enZB', '_cxNV._UA , _ZZ , _zzz', 'ds'],
     [RA_sepTY, 'RA_sepTY', '__tySEP', "type -- prefix", '__enZB', '_cxNV._UA , _ZZ , _zzz', 'ds'],
     [RA_sepADD, 'RA_sepADD', '__tySEP', "add -- or concatinate contexts", '__enZB', '_cxNV._UA , _ZZ , _zzz', 'ds'],
@@ -393,6 +394,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     [RA_sepSTRUC_Q, 'RA_sepSTRUC_Q', '__tySEP', "structure", '__enZB', '_cxNV._UA , _ZZ , _zzz', 'ds'],
     [RA_sepPHP, 'RA_sepPHP', '__tySEP', "", '__enZB', '_cxNV._UA , _ZZ , _zzz', 'ds'],
     [RA_sepNLINE, 'RA_sepNLINE', '__tySEP', "", '__enZB', '_cxNV._UA , _ZZ , _zzz', 'ds'],
+    [RA_sep0, 'RA_sep0', '__tySEP', "", '__enZB', '_cxNV._UA , _ZZ , _zzz', 'ds'],
     ['_dsTE', '_raDS', '_raTE', ' -- rule for saparations of _raDS', '__enZB', '_cxN._NA , _cxF._NA , _sUU', '_/ds'],
     ['ds', '_dsTE', '', ' -- main functor for - _cX/cN parts', '__enZB', '_cxN._XA , _ZZ , _sss', 'ds'],
     ['dsx', '_dsTE', '_cX', ' -- _cX part ds', '__enZB', '_cxN._XA , _cxF._NA , _sss', 'ds'],
@@ -805,7 +807,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_mtPSIH__arS', '_m2_MT', '_a9_PSIH', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o290a'],
     ['_mtCHIR__arS', '_m2_MT', '_aA_CHIR', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o2A0a'],
     ['_mtCARD__arS', '_m2_MT', '_aB_CARD', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o2B0a'],
-    ['_mtCARD__arS', '_m2_MT', '_aC_NEUR', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o2C0a'],
+    ['_mtNEUR__arS', '_m2_MT', '_aC_NEUR', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o2C0a'],
     ['__DS', '_raCore__arPD_DS', '__tyOBJ:_hieV', '', '__enZB', '_ZZ , _cxNO._AA , _zzz', '__/ds', '__arP', 'NULL', ''],
     ['__TY', '_raTY__arP', '__tyOBJ:_hieV', '', '__enZB', '_ZZ , _cxN._NA , _zzz', '__/ds', '__arP', 'NULL', ''],
     ['__OBJ', '_raOBJ__arP', '__tyOBJ:_hieV', '', '__enZB', '_ZZ , _cxN._NA , _zzz', '__/ds', '__arP', 'NULL', ''],
@@ -1354,6 +1356,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['@gG', '@gL', '', 'gemeni', '_cxN._XA , _AS , _sUU', '@/ds', '_pijReg', '__enZB', 202312],
     ['@dP', '_OM', '', 'deeplace', '_CS , _CS , _sUU', '@/ds', '_pijJur', '__enZB', 200011],
     ['@gH', '_OM', '', 'github', '_CS:_ZS , _CS , _sUU', '@/ds', '_pijJur', '__enZB', 200802],
+    ['@yH', '_OM', '', 'yahoo', '_CS , _CS , _sUU', '@/ds', '_pijJur', '__enZB', 200802],
     
   ];
 
@@ -1384,7 +1387,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
 
   $src__ar['_raCON__arP'] = [
     [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD'],
-    ['069053162', '@gV', '', '(+373) 069053162', '_ZZ , _ZA:_AA , _zzz', 'dsn', '_cpGSM', '__enZB'],
+    ['069053162', '@gV', '', '(+373) 69053162', '_ZZ , _ZA:_AA , _zzz', '0/dsn', '_cpGSM', '__enZB'],
     ['glincavit@gmail.com', '@gV', 'gmail.com', '@glincavit', '_AA , _cxFU._UA , _szz', 'dsx/@/dsn', '_cpMail', '__enZB'],
     ['vitalie.glinca@deeplace.md', '@gV', 'deeplace.md', '@glincavit', '_exMM._AA , _exM._AA , _ssz', 'dsn/./dsx/@/dso:_cxFU._UA', '_ctMail', '__enZB'],
     
@@ -1396,6 +1399,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['youtube.com', '@gL', '_siteCom', 'youtube server', '_AA , _cxF._NA , _sss', 'dsx/./dsn', '_resSITE', '__enZB'],
     ['google.com', '@gL', '_siteCom', 'google server', '_cxNM._AA , _cxF._NA , _sss', 'dsx/./dsn', '_resSITE', '__enZB'],
     ['drive.google.com', 'google.com', '_siteCom', 'drive google server', '_AA , _cxNU._UA , _sss', 'dsx/./dsn', '_resSITE', '__enZB'],
+    ['yahoo.com', '@yH', '_siteCom', 'yahoo server', '_cxNM._AA , _cxF._NA , _sss', 'dsx/./dsn', '_resSITE', '__enZB'],
     ['deeplace.md', '@dP', '_siteMD', 'mail server', '_cxNM._AA , _cxF._NA , _sss', 'dsx/./dsn', '_resSITE', '__enZB'],
     ['webdev3', '@dP', '', 'WEB development 3 -- my work platform (WP)', '_AA:_AT:_ZA , _AA , _sss', 'ds', '_resHOST', '__enZB'],
     ['ASUS-960', '@gV', '', 'Asus 960 -- laptop -- my home platform (HP)', '_AA , _AA , _UUU', 'dsx/-/dsn', '_resHOST', '__enZB'],
@@ -1412,6 +1416,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_raDS_v1_3_Review', '_raRES__acPD', '_raDS', 'v1_3_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
     ['_RA_v1_3_Review', '_raRES__acPD', '_RA', 'v1_3_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
     ['_raDS_v1_4_Review', '_raRES__acPD', '_raDS', 'v1_4_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_RA_v1_4_Review', '_raRES__acPD', '_RA', 'v1_4_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
     
   ];
   
@@ -1419,7 +1424,8 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     $cn__DS = "c$i";
     $src__ar['_raRES__arP'][] = [$cn__DS, '_resLABEL', '', $cn__DS, '_AA , _ZZ , _zzz', 'ds', '_resLABEL', '__enZB'];
   }
-  __iniTables ($src__ar, $src__ac, $src__obj);
+  $RA[RA_cn__DS] =  [];
+  _raCore_loadTables ($src__ar, $src__ac, $src__obj);
 
   if (!$RA[RA_sql_stop]) {
     //du($_OM_ver, $_OM_ref, $pp);
@@ -1428,10 +1434,10 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
   $RA[RA_sql_stop] = 0;
 }
 
-function __iniTables(array $src__ar, array $src__ac, array $src__obj) {
+function _raCore_loadTables(array $src__ar, array $src__ac, array $src__obj) { $pp = 'p002a-1a';
   global $RA;
 $pp = 'p002a-0b'; $pc = "Collect duplicates (\$errd) and undefineds (\$errn)";
-  $RA[RA_cn__DS] =  $errn = $errd = $err = [];
+  $_RA_CN__DS = $errn = $errd = $err = [];
 
   foreach ($src__ar as $src_tab => $src_arr) {
     $fields = array_merge($src_arr[0], ['src_tab', 'src_arr_i']);
@@ -1455,7 +1461,7 @@ $pp = 'p002a-0b'; $pc = "Collect duplicates (\$errd) and undefineds (\$errn)";
           }
           $errn[] = "$src_tab [$RA_cn__DS => $RA_cxN__DS] - cxN__DS($RA_cxN__DS)";
         } else {
-          $RA[RA_cn__DS][$RA_cn__DS] = array_combine($fields, $src_arr_val);
+          $_RA_CN__DS[$RA_cn__DS] = $RA[RA_cn__DS][$RA_cn__DS] = array_combine($fields, $src_arr_val);
           //du($fields, $src_arr_val);
         }
       }
@@ -1464,7 +1470,7 @@ $pp = 'p002a-0b'; $pc = "Collect duplicates (\$errd) and undefineds (\$errn)";
 $pp = 'p002a-0c'; $pc = "Evaluate val__tyFLD and cn__TY";
   $_PQ_size = explode(RA_sepVALUE, $RA[RA_cn__DS]['_PQ']['expl__bvKB'])[1];
   $RA_sepVAL_len = strlen(RA_sepVALUE);
-  foreach ($RA[RA_cn__DS] as $cn__DS => $ra_arr) {
+  foreach ($_RA_CN__DS as $cn__DS => $ra_arr) {
     // echo " $cn__DS";
     $val__tyFLD = $ra_arr['val__tyFLD'];
     $__tyFLD__cxN = $RA[RA_cn__DS][$val__tyFLD]['cxN__DS'];
@@ -1857,7 +1863,7 @@ $pp = 'p002a-0i'; $pc = "Exec innsert SQLs and update segment values. Register n
 
 }
 
-function _raCore_dropDB($sprefix = '_wRA') { $pp = 'p002a-1a';
+function _raCore_dropDB($sprefix = '_wRA') { $pp = 'p002a-2a';
   global $RA;
   $rows = db_query(
     "SELECT SCHEMA_NAME
@@ -1871,7 +1877,7 @@ function _raCore_dropDB($sprefix = '_wRA') { $pp = 'p002a-1a';
   }
 }
 
-function __check_DB($table_name) { $pp = 'p002a-2a';
+function __check_DB($table_name) { $pp = 'p002a-3a';
   global $RA;
   $mname = $RA[RA_cn__DS][$table_name]['cxN__DS'];
   if (!isset($RA[RA_cn__DS][$mname])) {
@@ -1895,7 +1901,7 @@ function __check_DB($table_name) { $pp = 'p002a-2a';
   }
 }
 
-function __expr_REG($_cnt, $sep__arP, $exprVAL) { $pp = 'p002a-3a';
+function __expr_REG($_cnt, $sep__arP, $exprVAL) { $pp = 'p002a-4a';
   global $RA;
   $el__arP = __format_SQL("$_cnt, $sep__arP", '_raEXPR__arP');
   $RA[RA_cn__DS][$exprVAL]['cn__arP'] = $el__arP;
@@ -1906,7 +1912,7 @@ function __expr_REG($_cnt, $sep__arP, $exprVAL) { $pp = 'p002a-3a';
   return $el__arP;
 }
 
-function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-4a';
+function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-5a';
   global $RA; 
   $err = [];
   if (!isset($RA[RA_cn__DS][$exprVAL])) {
@@ -1976,7 +1982,7 @@ function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-4a';
 // Вариант для нового 4-мерного дизайна языка _raDS
 // Модификаторы правил (_exMT - type/option/...) станоятся 4-ым измерением со своим сепаратором: RA_sepPART
 // Вместо (_exMT._AA) - будет - (_exM._AA/t)
-function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-4a';
+function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-5a';
   global $RA;
   $err = [];
   if (!isset($RA[RA_cn__DS][$exprVAL])) {
@@ -2023,7 +2029,7 @@ function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-4a';
 }
 */
 
-function _raCore_createSQL() { $pp = 'p002a-5a';
+function _raCore_createSQL() { $pp = 'p002a-6a';
   __crateViews();
 }
 

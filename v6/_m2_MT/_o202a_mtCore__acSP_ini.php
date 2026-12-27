@@ -1,8 +1,9 @@
 <?php
-include_once '_o001a_raCore__acPP_meta.php';
-include_once '_o0R2a_raRES__acPP_ini.php';
+$ParentDIR = dirname(__DIR__);
+include_once "$ParentDIR/_m0_RA/_o001a_raCore__acPP_meta.php";
+include_once "$ParentDIR/_m0_RA/_o0R2a_raRES__acPP_ini.php";
 
-function _mtUROL_iniTables() { $pp = 'p002a-0a';
+function _mtCore_iniTables() { $pp = 'p202a-0a';
   global $RA;
   $_MT_ref = "_MT";
   $_MT_ver = "0.0.$_MT_ref initial description";
@@ -87,6 +88,9 @@ function _mtUROL_iniTables() { $pp = 'p002a-0a';
     ['_cardB_vena_Insuf', '__tyCARD', '_cardB_vena + _pathoInsuf', '', '__enZB', '_cxFU._UA , _cxF._NA , _zHz', '_/dsx/_/dsn'],
     ['__tyDIGES', '_raTY', '_hmbDIGES', ' -- types name : __enZB', '__evQB', '_cxN._NA , _cxF._NA , _sUz', '__/ds'],
     ['_diges_gall_Lith', '__tyDIGES', '_diges_gall + _pathoLith', '', '__enZB', '_cxFU._UA , _cxF.NA , _zHz', '_/dsx/_/dsn'],
+    ['__tyPIMT', '_raTY', '_m2_MT', 'person in  -- state - phisic/juridic/registered name : __arP', '__evQB', '_cxN._NA , _WR:_cxFO._AA , _sUU', '__/ds'],
+    ['_pimtPatient', '__tyPIMT', '', 'patient', '__enZB', '_cxNT._NA , _AA , _sHz', '_/ds'],
+    ['_pimtMedic', '__tyPIMT', '', 'medic', '__enZB', '_cxNT._NA , _AA , _sHz', '_/ds'],
     
   ];
   $src__ar['_mtOBJ__arP'] = [
@@ -103,18 +107,10 @@ function _mtUROL_iniTables() { $pp = 'p002a-0a';
     ['UK_arDS', '_mtCore__arSD_DS', '_arDS', '', '__enZB', '_ZZ , _cxF._AA , _zzz', 'dst/_/ds', 'UK_', '', ''],
     ['FU_mtCore__arSD_DS_cn', '_mtCore__arSD_DS', 'cn__arS', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
       'dst/ds/_/dso:_cxF._AA', 'FU_', '_mtCore__arS (_arS) ON DELETE CASCADE ON UPDATE CASCADE', ''],
-    // _mtBODY__arS_PER
-    ['cn__tyBODY', '_mtBODY__arS', '_cN:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _szz', 'ds/__/dst', '__tyBODY', 'NULL DEFAULT NULL', ''],
-    ['FK_mtBODY__arS_TY', '_mtBODY__arS', 'cn__tyBODY', '', '__enZB', '_cxNU._UA , _ZZ , _zzU',
-      'dst/ds/_/dso:_cxFT._XA', 'FK_', '_raTY__arP (cn__arP) ON DELETE SET NULL ON UPDATE CASCADE', ''],
-    // _mtUROL__arS
-    ['cn__tyUROL', '_mtUROL__arS', '_cN:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _szz', 'ds/__/dst', '__tyUROL', 'NULL DEFAULT NULL', ''],
-    ['FK_mtUROL__arS_TY', '_mtUROL__arS', 'cn__tyUROL', '', '__enZB', '_cxNU._UA , _ZZ , _zzU',
-      'dst/ds/_/dso:_cxFT._XA', 'FK_', '_raTY__arP (cn__arP) ON DELETE SET NULL ON UPDATE CASCADE', ''],
-    // _mtPSIH__arS
-    ['cn__tyPSYH', '_mtPSIH__arS', '_cN:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _szz', 'ds/__/dst', '__tyPSYH', 'NULL DEFAULT NULL', ''],
-    ['FK_mtPSIH__arS_TY', '_mtPSIH__arS', 'cn__tyPSYH', '', '__enZB', '_cxNU._UA , _ZZ , _zzU',
-      'dst/ds/_/dso:_cxFT._XA', 'FK_', '_raTY__arP (cn__arP) ON DELETE SET NULL ON UPDATE CASCADE', ''],
+    // _mtPER__arP
+    ['cn__tyPIMT', '_mtPER__arP', '_cN:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _szz', 'ds/__/dst', '__tyPIMT', 'NULL DEFAULT NULL', ''],
+    ['FK_mtPER__arP_TY', '_mtPER__arP', 'cn__tyPIMT', '', '__enZB', '_cxNU._UA , _ZZ , _zzU',
+      'dst/ds/_/dso:_cxFT._XA', 'FK_', '_mtTY__arP (cn__arP) ON DELETE SET NULL ON UPDATE CASCADE', ''],
 
   ];
 
@@ -136,39 +132,30 @@ function _mtUROL_iniTables() { $pp = 'p002a-0a';
 
     ['_mtOBJ__arP', '_raOBJ__arP', ''],
 
+    ['_mtPER__arP', '_raPER__arP', ''],
+
+    ['_mtCON__arP', '_raCON__arP', ''],
+
   ];
   $src__obj['_raOBJ__arPD_seg'] = [
     ['cn__arS'],
-    ['_mtCore__arS'], ['_mtTY__arP'], ['_mtOBJ__arP'], ['_mtPER__arP'], ['_mtCON__arP'], ['_mtRES__arP'], ['_mtEXPR__arS'], 
-  ];
-
-  $src__ar['_mtBODY__arS'] = [
-    [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD'],
-    ['', 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD'],
-    
+    ['_mtCore__arS'], ['_mtEXPR__arS'], 
   ];
 
   $src__ar['_mtPER__arP'] = [
     [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD', 'ym__nuDB'],
+    ['@moreytatiana', '_OM', '', 'Morei Tatiana', '_AA , _AA , _sss', '@/ds', '_pijPhis', '__enZB', 0],
     
   ];
 
-  $src__ac['_raPER__acPG_hie'] = [
-    ['par__DS', 'ym__nuDB', 'chi__DS', 'chi__TY', 'chi__raST'],
-    
-  ];
-
-  $src__ar['_raCON__arP'] = [
+  $src__ar['_mtCON__arP'] = [
     [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD'],
+    ['moreytatiana@yahoo.com', '@moreytatiana', 'yahoo.com', '', '_cxN.AA , _cxFU._UA, _zzz', 'dsx/@/dsn', '_cpMail', '__enZB'],
+    ['078063076', '@moreytatiana', '', '(+373) 78063076', '_ZZ , _ZA:_AA , _zzz', '0/dsn', '_cpGSM', '__enZB'],
     
   ];
   
-  $src__ar['_raRES__arP'] = [
-    [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD'],
-    
-  ];
-  
-  __iniTables ($src__ar, $src__ac, $src__obj);
+  _raCore_loadTables($src__ar, [], $src__obj);
 
   if (!$RA[RA_sql_stop]) {
     //du($_OM_ver, $_OM_ref, $pp);

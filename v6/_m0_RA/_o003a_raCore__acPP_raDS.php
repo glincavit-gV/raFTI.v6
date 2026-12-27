@@ -335,7 +335,7 @@ function _raDS_test_all() { $pp = "p003a-9a";
 
 function _raDS_test_one($cn__DS, $cnt = 0) { $pp = "p003a-10a";
   $ret__DS = _raDS_trans($cn__DS);
-  $msg = str_pad("\r " . ($cnt ? "$cnt - " : "") . "cn__DS($cn__DS) - " . (($ret_failed = ($ret__DS !== $cn__DS)) ? "FAILED ret__DS($ret__DS)" : "Pased ... "), 160);
+  $msg = str_pad("\r " . ($cnt ? "$cnt - " : "") . "cn__DS($cn__DS) - " . (($ret_failed = ($ret__DS != $cn__DS)) ? "FAILED ret__DS($ret__DS)" : "Pased ... "), 160);
   if ($ret_failed) dul([$msg. "\n"], 1);
   else echo $msg;
   return $ret_failed;

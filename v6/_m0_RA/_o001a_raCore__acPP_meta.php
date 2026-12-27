@@ -104,6 +104,7 @@ const RA_sepSTRUC_Q = "\\.";
 const RA_sepPHP = "\$";
 const RA_sepNLINE = "\n";
 const RA_sepNONE = "###";
+const RA_sep0 = "0";
 
 $RA[RA__tySEP]['RA_sepCN'] = RA_sepCN;
 $RA[RA__tySEP]['RA_sepTY'] = RA_sepTY;
@@ -131,6 +132,7 @@ $RA[RA__tySEP]['RA_sepSTRUC'] = RA_sepSTRUC;
 $RA[RA__tySEP]['RA_sepSTRUC_Q'] = RA_sepSTRUC_Q;
 $RA[RA__tySEP]['RA_sepPHP'] = RA_sepPHP;
 $RA[RA__tySEP]['RA_sepNLINE'] = RA_sepNLINE;
+$RA[RA__tySEP]['RA_sep0'] = RA_sep0;
 
 $RA[RA_du_sepNLINE] = RA_sepNLINE;
 $RA[RA_du_src] = 0;
