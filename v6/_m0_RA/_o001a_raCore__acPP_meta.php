@@ -295,11 +295,12 @@ function __get_hieSCH($table_name) { $pp = 'p001a-6a';
   return $RA[RA_cn__DS][$RA[RA_cn__DS][$table_name]['cxN__DS']]['cxN__DS'];
 }
 
-function __get_cn__arP($cn__DS) { $pp = 'p001a-7a';
+function __get_cn__arX($cn__DS) { $pp = 'p001a-7a';
   global $RA;
   try {
     $seg__DS = $RA[RA_cn__DS][$cn__DS]['src_tab'];
-    return $RA[RA_seg__DS][$seg__DS][RA_seg__DS_start] + $RA[RA_cn__DS][$cn__DS]['src_arr_i'];
+    $seg__start = $RA[RA_seg__DS][$seg__DS][RA_seg__DS_start] ?? $RA[RA_seg__DS][$RA[RA_cn__DS][$seg__DS]['cxF__EXPR']][RA_seg__DS_next];
+    return $seg__start + $RA[RA_cn__DS][$cn__DS]['src_arr_i'];
   } catch (Exception $e) {
 
     $ep = "$pp-e1";

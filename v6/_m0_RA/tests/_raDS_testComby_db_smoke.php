@@ -14,7 +14,7 @@ class FakeStmt {
   function closeCursor(){return true;}
 }
 function __get_table($t){return $t;}
-function __get_cn__arP($t){return 123;}
+function __get_cn__arX($t){return 123;}
 $sqls=[]; $ids=[]; $n=0; $calls=0;
 function db_query($s) {
   global $sqls,$ids,$n,$calls;

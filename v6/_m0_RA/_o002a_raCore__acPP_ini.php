@@ -719,7 +719,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_wRA_i4_gGgV', '_i4_gGgV', '_hieSCH', '', '__enZB', '_ZZ , _cxNU._UA , _zzz', '_/dst/ds', '_wRA', '', ''],
     ['_m0_RA', '_wRA', '_hieM', ' -- main module for all initiatives', '__enZB', '_ZZ , _cxN._NA , _UUU', '_/fcc/_/ds', '', '', 'm0'],
     ['_m1_WT', '_wRA_i1_gV', '_hieM', 'wine tech -- new version for raFTI_v6', '__enZB', '_ZZ , _WR , _UUU', '_/fcc/_/ds', '', '', 'm1'],
-    ['_m2_MT', '_wRA_i2_cGgV', '_hieM', 'med tech -- --//--', '__enZB', '_ZZ , _WR , _UUU', '_/fcc/_/ds', '', '', 'm2'],
+    ['_m2_MT', '_wRA', '_hieM', 'med tech -- --//--', '__enZB', '_ZZ , _WR , _UUU', '_/fcc/_/ds', '', '', 'm2'],
     ['_m3_HT', '_wRA_i0_mAgV', '_hieM', 'house tech -- --//--', '__enZB', '_ZZ , _WR , _UUU', '_/fcc/_/ds', '', '', 'm3'],
     ['_m4_TS', '_wRA_i3_pIgV', '_hieM', 'trening systems -- new using of Konkurs', '__enZB', '_ZZ , _WR , _UUU', '_/fcc/_/ds', '', '', 'm4'],
     ['_m5_VH', '_wRA_i4_gGgV', '_hieM', 'VSync History', '__enZB', '_ZZ , _WR , _UUU', '_/fcc/_/ds', '', '', 'm5'],
@@ -888,8 +888,8 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['par__arP', '_raEXPR__acPG', '_hieV', 'parent', '__enZB', '_AT , _ZZ , _szz', 'ds/__/dst', '__arP', 'NOT NULL', ''],
     ['chi__arP', '_raEXPR__acPG', '_hieV', 'child', '__enZB', '_AT , _ZZ , _szz', 'ds/__/dst', '__arP', 'NOT NULL', ''],
     ['PKM_raEXPR__acPG_par', '_raEXPR__acPG', 'par__arP', '', '__enZB', '_cxNU._UA , _ZZ , _zzz', 'dst/ds/_/dso:_cxF._AA', 'PKM_', '', ''],
-    ['FK_raEXPR__acPG_par', '_raEXPR__acPG', 'par__arP', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
-      'dst/ds/_/dso:_cxF._AA', 'FK_', '_raEXPR__arP (cn__arP) ON DELETE CASCADE ON UPDATE CASCADE', ''],
+    ['FU_raEXPR__acPG_par', '_raEXPR__acPG', 'par__arP', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
+      'dst/ds/_/dso:_cxF._AA', 'FU_', '_raEXPR__arP (cn__arP) ON DELETE CASCADE ON UPDATE CASCADE', ''],
     ['FK_raEXPR__acPG_chi', '_raEXPR__acPG', 'chi__arP', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
       'dst/ds/_/dso:_cxF._AA', 'FK_', '_raCore__arPD_DS (cn__arP) ON UPDATE CASCADE', ''],
     // _raLOC__arP
@@ -1112,7 +1112,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_raEXPR__acPG', 'row__nuZB', ''],
     ['_raEXPR__acPG', 'chi__arP', ''],
     ['_raEXPR__acPG', 'PKM_raEXPR__acPG_par', 'row__nuZB'],
-    ['_raEXPR__acPG', 'FK_raEXPR__acPG_par', ''],
+    ['_raEXPR__acPG', 'FU_raEXPR__acPG_par', ''],
     ['_raEXPR__acPG', 'FK_raEXPR__acPG_chi', ''],
 
     ['_logVER__arT', '_arT', ''],
@@ -1436,7 +1436,9 @@ function _raCore_loadTables(array $src__ar, array $src__ac, array $src__obj) { $
   global $RA;
 $pp = 'p002a-0b'; $pc = "Collect duplicates (\$errd) and undefineds (\$errn)";
   $_RA_CN__DS = $errn = $errd = $err = [];
-
+  $_xxCore__arX = '_raCore__arP';
+  $_xxCore__arXD = '_raCore__arPD_DS';
+  $_xxName__arX = 'cn__arP';
   foreach ($src__ar as $src_tab => $src_arr) {
     $fields = array_merge($src_arr[0], ['src_tab', 'src_arr_i']);
     foreach ($src_arr as $src_arr_i => $src_arr_val) {
@@ -1461,6 +1463,11 @@ $pp = 'p002a-0b'; $pc = "Collect duplicates (\$errd) and undefineds (\$errn)";
         } else {
           $_RA_CN__DS[$RA_cn__DS] = $RA[RA_cn__DS][$RA_cn__DS] = array_combine($fields, $src_arr_val);
           //du($fields, $src_arr_val);
+          if ($_RA_CN__DS[$RA_cn__DS]['cxF__EXPR'] === 'a0_Core' && in_array(($_RA_CN__DS[$RA_cn__DS]['cn__TY'] ?? ''), ['__arS', '__arSD'], true)) {
+            if ($_RA_CN__DS[$RA_cn__DS]['cn__TY'] === '__arS') $_xxCore__arX = $RA_cn__DS;
+            else $_xxCore__arXD = $RA_cn__DS;
+            $_xxName__arX = 'cn__arS';
+          }
         }
       }
     }
@@ -1520,7 +1527,7 @@ $pp = 'p002a-0c'; $pc = "Evaluate val__tyFLD and cn__TY";
       $err[] = "$ep Bad cn__TY($cn__TY) not defined! for cn__DS($cn__DS) in src_tab: " . $ra_arr['src_tab'];
     }
     $ra_arr['main__bvPQ'] = explode(RA_sepREM, $ra_arr['expl__bvKB'])[0];
-    $RA[RA_cn__DS][$cn__DS] = $ra_arr;
+    $_RA_CN__DS[$cn__DS] = $RA[RA_cn__DS][$cn__DS] = $ra_arr;
   }
 
 $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and insert value to \$_raOBJ__acPG_hie[]";
@@ -1677,7 +1684,7 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
 $pp = 'p002a-0e';  $pc = "Execute created SQLs in \$RA[RA_sq][]";
   $log[] ="$pp-s4  Created tables number: " . count($RA[RA_dst]);
   $log[] ="$pp-s5  Creating Aggergates segments number: " . count($src__obj['_raOBJ__arPD_seg']);
-  if (!$RA[RA_sql_stop]) dz($RA[RA_sq]);
+  //if (!$RA[RA_sql_stop]) dz($RA[RA_sq]);
   if ($err || $errd || $errn) {
     dz(array_merge(["Errors found"], $err));
   }
@@ -1738,7 +1745,8 @@ $pp = 'p002a-0g'; $pc = "Insert value to _raOBJ__acPG_hie and _raOBJ__arPD_seg. 
     foreach ($src_arr as $src_arr_i => $src_arr_val) {
        if ($src_arr_i) {
           $src_arr_val = array_merge($src_arr_val, [$src_tab, $src_arr_i - 1]);
-          $RA[RA_cn__DS]["$src_tab $src_arr_i"] = array_combine($fields, $src_arr_val);
+          $cn__key = "$src_tab $src_arr_i";
+          $_RA_CN__DS[$cn__key] = $RA[RA_cn__DS][$cn__key] = array_combine($fields, $src_arr_val);
        }
     }
   }
@@ -1764,7 +1772,7 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
   if ($err) {
     dz(" ERRORS ", $err);
   }
-  foreach ($RA[RA_cn__DS] as $cn__DS => $cn_arr) {
+  foreach ($_RA_CN__DS as $cn__DS => $cn_arr) {
     $seg__DS = $RA[RA_cn__DS][$cn__DS]['src_tab'];
 //dz("0h-0-2", $cn__DS, $cn_str, $RA[RA_sql], $RA[RA_sq], $err);
     //$cn__str = "$cxN__DS,$cxF__arP,'" . $cn_arr['expl__bvKB'] . "',$rule__arP,$te__arP,$val__tyFLD,'" . $cn_arr['val__bvPQ'] . "'";
@@ -1774,13 +1782,14 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
       if ($cn_str !== '') {
         $cn_str .= ", ";
       }
-      if ($cn_fld === 'cn__arP') {
-        $cn__arP = __get_cn__arP($cn__DS);
-        $RA[RA_cn__DS][$cn__DS]['cn__arP'] = $cn__arP;
-        $cn_str .= "$cn__arP";
+      if (in_array($cn_fld, ['cn__arP', 'cn__arS'], true)) {
+        $cn__arX = __get_cn__arX($cn__DS);
+        $RA[RA_seg__DS][$seg__DS][RA_seg__DS_next] = $cn__arX + 1;
+        $_RA_CN__DS[$cn__DS][$cn_fld] = $RA[RA_cn__DS][$cn__DS][$cn_fld] = $cn__arX;
+        $cn_str .= "$cn__arX";
         if (!$err_fl_all) {
-          __format_SQL("$cn__arP", '_raCore__arP', 1);
-          __format_SQL("$cn__arP, '$cn__DS'", '_raCore__arPD_DS', 1);
+          __format_SQL("$cn__arX", $_xxCore__arX, 1);
+          __format_SQL("$cn__arX, '$cn__DS'", $_xxCore__arXD, 1);
         }
       } else {
         $RA[RA_DS][DS_ruleFLD] = $cn_Name = $RA[RA_tables][$seg__DS][RA_tables_flds_desc][$cn_fld][RA_desc__srcName];
@@ -1813,10 +1822,11 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
               $err = array_merge($err, $erre);
               $err_fl_all++;
             } else {
-              if(!isset($RA[RA_cn__DS][$cn_VAL]['cn__arP'])) {
-                $RA[RA_cn__DS][$cn_VAL]['cn__arP'] = __get_cn__arP($cn_VAL); 
+              //if ($cn_fld == 'cxF__EXPR') dz($cn__DS,$cn_VAL,$cn_fld,$RA[RA_cn__DS][$cn_VAL][$cn_fld] ?? 'NULL', __get_cn__arX($cn_VAL));
+              if(!isset($RA[RA_cn__DS][$cn_VAL][$_xxName__arX])) {
+                $_RA_CN__DS[$cn_VAL][$_xxName__arX] = $RA[RA_cn__DS][$cn_VAL][$_xxName__arX] = __get_cn__arX($cn_VAL); 
               }
-              $cn_VAL = $RA[RA_cn__DS][$cn_VAL]['cn__arP'];
+              $cn_VAL = $RA[RA_cn__DS][$cn_VAL][$_xxName__arX];
             }
             $cn_str .= "$cn_VAL";
           } elseif ($cn_fld_arr[RA_desc__isKR]) {
@@ -1829,7 +1839,7 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
                 $err[] = "$ep $err_notDEF";
                 $err_fl_all++;
               } else {              
-                $cn_str .= __get_cn__arP($cn_VAL);
+                $cn_str .= __get_cn__arX($cn_VAL);
               }
             }
           } else {
@@ -1934,7 +1944,7 @@ function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-5a';
             }
           }
           if (isset($RA[RA_cn__DS][$hiEL])) {
-            $RA[RA_cn__DS][$exprVAL]['exprARR'][$hiEL] = [$RA[RA_cn__DS][$hiEL]['cn__arP'] ?? __get_cn__arP($hiEL)];
+            $RA[RA_cn__DS][$exprVAL]['exprARR'][$hiEL] = [$RA[RA_cn__DS][$hiEL]['cn__arP'] ?? __get_cn__arX($hiEL)];
           } else {
 
             $ep = "$pp-e2";
@@ -1957,7 +1967,7 @@ function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-5a';
                 $ep = "$pp-e3";
                 $err[] = "$ep exprVAL($exprVAL) consist the not defined simple value loEL($loEL) in the  hiEL($hiEL)!";
               } else {
-                $lo__arP = __get_cn__arP($loEL);
+                $lo__arP = __get_cn__arX($loEL);
                 $loARR[] = $lo__arP;
                 __format_SQL("$hiEL__arP, $lo_i, $lo__arP", '_raEXPR__acPG', 1);
               }
@@ -2011,7 +2021,7 @@ function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-5a';
                 return ["$pp-e2 exprVAL($exprVAL) consist the not defined simple value hiEL($hiEL)!"];
               }
             }
-            $lo__arP = __get_cn__arP($loEL);
+            $lo__arP = __get_cn__arX($loEL);
             $loARR[] = $lo__arP;
             __format_SQL("$hiEL__arP, $lo_i, $lo__arP", '_raEXPR__acPG', 1);
           }

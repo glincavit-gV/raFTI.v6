@@ -16,7 +16,7 @@ class FakeStmt {
   function closeCursor(){return true;}
 }
 function __get_table($t){return $t;}
-function __get_cn__arP($t){chk($t === '_testComby2','Comby2 type'); return 222;}
+function __get_cn__arX($t){chk($t === '_testComby2','Comby2 type'); return 222;}
 $sqls=[]; $ids=[]; $n=0; $calls=0; $ret_ids=[]; $expected_cnt=18;
 function db_query($s) {
   global $sqls,$ids,$n,$ret_ids;

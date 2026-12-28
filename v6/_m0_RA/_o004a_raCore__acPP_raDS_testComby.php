@@ -294,7 +294,7 @@ function _raDS_testComby_db(iterable $cases, $cn__VER) { $pp = 'p004a-db-6';
       $ty = $case['ty'];
       $seed = (int) $case['seed__nuDB'];
       $test__arID = __raDS_testComby_insert($table_test, [
-        'cn__VER' => $cn__VER, 'cn__tyTest' => (int) __get_cn__arP($ty), 'seed__nuDB' => $seed,
+        'cn__VER' => $cn__VER, 'cn__tyTest' => (int) __get_cn__arX($ty), 'seed__nuDB' => $seed,
       ]);
     }
     if ($case['ty'] != $ty || (int) $case['seed__nuDB'] != $seed) throw new InvalidArgumentException("$pp Mixed type or seed in one run");
