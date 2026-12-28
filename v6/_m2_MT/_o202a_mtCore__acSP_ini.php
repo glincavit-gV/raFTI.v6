@@ -95,22 +95,32 @@ function _mtCore_iniTables() { $pp = 'p202a-0a';
   ];
   $src__ar['_mtOBJ__arP'] = [
     [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'val__tyFLD', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'ext__bvKB', 'fcc__svQB'],
+    ['_mtCore__arS', '_m2_MT', '_a0_Core', ' -- main aggregate unic number register for this module', '__enZB', '_cxNO._AA , _cxFO._AA , _szz',
+      '_/ds/__/dst', '__arS', 'COMMENT onA_MOD _mod__arS', 'o200a'],
+    ['_mtCore__arSD_DS', '_m2_MT', '_a0_Core', 'Designation Shortest -- main aggregate detalisation', '__enZB', '_cxNO._AA , _cxFO._AA , _szz',
+      '_/ds/__/dst/_/dso:_WR', '__arSD', 'COMMENT onB_MOD _mod__DS', 'o200b'],
+    ['_mtTY__arP', '_m2_MT', '_a2_TY', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arP',
+      'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'o220a'],
+    ['_mtOBJ__arP', '_m2_MT', '_a3_OBJ', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arP',
+      'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'o230a'],
+    ['_mtPER__arP', '_m2_MT', '_a5_PER', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arP',
+      'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'o250a'],
+    ['_mtCON__arP', '_m2_MT', '_a6_CON', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arP',
+      'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'o260a'],
+    ['_mtRES__arP', '_m2_MT', '_aR_RES', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arP',
+      'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'o2R0a'],
+    ['_mtRES__acPG_chat', '_m2_MT', '_aR_RES', 'chat like file.md in _mtRES__arP', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst/_/dso:_AA',
+      '__acPG', 'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'o2R2a'],
     // _mtCore__arS
     ['_arS', '_mtCore__arS', '_hieV', 'secondary register functor', '__enZB', '_ZZ , _ZZ , _zzz', '_/dst', '__arS', 'NOT NULL', ''],
-    ['cre__dsDB', '_mtCore__arS', '_hieV', 'create', '__enZB', '_AT , _ZZ , _szz', 'ds/__/dst', '__dsDB', 'NOT NULL DEFAULT CURRENT_TIMESTAMP', ''],
-    ['upd__dsDB', '_mtCore__arS', '_hieV', 'update', '__enZB', '_AT , _ZZ , _sUz', 'ds/__/dst', '__dsDB', 'NOT NULL DEFAULT CURRENT_TIMESTAMP', ''],
     ['PK_arS', '_mtCore__arS', '_arS', '', '__enZB', '_ZZ , _cxF._AA , _zzz', 'dst/_/ds', 'PK_', '', ''],
     // _mtCore__arSD_DS
     ['cn__arS', '_mtCore__arSD_DS', '_cN:_hieV', 'reference to secondary register', '__enZB', '_cxF._AA , _ZZ , _ssz', 'ds/__/dst', '__arS', 'NOT NULL', ''],
-    ['_arDS', '_mtCore__arSD_DS', '__arS:_hieV', ' -- secondary register ds functor', '__enZB', '_cxFT._XA , _cxNO._AA , _sUU', '_/ds', '__bvPQ', 'NOT NULL', ''],
+    ['_arSDS', '_mtCore__arSD_DS', '__arS:_hieV', ' -- secondary register ds functor', '__enZB', '_cxFT._AA , _cxNO._AA , _zzz', '_/ds', '__bvPQ', 'NOT NULL', ''],
     ['PK_cn__arS', '_mtCore__arSD_DS', 'cn__arS', '', '__enZB', '_ZZ , _cxFU._UA , _zzz', 'dst/_/ds', 'PK_', '', ''],
-    ['UK_arDS', '_mtCore__arSD_DS', '_arDS', '', '__enZB', '_ZZ , _cxF._AA , _zzz', 'dst/_/ds', 'UK_', '', ''],
+    ['UK_arSDS', '_mtCore__arSD_DS', '_arSDS', '', '__enZB', '_ZZ , _cxF._AA , _zzz', 'dst/_/ds', 'UK_', '', ''],
     ['FU_mtCore__arSD_DS_cn', '_mtCore__arSD_DS', 'cn__arS', '', '__enZB', '_cxNU._UA , _ZZ , _zzz',
       'dst/ds/_/dso:_cxF._AA', 'FU_', '_mtCore__arS (_arS) ON DELETE CASCADE ON UPDATE CASCADE', ''],
-    // _mtPER__arP
-    ['cn__tyPIMT', '_mtPER__arP', '_cN:_hieV', '', '__enZB', '_cxF._AA , _ZZ , _szz', 'ds/__/dst', '__tyPIMT', 'NULL DEFAULT NULL', ''],
-    ['FK_mtPER__arP_TY', '_mtPER__arP', 'cn__tyPIMT', '', '__enZB', '_cxNU._UA , _ZZ , _zzU',
-      'dst/ds/_/dso:_cxFT._XA', 'FK_', '_mtTY__arP (cn__arP) ON DELETE SET NULL ON UPDATE CASCADE', ''],
 
   ];
 
@@ -123,9 +133,9 @@ function _mtCore_iniTables() { $pp = 'p202a-0a';
     ['_mtCore__arS', 'PK_arS', ''],
 
     ['_mtCore__arSD_DS', 'cn__arS', ''],
-    ['_mtCore__arSD_DS', '_arDS', ''],
+    ['_mtCore__arSD_DS', '_arSDS', ''],
     ['_mtCore__arSD_DS', 'PK_cn__arS', ''],
-    ['_mtCore__arSD_DS', 'UK_arDS', ''],
+    ['_mtCore__arSD_DS', 'UK_arSDS', ''],
     ['_mtCore__arSD_DS', 'FU_mtCore__arSD_DS_cn', ''],
 
     ['_mtTY__arP', '_raTY__arP', ''],
@@ -135,6 +145,9 @@ function _mtCore_iniTables() { $pp = 'p202a-0a';
     ['_mtPER__arP', '_raPER__arP', ''],
 
     ['_mtCON__arP', '_raCON__arP', ''],
+
+    ['_mtRES__arP', '_raRES__arP', ''],
+    ['_mtRES__acPG_chat', '_raRES__acPG_chat', ''],
 
   ];
   $src__obj['_raOBJ__arPD_seg'] = [

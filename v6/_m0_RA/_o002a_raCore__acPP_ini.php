@@ -781,9 +781,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
       'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'o060a'],
     ['_raRES__arP', '_m0_RA', '_aR_RES', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arP',
       'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'o0R0a'],
-    ['_raRES__acPD', '_m0_RA', '_aR_RES', 'folder', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__acPD',
-      'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'o0R1a'],
-    ['_raRES__acPG_chat', '_m0_RA', '_aR_RES', 'chat like file.md in _o0R1a_raRES__acPD', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst/_/dso:_AA',
+    ['_raRES__acPG_chat', '_m0_RA', '_aR_RES', 'chat like file.md in _raRES__arP', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst/_/dso:_AA',
       '__acPG', 'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'o0R2a'],
     ['_logVER__arT', '_mW_LOG', '_aV_VER', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arT',
       'COMMENT onB_MOD _mod__DS , _mod__EEXPR', 'oWV0a'],
@@ -1410,13 +1408,13 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['raDT', 'glincavit-gV', '_RA', 'defence tech', '_cxF._AA , _WR , _sUz', 'ds', '_resPROJ', '__evQB'],
     ['v5_4', 'raFTI.v6', '', 'previous vresion : v5_4', '_exVU._UA , _ZZ , _zzz', 'ds', '_resPATH', '__evQB'],
     ['v6', 'raFTI.v6', '', 'current vresion', '_cxNV._UA , _ZZ , _zzz', 'ds', '_resPATH', '__evQB'],
-    ['_RA_v0_1_Review', '_raRES__acPD', '_RA', 'v0_1_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
-    ['_raDS_v0_1_Review', '_raRES__acPD', '_raDS', 'v0_1_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
-    ['_raDS_d1_Description', '_raRES__acPD', '_raDS', 'd1_Description', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
-    ['_raDS_v1_3_Review', '_raRES__acPD', '_raDS', 'v1_3_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
-    ['_RA_v1_3_Review', '_raRES__acPD', '_RA', 'v1_3_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
-    ['_raDS_v1_4_Review', '_raRES__acPD', '_raDS', 'v1_4_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
-    ['_RA_v1_4_Review', '_raRES__acPD', '_RA', 'v1_4_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_RA_v0_1_Review', '_raRES__arP', '_RA', 'v0_1_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_raDS_v0_1_Review', '_raRES__arP', '_raDS', 'v0_1_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_raDS_d1_Description', '_raRES__arP', '_raDS', 'd1_Description', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_raDS_v1_3_Review', '_raRES__arP', '_raDS', 'v1_3_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_RA_v1_3_Review', '_raRES__arP', '_RA', 'v1_3_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_raDS_v1_4_Review', '_raRES__arP', '_raDS', 'v1_4_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
+    ['_RA_v1_4_Review', '_raRES__arP', '_RA', 'v1_4_Review', '_cxF._AA , _UA , _zzs', '_/dsx/_/dsn', '_resFILE', '__enZB'],
     
   ];
   
@@ -1526,8 +1524,7 @@ $pp = 'p002a-0c'; $pc = "Evaluate val__tyFLD and cn__TY";
   }
 
 $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and insert value to \$_raOBJ__acPG_hie[]";
-  $_raOBJ__acPG_hie = $_raOBJ = $log = $dst = $RA[RA_sq] = $RA[RA_sql] = [];
-  $table_fields = $fields_desc = $fields_constraints = $c_keys = $fields_keys = $fields_keys_M = [];
+  $_raOBJ__acPG_hie = $log = $RA[RA_sq] = $RA[RA_sql] = [];
   $RA[RA_curDB] = '';
   $RA[RA_sq][] = "SET FOREIGN_KEY_CHECKS=0";
   if ($err || $errd || $errn) {
@@ -1550,29 +1547,29 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
       $ep = "$pp-e1";
       $err[] = "$ep Bad not like table object found($table_name) in \$src__obj['_raOBJ__acPG_hie']";
     } else {
-      if (!isset($dst[$table_name])) {
+      if (!isset($RA[RA_dst][$table_name])) {
         if ($prev_table !== '') {
           $sql =  rtrim(
             "CREATE table if not exists " . __get_table($prev_table)
-            . " (" . $fields_desc[$prev_table] . $fields_keys[$prev_table] . $fields_constraints[$prev_table]
+            . " (" . $RA[RA_fields_desc][$prev_table] . $RA[RA_fields_keys][$prev_table] . $RA[RA_fields_constraints][$prev_table]
             , ',') . "\n)"
           ;
           __check_DB($prev_table);
-          $dst[$prev_table] = $sql;
+          $RA[RA_dst][$prev_table] = $sql;
           $RA[RA_sq][] = $sql;
-          $RA[RA_tables][$prev_table][RA_tables_flds_str] = rtrim($table_fields[$prev_table], ',');
+          $RA[RA_tables][$prev_table][RA_tables_flds_str] = rtrim($RA[RA_table_fields][$prev_table], ',');
           $RA[RA_tables][$prev_table][RA_tables_hieSHE] = __get_hieSCH($prev_table);
         }
-        $dst[$table_name] = 0;
-        $fields_desc[$table_name] = $table_fields[$table_name] = $fields_keys[$table_name] = $c_keys[$table_name] = $fields_constraints[$table_name] = '';
+        $RA[RA_dst][$table_name] = 0;
+        $RA[RA_fields_desc][$table_name] = $RA[RA_table_fields][$table_name] = $RA[RA_fields_keys][$table_name] = $RA[RA_c_keys][$table_name] = $RA[RA_fields_constraints][$table_name] = '';
         $chi_val = $row_val = 0;
       }
-      if (isset($dst[$field_name])) {
+      if (isset($RA[RA_dst][$field_name])) {
         $RA[RA_tables][$table_name][RA_tables_flds_desc] = $RA[RA_tables][$field_name][RA_tables_flds_desc];
-        $table_fields[$table_name] = $table_fields[$field_name];
-        $fields_desc[$table_name] = $fields_desc[$field_name];
-        $fields_keys[$table_name] = strtr($fields_keys[$field_name], [$field_name => $table_name]);
-        $fields_constraints[$table_name] = strtr($fields_constraints[$field_name], [$field_name => $table_name]);;
+        $RA[RA_table_fields][$table_name] = $RA[RA_table_fields][$field_name];
+        $RA[RA_fields_desc][$table_name] = $RA[RA_fields_desc][$field_name];
+        $RA[RA_fields_keys][$table_name] = strtr($RA[RA_fields_keys][$field_name], [$field_name => $table_name]);
+        $RA[RA_fields_constraints][$table_name] = strtr($RA[RA_fields_constraints][$field_name], [$field_name => $table_name]);;
       } else {
         $__tyFLD = $old__tyFLD = $RA[RA_cn__DS][$field_name]['cn__TY'];
         if (strpos($RA[RA_cn__DS][$field_name]['cxF__EXPR'], '_hieV') !== FALSE) {
@@ -1595,9 +1592,9 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
               }
             }
             $real_ty = $RA[RA_cn__DS][$__tyFLD]['val__bvPQ'] . ' ' . $RA[RA_cn__DS][$field_name]['ext__bvKB'];
-            $fields_desc[$table_name] .= "\n  $field_name $real_ty,";
+            $RA[RA_fields_desc][$table_name] .= "\n  $field_name $real_ty,";
             if (!in_array($old__tyFLD, ['__dsDB'], true)) {
-              $table_fields[$table_name] .= "$field_name,";
+              $RA[RA_table_fields][$table_name] .= "$field_name,";
               $RA[RA_tables][$table_name][RA_tables_flds_desc][$field_name] = [
                 RA_desc__isKR => 0,
                 RA_desc__isSTR => (strpos($RA[RA_cn__DS][$RA[RA_cn__DS][$__tyFLD]['cxN__DS']]['cxF__EXPR'], '__tyFIS') !== FALSE ? 1 : 0),
@@ -1632,15 +1629,15 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
             $index_field = $src__obj['_raOBJ__acPG_hie'][$src_i][RA_raOBJ__acPG_hie_multi__OBJ];
             if (isset($RA[RA_cn__DS][$index_field])) {
               $multi__arP = $seg_OBJ_start + $RA[RA_cn__DS][$index_field]['src_arr_i'];
-              if (isset($fields_keys_M[$table_name][$field_name])) {
+              if (isset($RA[RA_fields_keys_M][$table_name][$field_name])) {
                 $real_ty = "";
-                $c_keys[$table_name] = rtrim($c_keys[$table_name], '),');
+                $RA[RA_c_keys][$table_name] = rtrim($RA[RA_c_keys][$table_name], '),');
                 if ($is_key) {
-                  $fields_keys[$table_name] = rtrim($fields_keys[$table_name], '),');
+                  $RA[RA_fields_keys][$table_name] = rtrim($RA[RA_fields_keys][$table_name], '),');
                 }
-                $fields_keys_M[$table_name][$field_name] .= ", $index_field";
+                $RA[RA_fields_keys_M][$table_name][$field_name] .= ", $index_field";
               } else {
-                $fields_keys_M[$table_name][$field_name] = $RA[RA_cn__DS][$field_name]['cxF__EXPR'] . ", $index_field";
+                $RA[RA_fields_keys_M][$table_name][$field_name] = $RA[RA_cn__DS][$field_name]['cxF__EXPR'] . ", $index_field";
               }
               $real_ty .= ", $index_field";
             } else {
@@ -1649,17 +1646,17 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
               $err[] = "$ep Bad index_field($index_field) for field_name($field_name) - not found real __tyFLD";
             }
           }
-          $c_keys[$table_name] .= "\n  $real_ty),";
+          $RA[RA_c_keys][$table_name] .= "\n  $real_ty),";
           if ($is_key) {
-            $fields_keys[$table_name] .= "\n  $real_ty),";
+            $RA[RA_fields_keys][$table_name] .= "\n  $real_ty),";
           }
           if (strpos($RA[RA_cn__DS][$__tyFLD]['cxF__EXPR'], '_icKR') !== FALSE) { //  is just REFERENCE KEY group like FK_ or RK_
             $ref_field = $RA[RA_cn__DS][$field_name]['ext__bvKB'];
             $fccO = $RA[RA_cn__DS][explode(' ', $ref_field)[0]]['fcc__svQB'];
-            $real_field = ($fields_keys_M[$table_name][$field_name] ?? $RA[RA_cn__DS][$field_name]['cxF__EXPR']);
+            $real_field = ($RA[RA_fields_keys_M][$table_name][$field_name] ?? $RA[RA_cn__DS][$field_name]['cxF__EXPR']);
             //de("p1-1-e1", $table_name,$real_field,$field_name, $ref_field);
             $real_ty = "CONSTRAINT $field_name FOREIGN KEY ($real_field) REFERENCES _{$fccO}{$ref_field}";
-            $fields_constraints[$table_name] .= "\n  $real_ty,";
+            $RA[RA_fields_constraints][$table_name] .= "\n  $real_ty,";
             $RA[RA_tables][$table_name][RA_tables_flds_desc][$real_field][RA_desc__isKR] = 1;
           }
         }
@@ -1671,16 +1668,16 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
     }
   }
   $sql = rtrim("CREATE table if not exists " . __get_table($table_name) . " ("
-    . $fields_desc[$table_name] . $fields_keys[$table_name] . $fields_constraints[$table_name], ',') . "\n)";
-  $RA[RA_tables][$table_name][RA_tables_flds_str] = rtrim($table_fields[$table_name], ',');
+    . $RA[RA_fields_desc][$table_name] . $RA[RA_fields_keys][$table_name] . $RA[RA_fields_constraints][$table_name], ',') . "\n)";
+  $RA[RA_tables][$table_name][RA_tables_flds_str] = rtrim($RA[RA_table_fields][$table_name], ',');
   $RA[RA_tables][$table_name][RA_tables_hieSHE] = __get_hieSCH($table_name);
   __check_DB($table_name);
-  $dst[$table_name] = $sql;
+  $RA[RA_dst][$table_name] = $sql;
   $RA[RA_sq][] = $sql;
 $pp = 'p002a-0e';  $pc = "Execute created SQLs in \$RA[RA_sq][]";
-  $log[] ="$pp-s4  Created tables number: " . count($dst);
+  $log[] ="$pp-s4  Created tables number: " . count($RA[RA_dst]);
   $log[] ="$pp-s5  Creating Aggergates segments number: " . count($src__obj['_raOBJ__arPD_seg']);
-  //dz($RA[RA_sq]);
+  if (!$RA[RA_sql_stop]) dz($RA[RA_sq]);
   if ($err || $errd || $errn) {
     dz(array_merge(["Errors found"], $err));
   }

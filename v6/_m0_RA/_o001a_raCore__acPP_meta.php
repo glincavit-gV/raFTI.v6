@@ -18,6 +18,14 @@ const RA_ver_stop = 14;
 const RA_du_sepNLINE = 15;
 const RA_du_src = 16;
 const RA_en_val = 17;
+const RA_dst = 18;
+
+const RA_table_fields = 19;
+const RA_fields_desc = 20;
+const RA_fields_constraints = 21;
+const RA_c_keys = 22;
+const RA_fields_keys = 23;
+const RA_fields_keys_M = 24;
 
 $RA[RA_sql_stop] = 0;
 $RA[RA_ver_stop] = 0;
