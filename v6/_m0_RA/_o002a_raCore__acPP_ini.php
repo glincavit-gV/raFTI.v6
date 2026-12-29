@@ -1423,7 +1423,7 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     $src__ar['_raRES__arP'][] = [$cn__DS, '_resLABEL', '', $cn__DS, '_AA , _ZZ , _zzz', 'ds', '_resLABEL', '__enZB'];
   }
   $RA[RA_cn__DS] =  [];
-  _raCore_loadTables ($src__ar, $src__ac, $src__obj);
+  _raCore_loadTables ($src__ar, array_merge($src__ac, _raRES_iniChat()), $src__obj);
 
   if (!$RA[RA_sql_stop]) {
     //du($_OM_ver, $_OM_ref, $pp);
@@ -1738,7 +1738,6 @@ $pp = 'p002a-0g'; $pc = "Insert value to _raOBJ__acPG_hie and _raOBJ__arPD_seg. 
     __format_SQL($row, '_raOBJ__arPD_seg', 1);
   }
   //du($RA[RA_seg__DS]);
-  $src__ac = array_merge($src__ac, _raRES_iniChat());
   foreach ($src__ac as $src_tab => $src_arr) {
     $src__ar[$src_tab] = $src_arr[0];
     $fields = array_merge($src_arr[0], ['src_tab', 'src_arr_i']);
@@ -1777,12 +1776,12 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
 //dz("0h-0-2", $cn__DS, $cn_str, $RA[RA_sql], $RA[RA_sq], $err);
     //$cn__str = "$cxN__DS,$cxF__arP,'" . $cn_arr['expl__bvKB'] . "',$rule__arP,$te__arP,$val__tyFLD,'" . $cn_arr['val__bvPQ'] . "'";
     $cn_str = '';
-    $cn__arP = 0;
     foreach($RA[RA_tables][$seg__DS][RA_tables_flds_desc] as $cn_fld => $cn_fld_arr) {
       if ($cn_str !== '') {
         $cn_str .= ", ";
       }
       if (in_array($cn_fld, ['cn__arP', 'cn__arS'], true)) {
+        $RA[RA_seg__DS][$seg__DS][RA_seg__DS_next] = ($RA[RA_seg__DS][$seg__DS][RA_seg__DS_next] ?? 0) + 1;
         $cn__arX = __get_cn__arX($cn__DS);
         $RA[RA_seg__DS][$seg__DS][RA_seg__DS_next] = $cn__arX + 1;
         $_RA_CN__DS[$cn__DS][$cn_fld] = $RA[RA_cn__DS][$cn__DS][$cn_fld] = $cn__arX;
@@ -1838,7 +1837,7 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
                 $ep = "$pp-e3";
                 $err[] = "$ep $err_notDEF";
                 $err_fl_all++;
-              } else {              
+              } else {
                 $cn_str .= __get_cn__arX($cn_VAL);
               }
             }
@@ -1853,7 +1852,7 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
     }
   }
 
-$pp = 'p002a-0i'; $pc = "Exec innsert SQLs and update segment values. Register new varsion and build from \$_OM_ver.";
+$pp = 'p002a-0i'; $pc = "Exec innsert SQLs and update segment values.";
   //du($RA[RA_tables]);
   //du($RA[RA_sq]);
   if ($err) {
@@ -1863,8 +1862,26 @@ $pp = 'p002a-0i'; $pc = "Exec innsert SQLs and update segment values. Register n
     __exec_SQL(1);
   }
   $OBJ_seg_tab = __get_table('_raOBJ__arPD_seg');
+  //du($RA[RA_seg__DS]);
   foreach ($RA[RA_seg__DS] as $seg__DS => $seg_arr) { // [RA_seg__DS_start]
-    $RA[RA_sq][] = "UPDATE $OBJ_seg_tab set next__nuDB = " . $seg_arr[RA_seg__DS_next] . " where cn__arP = " . $seg_arr[RA_seg__DS_arP];
+    if (isset($seg_arr[RA_seg__DS_start])) {
+      $RA[RA_sq][] = "UPDATE $OBJ_seg_tab set next__nuDB = " . $seg_arr[RA_seg__DS_next] . " where cn__arP = " . $seg_arr[RA_seg__DS_arP];
+    } else {
+      $seg__new = $RA[RA_cn__DS][$seg__DS]['cxF__EXPR'];
+      if (!isset($RA[RA_seg__DS][$seg__new][RA_seg__DS_start])) {
+
+        $msg = "$pp-e1 Error spaning agg($seg__new) is not found as segment for agg($seg__DS)";
+        if (!$err) {
+          dul(array_merge(["ERRORS!!!"], [$msg]), 1);
+          $err = 1;
+        } else dul([$msg], 1);
+      } else {
+        $RA[RA_seg__DS][$seg__new][RA_seg__DS_next] += $RA[RA_seg__DS][$seg__DS][RA_seg__DS_next];
+        $RA[RA_sq][] = "UPDATE $OBJ_seg_tab set next__nuDB = "
+          . $RA[RA_seg__DS][$seg__new][RA_seg__DS_next]
+          . " where cn__arP = " . $RA[RA_seg__DS][$seg__new][RA_seg__DS_arP];  
+      }
+    }
   }
   __exec_SQL(1);
 
@@ -1916,6 +1933,7 @@ function __expr_REG($_cnt, $sep__arP, $exprVAL) { $pp = 'p002a-4a';
   $RA[RA_cn__DS][$exprVAL]['src_arr_i'] = $el__arP - $RA[RA_seg__DS]['_raEXPR__arP'][RA_seg__DS_start];
   __format_SQL("$el__arP, '$exprVAL'", '_raCore__arPD_DS', 1);
   __format_SQL("$el__arP", '_raCore__arP', 1);
+  $RA[RA_seg__DS]['_raEXPR__arP'][RA_seg__DS_next]++;
   return $el__arP;
 }
 
@@ -2037,14 +2055,28 @@ function __explore_EXPR($sepHI, $sepLO, $exprVAL) { $pp = 'p002a-5a';
 */
 
 function _raCore_createSQL() { $pp = 'p002a-6a';
-  __crateViews();
+  __createFunctions();
+  __createViews();
 }
 
-function __crateViews() {
+function __createFunctions() {
+  $table = __get_table('_raCore__arPD_DS');
+  $funct = '__arDS_get';
+  db_query("DROP function if exists $funct");
+  $sql =
+"CREATE FUNCTION _wRA.$funct(p__arP int unsigned) returns varbinary(256)
+  return (select concat(p__arP, '/', _arDS) from $table where cn__arP = p__arP)
+  ";
+  echo "\n$sql\n";
+  db_query($sql);
+
+}
+
+function __createViews() {
   $sql = 
 "SELECT
 	a11.cn__arP, a11._arDS,
-	a12.cn__arP as cxN__DS, a12._arDS as cxN__DS,
+	a12.cn__arP as cxN__arP, a12._arDS as cxN__DS,
 	a13.cn__arP as cxF__arP, a13._arDS as cxF__DS,
 	a1.expl__bvKB,
 	a14.cn__arP as rule__arP, a14._arDS as rule__DS,
@@ -2064,7 +2096,7 @@ $sql
   $sql = 
 "SELECT
 	a11.cn__arP, a11._arDS,
-	a12.cn__arP as cxN__DS, a12._arDS as cxN__DS,
+	a12.cn__arP as cxN__arP, a12._arDS as cxN__DS,
 	a13.cn__arP as cxF__arP, a13._arDS as cxF__DS,
 	a1.expl__bvKB,
 	a14.cn__arP as rule__arP, a14._arDS as rule__DS,
@@ -2082,6 +2114,17 @@ FROM _wRA._o030a_raOBJ__arP as a1
   left join _wRA._o000b_raCore__arPD_DS as a17 on a17.cn__arP = a1.cn__tyOBJ
   ";
   db_query("CREATE OR REPLACE VIEW _wRA._raOBJ__acSV as
+$sql
+  ");
+  $sql = 
+"SELECT
+	_wRA.__arDS_get(a1.par__OBJ) as par__OBJ,
+  _wRA.__arDS_get(a1.chi__OBJ) as chi__OBJ,
+  _wRA.__arDS_get(a1.multi__OBJ) as multi__OBJ,
+  a1.row__nuZB
+FROM _wRA._o032a_raOBJ__acPG_hie as a1
+  ";
+  db_query("CREATE OR REPLACE VIEW _wRA._raOBJ__acSV_hie as
 $sql
   ");
 }

@@ -198,7 +198,7 @@ function _mtCore_iniTables() { $pp = 'p202a-0a';
 
   $src__ar['_mtCON__arP'] = [
     [RA_cn__DS, 'cxN__DS', 'cxF__EXPR', 'expl__bvKB', 'rule__EXPR', 'te__EXPR', 'cn__TY', 'val__tyFLD'],
-    ['moreytatiana@yahoo.com', '@moreytatiana', 'yahoo.com', '', '_cxN._AA , _cxFU._UA, _zzz', 'dsx/@/dsn', '_cpMail', '__enZB'],
+    ['moreytatiana@yahoo.com', '@moreytatiana', 'yahoo.com', '', '_cxN._AA , _cxFU._UA , _zzz', 'dsx/@/dsn', '_cpMail', '__enZB'],
     ['078063076', '@moreytatiana', '', '(+373) 78063076', '_ZZ , _ZA:_AA , _zzz', '0/dsn', '_cpGSM', '__enZB'],
     
   ];
