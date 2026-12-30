@@ -800,12 +800,6 @@ function _raCore_iniTables($stop_SQL = 0) { $pp = 'p002a-0a';
     ['_raEXPR__arP', '_m0_RA', '_aX_EXPR', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arP', '', 'o0X0a'],
     ['_raEXPR__acPG', '_m0_RA', '_aX_EXPR', 'grid of references', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__acPG', '', 'o0X1a'],
     ['_raYBUG__arP', '_m0_RA', '_aY_YBUG', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arP', '', 'o0Y0a'],
-    ['_mtBODY__arS', '_m2_MT', '_a7_BODY', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o270a'],
-    ['_mtUROL__arS', '_m2_MT', '_a8_UROL', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o280a'],
-    ['_mtPSIH__arS', '_m2_MT', '_a9_PSIH', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o290a'],
-    ['_mtCHIR__arS', '_m2_MT', '_aA_CHIR', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o2A0a'],
-    ['_mtCARD__arS', '_m2_MT', '_aB_CARD', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o2B0a'],
-    ['_mtNEUR__arS', '_m2_MT', '_aC_NEUR', '', '__enZB', '_cxNO._AA , _cxFO._AA , _sUz', '_/ds/__/dst', '__arS', '', 'o2C0a'],
     ['__DS', '_raCore__arPD_DS', '__tyOBJ:_hieV', '', '__enZB', '_ZZ , _cxNO._AA , _zzz', '__/ds', '__arP', 'NULL', ''],
     ['__TY', '_raTY__arP', '__tyOBJ:_hieV', '', '__enZB', '_ZZ , _cxN._NA , _zzz', '__/ds', '__arP', 'NULL', ''],
     ['__OBJ', '_raOBJ__arP', '__tyOBJ:_hieV', '', '__enZB', '_ZZ , _cxN._NA , _zzz', '__/ds', '__arP', 'NULL', ''],
@@ -1576,7 +1570,8 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
         $RA[RA_table_fields][$table_name] = $RA[RA_table_fields][$field_name];
         $RA[RA_fields_desc][$table_name] = $RA[RA_fields_desc][$field_name];
         $RA[RA_fields_keys][$table_name] = strtr($RA[RA_fields_keys][$field_name], [$field_name => $table_name]);
-        $RA[RA_fields_constraints][$table_name] = strtr($RA[RA_fields_constraints][$field_name], [$field_name => $table_name]);;
+        $RA[RA_fields_constraints][$table_name] = strtr($RA[RA_fields_constraints][$field_name], [$field_name => $table_name]);
+        $row_val++;
       } else {
         $__tyFLD = $old__tyFLD = $RA[RA_cn__DS][$field_name]['cn__TY'];
         if (strpos($RA[RA_cn__DS][$field_name]['cxF__EXPR'], '_hieV') !== FALSE) {
@@ -1635,7 +1630,8 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
           if (strpos($RA[RA_cn__DS][$__tyFLD]['cxF__EXPR'], '_icsoM') !== FALSE) {
             $index_field = $src__obj['_raOBJ__acPG_hie'][$src_i][RA_raOBJ__acPG_hie_multi__OBJ];
             if (isset($RA[RA_cn__DS][$index_field])) {
-              $multi__arP = $seg_OBJ_start + $RA[RA_cn__DS][$index_field]['src_arr_i'];
+              $multi__arP = ($RA[RA_seg__DS][$RA[RA_cn__DS][$RA[RA_cn__DS][$index_field]['src_tab']]['cxF__EXPR']][RA_seg__DS_next] ?? $seg_OBJ_start)
+                + $RA[RA_cn__DS][$index_field]['src_arr_i'];
               if (isset($RA[RA_fields_keys_M][$table_name][$field_name])) {
                 $real_ty = "";
                 $RA[RA_c_keys][$table_name] = rtrim($RA[RA_c_keys][$table_name], '),');
@@ -1667,11 +1663,13 @@ $pp = 'p002a-0d';  $pc = "Evaluare _raOBJ__acPG_hie for SQL create objects and i
             $RA[RA_tables][$table_name][RA_tables_flds_desc][$real_field][RA_desc__isKR] = 1;
           }
         }
-        $par__arP = $seg_OBJ_start + $RA[RA_cn__DS][$table_name]['src_arr_i'];
-        $chi__arP = $seg_OBJ_start + $RA[RA_cn__DS][$field_name]['src_arr_i'];
-        $_raOBJ__acPG_hie[] = "$par__arP, $chi__arP, $multi__arP, $chi_val";
-        $chi_val++;
       }
+      $par__arP = ($RA[RA_seg__DS][$RA[RA_cn__DS][$RA[RA_cn__DS][$table_name]['src_tab']]['cxF__EXPR']][RA_seg__DS_next] ?? $seg_OBJ_start)
+        + $RA[RA_cn__DS][$table_name]['src_arr_i'];
+      $chi__arP = ($RA[RA_seg__DS][$RA[RA_cn__DS][$RA[RA_cn__DS][$field_name]['src_tab']]['cxF__EXPR']][RA_seg__DS_next] ?? $seg_OBJ_start)
+        + $RA[RA_cn__DS][$field_name]['src_arr_i'];
+      $_raOBJ__acPG_hie[] = "$par__arP, $chi__arP, $multi__arP, $chi_val";
+      $chi_val++;
     }
   }
   $sql = rtrim("CREATE table if not exists " . __get_table($table_name) . " ("
@@ -1718,7 +1716,8 @@ $pp = 'p002a-0f'; $pc = "Format \$_raOBJ__arPD_seg[] with actual segement start 
         } else {
           $seg_agg_start = __seg_agg_INT($seg_agg__val);
         }
-        $seg__arP = $seg_OBJ_start + $RA[RA_cn__DS][$seg__DS]['src_arr_i'];
+        $seg__arP = ($RA[RA_seg__DS][$RA[RA_cn__DS][$RA[RA_cn__DS][$seg__DS]['src_tab']]['cxF__EXPR']][RA_seg__DS_next] ?? $seg_OBJ_start)
+          + $RA[RA_cn__DS][$seg__DS]['src_arr_i'];
         $RA[RA_seg__DS][$seg__DS] = [
           RA_seg__DS_start => $seg_agg_start,
           RA_seg__DS_next => $seg_agg_start,
@@ -1783,7 +1782,7 @@ $pp = 'p002a-0h'; $pc = "Insert rows to all tables";
       if (in_array($cn_fld, ['cn__arP', 'cn__arS'], true)) {
         $RA[RA_seg__DS][$seg__DS][RA_seg__DS_next] = ($RA[RA_seg__DS][$seg__DS][RA_seg__DS_next] ?? 0) + 1;
         $cn__arX = __get_cn__arX($cn__DS);
-        $RA[RA_seg__DS][$seg__DS][RA_seg__DS_next] = $cn__arX + 1;
+        //$RA[RA_seg__DS][$seg__DS][RA_seg__DS_next] = $cn__arX + 1;
         $_RA_CN__DS[$cn__DS][$cn_fld] = $RA[RA_cn__DS][$cn__DS][$cn_fld] = $cn__arX;
         $cn_str .= "$cn__arX";
         if (!$err_fl_all) {
@@ -2062,12 +2061,12 @@ function _raCore_createSQL() { $pp = 'p002a-6a';
 function __createFunctions() {
   $table = __get_table('_raCore__arPD_DS');
   $funct = '__arDS_get';
-  db_query("DROP function if exists $funct");
+  db_query("DROP function if exists _wRA.$funct");
   $sql =
 "CREATE FUNCTION _wRA.$funct(p__arP int unsigned) returns varbinary(256)
   return (select concat(p__arP, '/', _arDS) from $table where cn__arP = p__arP)
   ";
-  echo "\n$sql\n";
+  //echo "\n$sql\n";
   db_query($sql);
 
 }
@@ -2125,6 +2124,14 @@ $sql
 FROM _wRA._o032a_raOBJ__acPG_hie as a1
   ";
   db_query("CREATE OR REPLACE VIEW _wRA._raOBJ__acSV_hie as
+$sql
+  ");
+  $sql = 
+"SELECT
+	_wRA.__arDS_get(a1.cn__arP) as cn__DS, a1.*
+FROM _wRA._o031a_raOBJ__arPD_seg as a1
+  ";
+  db_query("CREATE OR REPLACE VIEW _wRA._raOBJ__acSV_seg as
 $sql
   ");
 }

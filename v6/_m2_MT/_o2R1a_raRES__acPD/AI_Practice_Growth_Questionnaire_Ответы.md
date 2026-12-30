@@ -46,5 +46,7 @@
 
 Tatiana MOREI
 Psychotherapist, Medical Psychologist, MHPSS Program Coordinator
-Emojimoreitatiana@yahoo.com
+Emoji:moreitatiana@yahoo.com
 Emoji+373 780 63 076
+
+F3y6d@4fh

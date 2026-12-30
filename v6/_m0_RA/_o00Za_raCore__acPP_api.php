@@ -7,7 +7,10 @@ include_once dirname(__DIR__) . '/_m2_MT/_o202a_mtCore__acSP_ini.php';
 
 function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
   global $RA;
-  if ($step != 'v6_0') _raCore_iniTables(1);
+  if (!in_array($step, ['v6_0', 'v6_m0'])) {
+    _raCore_iniTables(1);
+    _mtCore_iniTables(1);
+  } 
   switch ($step) {
     case 'v6_0':
         _raCore_dropDB();
@@ -83,6 +86,7 @@ function _raCore_api($step, $arg_val) { $pp = "p00Za-0a";
 
         //echo "\n" . __DIR__ . "\n";
         //echo dirname(__DIR__) . "\n";
+        _raCore_iniTables(1);
         _mtCore_iniTables();
         break;
   }
