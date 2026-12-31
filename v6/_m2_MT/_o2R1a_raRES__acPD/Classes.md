@@ -4,19 +4,20 @@
 
 1. patients/groups registration - personal data
 2. patient/medics - chat - chatbots - (treatments/sevices/timeslotes/registration/manage registration records)
-3. patient cards - organs/parameters/methode/values/executor - timeline
-4. symptoms types - organs/filings/levels - timeline
-5. diseases types - combination of symtoms/organs/parameters/values/level/sugestions/experts
-6. treatment procedures types - price - indications/contraindications
-7. drugs types - price - indications/contraindications
-8. tests/diagnostics types - price
-9. tests cards - patient/test type/value/executor - timeline - price
-10. treatment protocol types - a specified number of procedure/medication/diagnostic cycles -> target characteristics - timeline - price
-11. treatment card patient - patient/protocol/action/value/executor - price
-12. reviews - customer
-13. treatment incidents log
-14. low articles - moldova/france/ ...
-15. patient FAQ
+3. patient diag - patient/organs/diagnosis/executor - timeline
+4. patient diag anamnes - diagnosis/organs/parameters/methode/values/executor - timeline
+5. symptoms types - organs/filings/levels - timeline
+6. diseases types - combination of symtoms/organs/parameters/values/level/sugestions/experts
+7. treatment procedures types - price - indications/contraindications
+8. drugs types - price - indications/contraindications
+9. tests/diagnostics types - price
+10. tests cards - patient/test type/value/executor - timeline - price
+11. treatment protocol types - a specified number of procedure/medication/diagnostic cycles -> target characteristics - timeline - price
+12. treatment card patient - patient/protocol/action/value/executor - price
+13. reviews - customer
+14. treatment incidents log
+15. low articles - moldova/france/ ...
+16. patient FAQ
 
 ## owner page
 
