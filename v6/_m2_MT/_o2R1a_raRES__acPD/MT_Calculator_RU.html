@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Частная практика · смета и вместимость</title>
+<style>
+:root{--fg:#153c38;--dark:#153c38;--terra:#974027;--border:#ccd9d3;--off:#f7f7f1;--tint:#e6f0e9;--sub:#506661;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--off);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:0 auto;padding:30px 28px 65px}
+header,nav,.bar,.pairs,.tools{display:flex;align-items:center;gap:10px}
+header,.bar{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--border)}
+.brand{font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--terra);font-size:12px}
+button,input,select{font:inherit;color:var(--fg)}
+button{border:1px solid var(--border);background:white;border-radius:22px;padding:8px 15px;font-size:14px;cursor:pointer}
+button:hover{border-color:var(--fg)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c68444;outline-offset:3px}
+button[aria-pressed=true]{background:var(--fg);color:white;border-color:var(--fg)}
+h1,h2,h3{line-height:1.14;margin:0}
+h1{font:normal 42px/1.12 Georgia,serif;letter-spacing:-.03em;margin:28px 0 20px}
+h2{font:normal 27px/1.12 Georgia,serif;margin:7px 0 12px}
+h3{margin:20px 0 9px;font-size:17px}
+nav{margin-bottom:20px;flex-wrap:wrap}
+nav button{padding:9px 20px;font-weight:600}
+p{margin:9px 0 15px}
+.note,small,footer,.muted{font-size:14px;line-height:1.5;color:var(--sub)}
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--border)}
+.panel{background:white;border:1px solid var(--border);border-radius:15px;padding:20px 23px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+label{display:block;font-weight:600;font-size:14px}
+input{background:#fbfbf7;border-radius:7px;border:1px solid #abbbb6;padding:8px 9px;width:100%;color:#145779}
+label input{margin-top:7px;font-weight:600;font-size:17px}
+input:invalid{border-color:#b52e1b;background:#ffede9}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:right;background:white;font-size:15px}
+th,td{padding:11px 13px;border-bottom:1px solid #dfe7e3;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;line-height:1.35}
+thead{background:var(--fg);color:white}
+thead th:first-child{border-radius:8px 0 0 0}
+thead th:last-child{border-radius:0 8px 0 0}
+tr.hot{background:var(--tint);font-weight:700}
+tr.hero{background:#f4e6da;color:#69341e;font-weight:700}
+small{display:block}
+td input{min-width:58px;max-width:90px;font-size:14px;padding:6px 5px;text-align:right}
+.pairs{gap:4px;justify-content:end}
+.warn{margin:12px 0;color:#922f1e;font-weight:600}
+summary{cursor:pointer;font-weight:600;margin:7px 0}
+.summary{margin:14px 0;padding:18px 20px;background:var(--tint);border-radius:10px}
+.summary strong{font-size:25px;font-weight:600;letter-spacing:-.02em;display:block}
+.measures{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.measures span{font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.track{display:flex;background:var(--tint);border-radius:10px;overflow:hidden;height:15px;margin:15px 0 8px}
+.track i{display:block;background:var(--fg)}
+.track b{display:block;background:#bf774e}
+.legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+i.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--fg)}
+.subtle{background:#fffaf5}
+[hidden]{display:none!important}
+@media(max-width:820px){.grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{display:block}.measures{gap:10px}.measures strong{font-size:20px}.panel{padding:16px}main{padding:20px 16px}th,td{padding:9px;font-size:14px}nav button{padding:8px 12px}}
+@media(max-width:560px){h1{font-size:32px}h2{font-size:24px}.brand{font-size:10px;max-width:45%}header button{padding:7px 10px;font-size:13px}nav{gap:6px}nav button{padding:8px 10px;font-size:13px}.measures{grid-template-columns:1fr}.measures strong{font-size:23px}.grid{gap:12px}label{font-size:13px}.panel{padding:14px}.tools{gap:5px}.wrap table{min-width:650px}.stacked{min-width:0!important}.stacked thead{display:none}.stacked tbody tr,.stacked tbody th,.stacked tbody td{display:block}.stacked td{display:flex;justify-content:space-between;gap:12px;padding:5px 10px}.stacked td:before{content:attr(data-label);color:var(--sub);font-weight:400}.stacked th{padding:8px 10px;border:0}.stacked tr{margin-bottom:5px;border:1px solid var(--border);border-radius:8px}}
+@media print{body{background:white;font-size:12px}header .tools,nav,footer,details{display:none}main{padding:0}h1{font-size:24pt;margin-top:16px}h2{font-size:17pt}.panel{padding:10px 4px;border:none}.wrap{overflow:visible}th,td,thead,th:first-child{color:#163a32!important;font-size:11px;padding:6px 4px}thead th{border-bottom:2px solid #193c39}label,.note,small{font-size:11px}input,label input,td input{font-size:12px;padding:3px;border:0;color:#163a32}tr,.summary,.grid{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.three,.measures{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body><main>
+<header><div class="brand">PSIH · Кишинёв · расчёт для встречи</div><div class="tools"><button id="reset">Сбросить</button><button id="print">Печать</button></div></header>
+<h1>Бюджет и загрузка практики</h1>
+<nav aria-label="Расчёты">
+<button data-pane="money" aria-pressed="true">Смета</button><button data-pane="hours" aria-pressed="false">Расписание</button><button data-pane="channel" aria-pressed="false">Отчёт по каналу</button>
+</nav>
+<noscript>Расчёт требует JavaScript. Откройте сохранённый файл в обычном браузере.</noscript>
+<section id="money">
+<div class="panel">
+<h2>Сколько стоит каждый вариант</h2>
+<p class="note">Все суммы в молдавских леях. Исходная ставка условная. Разработка, внедрение и отладка входят в запуск. Каждый столбец описывает самостоятельный вариант.</p>
+<div class="grid">
+<label>Ставка, MDL/ч<input id="rate" type="number" value="400" min="1" max="50000" step="any"></label>
+<label>Месяцев после запуска<input id="period" type="number" value="6" min="1" max="120" step="1"></label>
+<label>Дополнительно в месяц<input id="more" type="number" min="0" max="10000000" step="any" value="0"></label>
+<label>Разовые доплаты<input id="extra" type="number" min="0" max="10000000" step="any" value="0"></label>
+</div>
+<p class="note">В дополнительные расходы можно включить рекламу, отдельную подготовку контента, комиссии или другие затраты сверх базовой сметы. Они применятся ко всем трём вариантам. НДС отдельно не начисляется в этой модели.</p>
+<div class="warn" role="alert" id="error1" hidden></div>
+<div class="wrap"><table class="stacked" aria-label="Сравнение стоимости трёх вариантов"><thead><tr><th>Статья, MDL</th><th>A · Пилот</th><th>B · Практика</th><th>C · Центр</th></tr></thead><tbody id="moneyBody"></tbody></table></div>
+<p class="note" id="audit"></p>
+<details><summary>Изменить трудоёмкость и стоимость сервисов</summary>
+<p class="note">Укажите нижнюю и верхнюю границы. Для фиксированной цены введите два одинаковых значения. На узком экране таблица прокручивается по горизонтали.</p>
+<div class="wrap"><table aria-label="Изменяемые допущения"><thead><tr><th>Статья</th><th>A · Пилот</th><th>B · Практика</th><th>C · Центр</th></tr></thead><tbody id="drivers"></tbody></table></div>
+</details></div>
+<div class="panel subtle"><b>Как сравнивать расходы</b><p class="note">Общая сумма равна запуску с разовыми доплатами плюс ежемесячные расходы за выбранный срок. Годовые услуги распределены по месяцам. Сроки оплаты поставщикам могут отличаться. В A поддержка возможна по факту. В этом случае измените её часы. Ставка и объём работ взяты из оценки c7 в Review от 31.12.2026.</p></div>
+</section>
+<section id="hours" hidden>
+<div class="panel"><h2>Хватит ли времени на продолжение</h2>
+<p class="note">Пример для индивидуальных встреч по 45 минут. Замените условные значения на средние по расписанию. Рабочий предел уже должен учитывать перерывы, группы и другие обязанности.</p>
+<div class="grid three">
+<label>Встреч в неделю, предел<input type="number" id="cap" min="1" max="500" step="1" value="28"></label>
+<label>Уже занято в неделю<input type="number" id="taken" min="0" max="500" step="any" value="22"></label>
+<label>Резерв в неделю<input type="number" id="reserve" min="0" max="500" step="any" value="2"></label>
+<label>Встреч на человека в неделю<input type="number" id="freq" min="0.01" max="7" step="any" value="1"></label>
+<label>Средний срок работы, мес.<input type="number" id="duration" min="0.1" max="120" step="any" value="6"></label>
+<label>Желаемые старты в месяц<input type="number" id="wanted" min="0" max="1000" step="1" value="10"></label></div>
+<div class="warn" id="error2" role="alert" hidden></div>
+<div id="hoursOut" aria-live="polite"><div class="track" aria-hidden="true"><i id="bar1"></i><b id="bar2"></b></div>
+<div class="legend"><span><i class="key"></i>Занято <b id="l1"></b></span><span><i class="key" style="background:#bf774e"></i>Резерв <b id="l2"></b></span><span>Свободно <b id="l3"></b></span></div>
+<div class="summary measures">
+<div><span>Новых мест сейчас</span><strong id="vacancy"></strong></div>
+<div><span>Стартов в месяц, в среднем</span><strong id="steady"></strong></div>
+<div><span>Нужно встреч в неделю</span><strong id="need"></strong></div>
+</div><p id="diagnosis"></p></div>
+<p class="note">Свободные места сегодня равны свободным окнам за неделю, делённым на частоту, с округлением вниз. Устойчивое число стартов в месяц равно недельному пределу за вычетом резерва, делённому на частоту встреч и средний срок. Уже занятые места участвуют в обороте клиентов. Расчёт даёт среднее при равномерной нагрузке и не определяет длительность терапии.</p></div>
+<div class="panel"><h2>Места в первой группе</h2><div class="grid three">
+<label>Вместимость<input type="number" id="seats" min="1" max="1000" step="1" value="7"></label>
+<label>Участие подтверждено<input type="number" id="filled" min="0" max="1000" step="1" value="5"></label>
+<label>Минимум для старта<input type="number" id="minSeats" min="1" max="1000" step="1" value="7"></label>
+</div><p id="groupOut" aria-live="polite"></p><small>Здесь 5 подтверждений и минимум 7 приведены для примера. Заявка и беседа не занимают место. Решение о составе и дате принимает специалист.</small></div>
+</section>
+<section id="channel" hidden>
+<div class="panel"><h2>Как сработал один канал</h2>
+<p class="note">Условный пример для одного месяца первых обращений по индивидуальной работе. Учитывайте уникальных людей из одного источника за одинаковый срок наблюдения. Указывайте только числа. Переносы не увеличивают число записей.</p>
+<div class="grid three">
+<label>Целевые обращения<input id="leads" type="number" min="0" max="100000" step="1" value="20"></label>
+<label>Записались<input id="book" type="number" min="0" max="100000" step="1" value="16"></label>
+<label>Пришли на встречу<input id="came" type="number" min="0" max="100000" step="1" value="13"></label>
+<label>Начали терапию<input id="began" type="number" min="0" max="100000" step="1" value="10"></label>
+<label>Расход канала, MDL<input id="spent" type="number" min="0" max="10000000" value="0" step="any"></label>
+<label>Время специалиста, мин<input id="minutes" type="number" min="0" max="100000" value="60" step="any"></label>
+</div>
+<div class="warn" role="alert" id="error3" hidden></div>
+<div id="channelOut" aria-live="polite">
+<div class="summary measures"><div><span>Запись из обращений</span><strong id="conversion"></strong></div><div><span>Пришли из записавшихся</span><strong id="attended"></strong></div><div><span>Начали из обратившихся</span><strong id="started"></strong></div></div>
+<div class="cols"><div><h3>Расход на одного начавшего</h3><div id="cac"></div></div><div><h3>Время на первую встречу</h3><div id="mins"></div></div></div>
+<p class="note">Включайте только согласованные затраты этого канала. При нуле стартов расход на старт не определён. Время включает подготовку материалов и договорённости, без самих сеансов. Показатели не оценивают клинический результат. При небольших числах полезнее сравнивать несколько месяцев.</p></div>
+</section>
+<footer>Локальный расчёт. Данные не отправляются и не сохраняются приложением. Кнопка «Печать» позволяет сохранить текущий раздел в PDF. «Сбросить» возвращает исходные значения во всех разделах.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const put=(id,t)=>$(id).textContent=t;
+const num=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
+const read=id=>$(id).checkValidity()?$(id).valueAsNumber:NaN;
+const ratio=(n,d)=>d?num(100*n/d)+' %':'Нет базы';
+function alertBox(i,reason){put('error'+i,reason);$('error'+i).hidden=!reason;if(i===2)$('hoursOut').hidden=!!reason;if(i===3)$('channelOut').hidden=!!reason}
+const packages=['A · Пилот','B · Практика','C · Центр'];
+const steps=[['Разработка, ч',[10,16],[44,68],[180,280]],['Внедрение, ч',[4,6],[10,16],[30,50]],['Отладка, ч',[2,4],[6,12],[20,40]],['Поддержка, ч/мес.',[1,2],[3,5],[8,14]],['Сервисы, MDL/мес.',[50,300],[300,900],[1000,3000]]];
+$('drivers').innerHTML=steps.map(([name,...pairs],i)=>'<tr><th>'+name+'</th>'+pairs.map((pair,j)=>'<td><div class="pairs">'+pair.map((n,k)=>'<input type="number" min="0" max="1000000" step="any" id="d'+i+j+k+'" aria-label="'+packages[j]+', '+name+', '+(k?'максимум':'минимум')+'" value="'+n+'">').join(' – ')+'</div></td>').join('')+'</tr>').join('');
+function money(){
+const [r,p,m,e]=['rate','period','more','extra'].map(read);
+let err=[r,p,m,e].every(Number.isFinite)?'':'Проверьте ставку, срок и доплаты. Срок задаётся в целых месяцах.';
+let a=packages.map((_,j)=>[0,1].map(k=>{
+let v=steps.map((_,i)=>read('d'+i+j+k));
+v.forEach((x,i)=>{if(!Number.isFinite(x)||x<read('d'+i+j+'0'))err='Проверьте границы в таблице трудоёмкости. Нижняя граница не может превышать верхнюю.'});
+const [d,w,t,s,f]=v, start=(d+w+t)*r,month=s*r+f;
+return [d*r,w*r,t*r,start,s*r,f,month,start+e+(month+m)*p];
+}));
+alertBox(1,err);
+if(err){$('moneyBody').innerHTML='';put('audit','');return}
+$('moneyBody').innerHTML=['Разработка','Внедрение','Отладка и приёмка','Запуск','Поддержка в месяц','Сервисы в месяц','Базовый месяц','Запуск + '+p+' мес. с доплатами'].map((t,i)=>'<tr class="'+(i===7?'hero':i===3||i===6?'hot':'')+'"><th>'+t+'</th>'+a.map(([lo,hi],j)=>'<td data-label="'+packages[j]+'">'+num(lo[i])+(lo[i]===hi[i]?'':' – '+num(hi[i]))+'</td>').join('')+'</tr>').join('');
+put('audit','Проверка существующей записи за два часа при этой ставке обойдётся в '+num(2*r)+' MDL. Для пилота A она уже включена в исходную смету. Доплаты за весь срок составляют '+num(e+m*p)+' MDL.');
+}
+function hours(){
+let [c,t,r,f,d,w]=['cap','taken','reserve','freq','duration','wanted'].map(read);
+let err=[c,t,r,f,d,w].every(Number.isFinite)?(t+r>c?'Занятость и резерв превышают предел. Уточните расписание.':''):'Заполните корректные значения. Частота и срок должны быть положительными.';
+alertBox(2,err);
+if(!err){
+const unused=c-t-r, sustainable=(c-r)/f/d, demand=w*f*d;
+$('bar1').style.width=t/c*100+'%';$('bar2').style.width=r/c*100+'%';
+put('l1',num(t));put('l2',num(r));put('l3',num(unused));put('vacancy',num(Math.floor(unused/f+1e-9)));put('steady',num(sustainable));put('need',num(demand));
+put('diagnosis',demand>c-r+1e-9?'Для такого темпа в устойчивом режиме не хватает '+num(demand-(c-r))+' встреч в неделю. Согласуйте очередь или меньший объём набора.':'Средняя нагрузка укладывается в предел за вычетом резерва. Перед записью проверьте конкретные даты и время.')}
+let [n,k,min]=['seats','filled','minSeats'].map(read);
+put('groupOut',![n,k,min].every(Number.isFinite)||k>n||min>n?'Проверьте вместимость, подтверждения и порог старта.':'Подтверждено '+k+' из '+n+' ('+ratio(k,n)+'). Свободно мест: '+(n-k)+'. '+(min>k?'До минимума не хватает '+(min-k)+'.':'Минимум набран.'));
+}
+function channel(){
+let [l,b,c,a,s,m]=['leads','book','came','began','spent','minutes'].map(read);
+const err=![l,b,c,a,s,m].every(Number.isFinite)?'Проверьте значения. Число людей должно быть целым и неотрицательным.':b>l||c>b||a>c?'Проверьте этапы. На каждом следующем этапе людей должно быть не больше, чем на предыдущем.':'';
+alertBox(3,err);if(err)return;
+put('conversion',ratio(b,l));put('attended',ratio(c,b));put('started',ratio(a,l));put('cac',a?num(s/a)+' MDL':'Нет стартов. Потрачено '+num(s)+' MDL.');put('mins',c?num(m/c)+' мин':'Нет состоявшихся встреч.');
+}
+function all(){money();hours();channel()}
+document.querySelectorAll('[data-pane]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==b.dataset.pane);document.querySelectorAll('[data-pane]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))}));
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',all));
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(i=>i.value=i.defaultValue);all()};
+$('print').onclick=()=>window.print();all();
+</script>
+</body></html>
